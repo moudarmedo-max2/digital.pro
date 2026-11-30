@@ -34,10 +34,10 @@ function write(name, data) {
 // إعدادات افتراضية
 if (!fs.existsSync(path.join(DATA, 'settings.json'))) {
   write('settings', {
-    siteName: 'تقسيط سوريا',
+    siteName: 'Digital pro',
     phone: '+963 999 999 999',
     whatsapp: '963999999999',
-    address: 'دمشق - سوريا',
+    address: 'النبك - ريف دمشق',
     adminPassword: 'admin123',
     currency: 'ل.س'
   });
@@ -51,7 +51,14 @@ app.use(session({
   saveUninitialized: false,
   cookie: { maxAge: 86400000 }
 }));
+
+// تقديم الملفات الثابتة
 app.use(express.static(path.join(__dirname, 'public')));
+
+// مسار احتياطي لخدمة index.html عند زيارة الجذر
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 const admin = (req, res, next) =>
   req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
