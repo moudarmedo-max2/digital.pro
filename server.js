@@ -1,0 +1,139 @@
+const express = require('express');
+const session = require('express-session');
+const fs = require('fs');
+const path = require('path');
+const multer = require('multer');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const DATA = path.join(__dirname, 'data');
+if (!fs.existsSync(DATA)) fs.mkdirSync(DATA);
+
+// إعداد مجلد الصور المرفوعة
+const UPLOADS = path.join(__dirname, 'public', 'uploads');
+if (!fs.existsSync(UPLOADS)) fs.mkdirSync(UPLOADS, { recursive: true });
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, UPLOADS),
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    cb(null, Date.now() + ext);
+  }
+});
+const upload = multer({ storage });
+
+function read(name, def = []) {
+  const f = path.join(DATA, name + '.json');
+  if (!fs.existsSync(f)) return def;
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; }
+}
+function write(name, data) {
+  fs.writeFileSync(path.join(DATA, name + '.json'), JSON.stringify(data, null, 2));
+}
+
+// إعدادات افتراضية
+if (!fs.existsSync(path.join(DATA, 'settings.json'))) {
+  write('settings', {
+    siteName: 'تقسيط سوريا',
+    phone: '+963 999 999 999',
+    whatsapp: '963999999999',
+    address: 'دمشق - سوريا',
+    adminPassword: 'admin123',
+    currency: 'ل.س'
+  });
+}
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true }));
+app.use(session({
+  secret: 'change-this-secret-2024',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 86400000 }
+}));
+app.use(express.static(path.join(__dirname, 'public')));
+
+const admin = (req, res, next) =>
+  req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
+
+// === API عام ===
+app.get('/api/products', (req, res) => res.json(read('products')));
+app.get('/api/settings', (req, res) => {
+  const { adminPassword, ...s } = read('settings', {});
+  res.json(s);
+});
+
+app.post('/api/orders', (req, res) => {
+  const orders = read('orders');
+  const order = {
+    id: 'ORD' + Date.now(),
+    ...req.body,
+    status: 'pending',
+    createdAt: new Date().toISOString()
+  };
+  orders.push(order);
+  write('orders', orders);
+  res.json({ ok: true, orderId: order.id });
+});
+
+// === Auth ===
+app.post('/api/login', (req, res) => {
+  const s = read('settings', {});
+  if (req.body.password === (s.adminPassword || 'admin123')) {
+    req.session.isAdmin = true;
+    res.json({ ok: true });
+  } else res.status(401).json({ error: 'كلمة مرور خاطئة' });
+});
+app.post('/api/logout', (req, res) => { req.session.destroy(); res.json({ ok: true }); });
+app.get('/api/auth', (req, res) => res.json({ isAdmin: !!req.session.isAdmin }));
+
+// === رفع الصور ===
+app.post('/api/upload', admin, upload.single('image'), (req, res) => {
+  if (!req.file) return res.status(400).json({ error: 'لم يتم اختيار صورة' });
+  res.json({ ok: true, url: '/uploads/' + req.file.filename });
+});
+
+// === إدارة المنتجات ===
+app.post('/api/products', admin, (req, res) => {
+  const products = read('products');
+  const p = { id: Date.now().toString(), ...req.body, createdAt: new Date().toISOString() };
+  products.push(p);
+  write('products', products);
+  res.json(p);
+});
+app.put('/api/products/:id', admin, (req, res) => {
+  const products = read('products');
+  const i = products.findIndex(p => p.id === req.params.id);
+  if (i < 0) return res.status(404).json({ error: 'غير موجود' });
+  products[i] = { ...products[i], ...req.body };
+  write('products', products);
+  res.json(products[i]);
+});
+app.delete('/api/products/:id', admin, (req, res) => {
+  write('products', read('products').filter(p => p.id !== req.params.id));
+  res.json({ ok: true });
+});
+
+// === إدارة الطلبات ===
+app.get('/api/orders', admin, (req, res) => res.json(read('orders')));
+app.put('/api/orders/:id', admin, (req, res) => {
+  const orders = read('orders');
+  const i = orders.findIndex(o => o.id === req.params.id);
+  if (i < 0) return res.status(404).json({ error: 'غير موجود' });
+  orders[i] = { ...orders[i], ...req.body };
+  write('orders', orders);
+  res.json(orders[i]);
+});
+
+// === الإعدادات ===
+app.put('/api/settings', admin, (req, res) => {
+  const current = read('settings', {});
+  write('settings', { ...current, ...req.body });
+  res.json({ ok: true });
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log('✅ السيرفر يعمل على: http://localhost:' + PORT);
+  console.log('🔐 لوحة التحكم: http://localhost:' + PORT + '/admin.html');
+  console.log('🔑 كلمة المرور: admin123');
+});

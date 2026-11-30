@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>لوحة الإدارة | Digital pro</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+  tailwind.config = {
+    theme: { extend: { colors: { royal: '#0A192F', brand: '#1D4ED8' }, fontFamily: { almarai: ['Almarai', 'sans-serif'] }, boxShadow: { 'glow-sm': '0 0 10px rgba(29, 78, 216, 0.3)' } } }
+  }
+</script>
+<style> body { font-family: 'Almarai', sans-serif; background-color: #F8FAFC; overflow-x: hidden; } </style>
+</head>
+<body>
+
+<div id="loginScreen" class="fixed inset-0 bg-white flex items-center justify-center z-[100] p-4">
+  <div class="bg-white p-6 rounded-2xl shadow-xl border border-slate-200 w-full max-w-xs text-center relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-1 bg-brand"></div>
+    <div class="w-12 h-12 bg-blue-50 text-brand text-xl rounded-xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-shield-halved"></i></div>
+    <h2 class="text-xl font-extrabold text-royal mb-4">دخول الإدارة</h2>
+    <input type="password" id="loginPass" placeholder="كلمة المرور" onkeypress="if(event.key==='Enter')doLogin()" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-center tracking-widest text-sm text-royal focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all mb-4">
+    <button onclick="doLogin()" class="w-full bg-brand text-white font-bold text-sm py-2.5 rounded-lg hover:bg-blue-700 transition-all shadow-glow-sm">دخول آمن</button>
+  </div>
+</div>
+
+<div id="adminScreen" class="flex h-screen overflow-hidden hidden">
+  <div id="overlay" onclick="toggleMenu()" class="fixed inset-0 bg-slate-900/50 z-40 hidden md:hidden"></div>
+  
+  <aside id="sidebar" class="w-56 bg-royal text-white flex flex-col fixed md:static inset-y-0 right-0 z-50 transform translate-x-full md:translate-x-0 transition-transform duration-300 shadow-lg">
+    <div class="p-4 text-lg font-extrabold text-white text-center border-b border-white/10 flex justify-between items-center">
+      <span class="flex items-center gap-2"><div class="w-6 h-6 bg-brand rounded flex items-center justify-center text-xs shadow-glow-sm"><i class="fa-solid fa-cube"></i></div> الإدارة</span>
+      <button onclick="toggleMenu()" class="md:hidden text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <nav class="flex-1 p-3 space-y-1 mt-1">
+      <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-brand/20 text-white font-bold text-sm border-r-2 border-brand transition-all" onclick="showTab('products', this)"><i class="fa-solid fa-box text-xs"></i> المنتجات</button>
+      <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('orders', this)"><i class="fa-solid fa-clipboard-list text-xs"></i> الطلبات</button>
+      <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('settings', this)"><i class="fa-solid fa-gear text-xs"></i> الإعدادات</button>
+    </nav>
+    <div class="p-3 border-t border-white/10">
+      <button onclick="logout()" class="w-full bg-red-500/10 text-red-400 py-2 rounded-lg text-xs font-bold hover:bg-red-500 hover:text-white transition-all"><i class="fa-solid fa-arrow-right-from-bracket ml-1"></i> تسجيل خروج</button>
+    </div>
+  </aside>
+
+  <main class="flex-1 overflow-y-auto relative w-full bg-[#F8FAFC]">
+    <header class="bg-white shadow-sm p-3 flex justify-between items-center sticky top-0 z-30 border-b border-slate-200">
+      <div class="flex items-center gap-2">
+        <button onclick="toggleMenu()" class="md:hidden text-royal text-lg"><i class="fa-solid fa-bars"></i></button>
+        <h1 class="text-sm md:text-base font-extrabold text-royal">مرحباً، المدير 👋</h1>
+      </div>
+      <a href="/" target="_blank" class="text-slate-500 hover:text-brand transition-colors text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-globe"></i> عرض الموقع</a>
+    </header>
+
+    <div class="p-3 md:p-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden group">
+          <div class="absolute right-0 top-0 w-1 h-full bg-brand"></div>
+          <div class="w-10 h-10 bg-blue-50 text-brand text-sm rounded-lg flex items-center justify-center"><i class="fa-solid fa-box-open"></i></div>
+          <div><p class="text-slate-400 font-bold text-[10px]">المنتجات</p><h3 id="statProducts" class="text-lg font-extrabold text-royal">0</h3></div>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden group">
+          <div class="absolute right-0 top-0 w-1 h-full bg-cyan-500"></div>
+          <div class="w-10 h-10 bg-cyan-50 text-cyan-500 text-sm rounded-lg flex items-center justify-center"><i class="fa-solid fa-clipboard-check"></i></div>
+          <div><p class="text-slate-400 font-bold text-[10px]">الطلبات</p><h3 id="statOrders" class="text-lg font-extrabold text-royal">0</h3></div>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden group">
+          <div class="absolute right-0 top-0 w-1 h-full bg-orange-500"></div>
+          <div class="w-10 h-10 bg-orange-50 text-orange-500 text-sm rounded-lg flex items-center justify-center"><i class="fa-solid fa-clock"></i></div>
+          <div><p class="text-slate-400 font-bold text-[10px]">انتظار</p><h3 id="statPending" class="text-lg font-extrabold text-royal">0</h3></div>
+        </div>
+      </div>
+
+      <div id="tab-products" class="tab-content block">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
+          <h3 class="text-sm font-extrabold text-royal mb-3 flex items-center gap-1"><i class="fa-solid fa-plus text-brand"></i> إضافة منتج جديد</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="md:col-span-2">
+              <input id="pName" placeholder="اسم المنتج" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">السعر بالدولار ($) *</label>
+              <input id="pPriceUSD" type="number" placeholder="مثال: 300" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full" dir="ltr">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">صورة المنتج (اختر من المعرض)</label>
+              <input type="file" id="pImage" accept="image/*" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand transition-all w-full file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand file:text-white hover:file:bg-blue-700">
+            </div>
+            <div class="md:col-span-2">
+              <textarea id="pDesc" placeholder="وصف المنتج..." rows="2" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full"></textarea>
+            </div>
+          </div>
+          <button onclick="addProduct()" class="mt-3 w-full md:w-auto bg-brand text-white font-bold px-5 py-2 rounded-lg hover:bg-blue-700 transition-all shadow-glow-sm text-xs"><i class="fa-solid fa-save ml-1"></i> حفظ المنتج</button>
+        </div>
+
+        <div id="productsList" class="space-y-3"></div>
+      </div>
+
+      <div id="tab-orders" class="tab-content hidden">
+        <div id="ordersList" class="space-y-3"></div>
+      </div>
+
+      <div id="tab-settings" class="tab-content hidden">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 max-w-md">
+          <h3 class="text-sm font-extrabold text-royal mb-4 flex items-center gap-1"><i class="fa-solid fa-sliders text-brand"></i> الإعدادات</h3>
+          <div class="space-y-3">
+            <div><label class="text-[10px] font-bold text-slate-500 mb-1 block">اسم الموقع</label><input id="sSiteName" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full"></div>
+            <div><label class="text-[10px] font-bold text-slate-500 mb-1 block">رقم الهاتف</label><input id="sPhone" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full" dir="ltr"></div>
+            <div><label class="text-[10px] font-bold text-slate-500 mb-1 block">رقم الواتساب (963...)</label><input id="sWhatsapp" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full" dir="ltr"></div>
+            <div><label class="text-[10px] font-bold text-slate-500 mb-1 block">العنوان</label><input id="sAddress" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full"></div>
+            <div class="pt-3 border-t border-slate-100"><label class="text-[10px] font-bold text-slate-500 mb-1 block">كلمة مرور جديدة</label><input id="sPassword" type="password" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all w-full"></div>
+          </div>
+          <button onclick="saveSettings()" class="mt-4 w-full md:w-auto bg-brand text-white font-bold px-5 py-2 rounded-lg hover:bg-blue-700 transition-all shadow-glow-sm text-xs"><i class="fa-solid fa-check ml-1"></i> حفظ الإعدادات</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="editModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-[200] p-4">
+  <div class="bg-white rounded-2xl p-5 w-full max-w-sm relative shadow-2xl border border-slate-200">
+    <button onclick="closeEditModal()" class="absolute top-3 left-3 text-slate-400 hover:text-red-500 text-lg bg-slate-100 w-7 h-7 rounded-full flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="text-lg font-extrabold text-royal mb-4 pl-6">تعديل المنتج</h3>
+    <div class="space-y-3">
+      <input type="hidden" id="editId">
+      <div><label class="text-xs font-bold text-slate-500 mb-1 block">اسم المنتج</label><input type="text" id="editName" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></div>
+      <div><label class="text-xs font-bold text-slate-500 mb-1 block">السعر بالدولار ($)</label><input type="number" id="editPriceUSD" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" dir="ltr"></div>
+      <div><label class="text-xs font-bold text-slate-500 mb-1 block">الوصف</label><textarea id="editDesc" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></textarea></div>
+      <button onclick="saveEdit()" class="w-full bg-brand text-white font-bold text-sm py-2.5 rounded-lg mt-2 shadow-glow-sm hover:bg-blue-700 transition-colors">حفظ التعديلات</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let products = [], settings = {}, orders = [];
+
+function toggleMenu() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  if (sidebar.classList.contains('translate-x-full')) { sidebar.classList.remove('translate-x-full'); overlay.classList.remove('hidden'); } 
+  else { sidebar.classList.add('translate-x-full'); overlay.classList.add('hidden'); }
+}
+
+async function checkAuth() {
+  const d = await fetch('/api/auth').then(r => r.json());
+  if (d.isAdmin) showAdmin(); else showLogin();
+}
+function showLogin() { document.getElementById('loginScreen').style.display='flex'; document.getElementById('adminScreen').style.display='none'; }
+function showAdmin() { document.getElementById('loginScreen').style.display='none'; document.getElementById('adminScreen').style.display='flex'; loadAll(); }
+async function doLogin() {
+  const password = document.getElementById('loginPass').value;
+  const r = await fetch('/api/login', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+  if (r.ok) showAdmin(); else alert('كلمة مرور خاطئة!');
+}
+async function logout() { await fetch('/api/logout',{method:'POST'}); location.reload(); }
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+  document.getElementById('tab-' + name).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b => { b.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm'; });
+  btn.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-brand/20 text-white font-bold text-sm border-r-2 border-brand transition-all';
+  if(window.innerWidth < 768) toggleMenu();
+}
+
+async function loadAll() {
+  [products, settings, orders] = await Promise.all([
+    fetch('/api/products').then(r=>r.json()), fetch('/api/settings').then(r=>r.json()), fetch('/api/orders').then(r=>r.json())
+  ]);
+  renderProducts(); renderOrders(); fillSettings();
+  document.getElementById('statProducts').textContent = products.length;
+  document.getElementById('statOrders').textContent = orders.length;
+  document.getElementById('statPending').textContent = orders.filter(o => o.status === 'pending').length;
+}
+
+function renderProducts() {
+  const container = document.getElementById('productsList');
+  if (!products.length) {
+    container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد منتجات مضافة</div>';
+    return;
+  }
+  container.innerHTML = products.map(p => {
+    return `
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex gap-3 items-center">
+      <img src="${p.image || 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=150&auto=format&fit=crop'}" class="w-14 h-14 rounded-lg object-contain bg-slate-50 border border-slate-100 shrink-0 p-1">
+      <div class="flex-1 min-w-0">
+        <h4 class="font-extrabold text-royal text-sm truncate">${p.name}</h4>
+        <div class="flex items-center mt-1 flex-wrap">
+          <span class="text-sm font-extrabold text-green-600" dir="ltr">$${p.priceUSD || '0'}</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 shrink-0">
+        <button onclick="editProduct('${p.id}')" class="bg-blue-50 text-brand px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-brand hover:text-white transition-all shadow-sm"><i class="fa-solid fa-pen ml-1"></i> تعديل</button>
+        <button onclick="delProduct('${p.id}')" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-red-600 hover:text-white transition-all shadow-sm"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderOrders() {
+  const container = document.getElementById('ordersList');
+  if (!orders.length) {
+    container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد طلبات</div>';
+    return;
+  }
+  container.innerHTML = orders.map(o => {
+    const p = products.find(x => x.id === o.productId);
+    let statusColor = o.status === 'pending' ? 'bg-orange-100 text-orange-600' : o.status === 'approved' ? 'bg-green-100 text-green-600' : o.status === 'rejected' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600';
+    return `
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex flex-col gap-2">
+      <div class="flex justify-between items-start">
+        <div>
+          <h4 class="font-extrabold text-royal text-sm">${o.customerName}</h4>
+          <p class="text-slate-500 text-xs font-bold" dir="ltr">${o.phone}</p>
+          <p class="text-slate-400 text-[10px] mt-1">${p ? p.name : '-'}</p>
+        </div>
+        <select onchange="updateStatus('${o.id}',this.value)" class="px-2 py-1 rounded-lg font-bold text-[10px] border-0 focus:ring-1 focus:ring-brand ${statusColor}">
+          <option value="pending" ${o.status==='pending'?'selected':''}>⏳ انتظار</option>
+          <option value="approved" ${o.status==='approved'?'selected':''}>✅ موافق</option>
+          <option value="rejected" ${o.status==='rejected'?'selected':''}>❌ مرفوض</option>
+          <option value="completed" ${o.status==='completed'?'selected':''}>✔️ مكتمل</option>
+        </select>
+      </div>
+      <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg text-xs font-bold text-slate-600 mt-1 border border-slate-100">
+        <span>الدفعة: $${Number(o.downPayment).toLocaleString()}</span>
+        <span>الأشهر: ${o.months}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function addProduct() {
+  const name = document.getElementById('pName').value.trim();
+  let priceUSD = +document.getElementById('pPriceUSD').value || 0;
+  const description = document.getElementById('pDesc').value.trim();
+  const fileInput = document.getElementById('pImage');
+
+  if (!name) return alert('الرجاء إدخال اسم المنتج');
+  if (priceUSD <= 0) return alert('الرجاء إدخال السعر بالدولار');
+
+  let imageUrl = '';
+  if (fileInput.files.length > 0) {
+    const formData = new FormData();
+    formData.append('image', fileInput.files[0]);
+    try {
+      const upRes = await fetch('/api/upload', { method: 'POST', body: formData });
+      const upData = await upRes.json();
+      if (upData.ok) imageUrl = upData.url;
+      else return alert('فشل رفع الصورة: ' + (upData.error || ''));
+    } catch (e) { return alert('حدث خطأ أثناء رفع الصورة'); }
+  }
+
+  await fetch('/api/products', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name, price: 0, priceUSD, image: imageUrl, description})
+  });
+  
+  ['pName','pPriceUSD','pImage','pDesc'].forEach(id => document.getElementById(id).value='');
+  loadAll();
+}
+
+async function delProduct(id) { if (confirm('تأكيد الحذف؟')) { await fetch('/api/products/'+id, {method:'DELETE'}); loadAll(); } }
+
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('editId').value = p.id;
+  document.getElementById('editName').value = p.name;
+  document.getElementById('editPriceUSD').value = p.priceUSD || '';
+  document.getElementById('editDesc').value = p.description || '';
+  
+  const modal = document.getElementById('editModal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeEditModal() {
+  const modal = document.getElementById('editModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+async function saveEdit() {
+  const id = document.getElementById('editId').value;
+  const name = document.getElementById('editName').value.trim();
+  let priceUSD = +document.getElementById('editPriceUSD').value || 0;
+  const description = document.getElementById('editDesc').value.trim();
+  
+  if (!name) return alert('الرجاء إدخال اسم المنتج');
+  if (priceUSD <= 0) return alert('الرجاء إدخال السعر بالدولار');
+  
+  await fetch('/api/products/' + id, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name, price: 0, priceUSD, description})
+  });
+  
+  closeEditModal();
+  loadAll();
+}
+
+async function updateStatus(id, status) { await fetch('/api/orders/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})}); loadAll(); }
+
+function fillSettings() {
+  document.getElementById('sSiteName').value = settings.siteName || '';
+  document.getElementById('sPhone').value = settings.phone || '';
+  document.getElementById('sWhatsapp').value = settings.whatsapp || '';
+  document.getElementById('sAddress').value = settings.address || '';
+}
+async function saveSettings() {
+  const body = { siteName: document.getElementById('sSiteName').value, phone: document.getElementById('sPhone').value, whatsapp: document.getElementById('sWhatsapp').value, address: document.getElementById('sAddress').value };
+  const pw = document.getElementById('sPassword').value;
+  if (pw) body.adminPassword = pw;
+  await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  alert('تم الحفظ بنجاح ✅'); loadAll();
+}
+
+checkAuth();
+</script>
+</body>
+</html>
