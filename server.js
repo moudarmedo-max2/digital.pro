@@ -43,7 +43,7 @@ if (!fs.existsSync(path.join(DATA, 'settings.json'))) {
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.set('trust proxy', true); // هام جداً لمعرفة IP الحقيقي خلف Render
+app.set('trust proxy', true);
 app.use(session({
   secret: 'change-this-secret-2024',
   resave: false,
@@ -51,9 +51,6 @@ app.use(session({
   cookie: { maxAge: 86400000 }
 }));
 
-app.use(express.static(path.join(__dirname, 'public')));
-
-// دالة إرسال رسائل التلجرام
 async function sendTelegramMessage(text) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -70,9 +67,8 @@ async function sendTelegramMessage(text) {
   }
 }
 
-// === تتبع الزوار ===
+// === تتبع الزوار (يجب أن يكون قبل express.static) ===
 app.get('/', async (req, res) => {
-  // إذا كانت هذه أول زيارة في الجلسة
   if (!req.session.visited) {
     req.session.visited = true;
     console.log('👁️ زائر جديد! جاري إرسال الإشعار...');
@@ -95,7 +91,6 @@ app.get('/', async (req, res) => {
     let location = 'غير معروف';
     try {
       if (ip !== 'محلي') {
-        // استخدام خدمة ipwho.is التي تدعم HTTPS
         const geoRes = await fetch(`https://ipwho.is/${ip}`);
         const geoData = await geoRes.json();
         if (geoData.success) {
@@ -113,11 +108,14 @@ app.get('/', async (req, res) => {
                 `🌍 *المتصفح:* ${browser}\n` +
                 `⏰ *الوقت:* ${new Date().toLocaleString('ar-SY')}`;
 
-    sendTelegramMessage(msg);
+    sendTelegramMessage(msg); // إرسال بدون انتظار (في الخلفية)
   }
 
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
+
+// الآن تقديم الملفات الثابتة (الصور، CSS، إلخ)
+app.use(express.static(path.join(__dirname, 'public')));
 
 const admin = (req, res, next) =>
   req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
