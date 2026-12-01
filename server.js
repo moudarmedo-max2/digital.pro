@@ -53,7 +53,7 @@ app.use(session({
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// دالة مساعدة لإرسال رسائل التلجرام
+// دالة إرسال رسائل التلجرام
 async function sendTelegramMessage(text) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -72,19 +72,17 @@ async function sendTelegramMessage(text) {
 
 // === تتبع الزوار ===
 app.get('/', async (req, res) => {
-  // إذا كانت هذه أول زيارة في الجلسة (لتجنب إزعاج البوت مع كل تحديث)
+  // إذا كانت هذه أول زيارة في الجلسة
   if (!req.session.visited) {
     req.session.visited = true;
+    console.log('👁️ زائر جديد! جاري إرسال الإشعار...');
 
-    // استخراج IP الحقيقي
     let ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
-    if (ip && ip.includes(',')) ip = ip.split(',')[0]; // في حال وجود بروكسي
+    if (ip && ip.includes(',')) ip = ip.split(',')[0];
     if (ip === '::1' || ip === '127.0.0.1') ip = 'محلي';
 
     const userAgent = req.headers['user-agent'] || 'غير معروف';
-    
-    // تحديد الجهاز والمتصفح بشكل مبسط
-    let device = 'كمبيوتر';
+    let device = 'كمبيوتر 💻';
     if (/android/i.test(userAgent)) device = 'أندرويد 📱';
     if (/iphone|ipad|ipod/i.test(userAgent)) device = 'آيفون 📱';
     
@@ -94,18 +92,18 @@ app.get('/', async (req, res) => {
     if (/firefox/i.test(userAgent)) browser = 'Firefox';
     if (/edg/i.test(userAgent)) browser = 'Edge';
 
-    // جلب الموقع الجغرافي من الـ IP
     let location = 'غير معروف';
     try {
       if (ip !== 'محلي') {
-        const geoRes = await fetch(`http://ip-api.com/json/${ip}?fields=country,city,isp`);
+        // استخدام خدمة ipwho.is التي تدعم HTTPS
+        const geoRes = await fetch(`https://ipwho.is/${ip}`);
         const geoData = await geoRes.json();
-        if (geoData.status === 'success') {
-          location = `${geoData.country} - ${geoData.city} (${geoData.isp})`;
+        if (geoData.success) {
+          location = `${geoData.country} - ${geoData.city} (${geoData.connection.isp})`;
         }
       }
     } catch (e) {
-      console.error('فشل جلب الموقع');
+      console.error('فشل جلب الموقع الجغرافي');
     }
 
     const msg = `👁️ *زائر جديد دخل الموقع!*\n\n` +
@@ -115,7 +113,7 @@ app.get('/', async (req, res) => {
                 `🌍 *المتصفح:* ${browser}\n` +
                 `⏰ *الوقت:* ${new Date().toLocaleString('ar-SY')}`;
 
-    sendTelegramMessage(msg); // إرسال الإشعار في الخلفية
+    sendTelegramMessage(msg);
   }
 
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
