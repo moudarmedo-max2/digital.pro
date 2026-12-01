@@ -52,13 +52,8 @@ app.use(session({
   cookie: { maxAge: 86400000 }
 }));
 
-// تقديم الملفات الثابتة
 app.use(express.static(path.join(__dirname, 'public')));
-
-// مسار احتياطي لخدمة index.html عند زيارة الجذر
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 const admin = (req, res, next) =>
   req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
@@ -70,7 +65,8 @@ app.get('/api/settings', (req, res) => {
   res.json(s);
 });
 
-app.post('/api/orders', (req, res) => {
+// === استقبال الطلبات وإرسال إشعار تلجرام ===
+app.post('/api/orders', async (req, res) => {
   const orders = read('orders');
   const order = {
     id: 'ORD' + Date.now(),
@@ -80,6 +76,37 @@ app.post('/api/orders', (req, res) => {
   };
   orders.push(order);
   write('orders', orders);
+
+  // إرسال إشعار تلجرام
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  
+  if (botToken && chatId) {
+    try {
+      const products = read('products');
+      const product = products.find(p => p.id === order.productId);
+      const pName = product ? product.name : 'غير معروف';
+      
+      const msg = `🚨 *طلب جديد في المتجر!*\n\n` +
+                  `📦 *المنتج:* ${pName}\n` +
+                  `👤 *الاسم:* ${order.customerName}\n` +
+                  `📱 *الهاتف:* ${order.phone}\n` +
+                  `📍 *المدينة:* ${order.city}\n` +
+                  `💰 *الدفعة الأولى:* $${Number(order.downPayment).toLocaleString()}\n` +
+                  `📅 *الأشهر:* ${order.months}\n` +
+                  `🚚 *التوصيل:* ${order.delivery ? 'نعم (+$2)' : 'لا'}\n\n` +
+                  `🔗 _رقم الطلب: ${order.id}_`;
+
+      await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: msg, parse_mode: 'Markdown' })
+      });
+    } catch (err) {
+      console.error('فشل إرسال إشعار تلجرام:', err);
+    }
+  }
+
   res.json({ ok: true, orderId: order.id });
 });
 
@@ -141,6 +168,4 @@ app.put('/api/settings', admin, (req, res) => {
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log('✅ السيرفر يعمل على: http://localhost:' + PORT);
-  console.log('🔐 لوحة التحكم: http://localhost:' + PORT + '/admin.html');
-  console.log('🔑 كلمة المرور: admin123');
 });
