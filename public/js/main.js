@@ -1,9 +1,7 @@
-let settings = {}, products = [];
+let settings = {}, products = [], banners = [];
 let currentDetailProduct = null;
 let currentSearch = '';
 let currentSort = 'newest';
-
-// مبلغ التوصيل (يُدفع فوري - غير مشمول بالقسط)
 const DELIVERY_FEE = 2; 
 
 function toast(message, type = 'success') {
@@ -53,12 +51,14 @@ function closeWelcome() {
 
 async function init() {
   try {
-    const [s, p] = await Promise.all([
+    const [s, p, b] = await Promise.all([
       fetch('/api/settings').then(r => r.json()),
-      fetch('/api/products').then(r => r.json())
+      fetch('/api/products').then(r => r.json()),
+      fetch('/api/banners').then(r => r.json())
     ]);
     settings = s;
     products = Array.isArray(p) ? p : [];
+    banners = Array.isArray(b) ? b : [];
 
     const siteName = s.siteName || "Digital pro";
     document.getElementById('siteName').textContent = siteName;
@@ -82,12 +82,29 @@ async function init() {
         <i class="fa-brands fa-whatsapp text-sm"></i> تواصل عبر واتساب
       </a>
     `;
+
+    initBannerSlider();
     renderProducts();
     calc();
     checkWelcome();
   } catch (e) {
     toast('فشل الاتصال بالخادم', 'error');
   }
+}
+
+function initBannerSlider() {
+  if (banners.length === 0) return;
+  const container = document.getElementById('bannerSwiperContainer');
+  const wrapper = document.getElementById('bannerWrapper');
+  container.style.display = 'block';
+  wrapper.innerHTML = banners.map(b => `<div class="swiper-slide"><img src="${b.url}" alt="Banner"></div>`).join('');
+
+  new Swiper(".mySwiper", {
+    loop: true,
+    autoplay: { delay: 3000, disableOnInteraction: false },
+    pagination: { el: ".swiper-pagination", clickable: true },
+    navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+  });
 }
 
 function sortProducts(arr) {
@@ -132,34 +149,23 @@ function renderProducts() {
   grid.innerHTML = filtered.map(p => {
     return `
     <div class="bg-white rounded-lg p-2 border border-slate-200 hover:border-brand transition-all duration-300 shadow-sm flex gap-2 items-stretch relative overflow-hidden group">
-      
-      <div class="relative shrink-0 w-20 h-20 rounded-lg p-[2px] bg-gradient-to-tr from-brand via-blue-400 to-cyan-300 shadow-[0_0_8px_rgba(29,78,216,0.4)] group-hover:shadow-[0_0_12px_rgba(29,78,216,0.8)] transition-all duration-500 cursor-pointer flex items-center justify-center" onclick="openDetail('${p.id}')">
+      <div class="relative shrink-0 w-20 h-20 rounded-lg p-[2px] bg-gradient-to-tr from-brand via-blue-400 to-cyan-300 shadow-sm cursor-pointer flex items-center justify-center" onclick="openDetail('${p.id}')">
         <div class="w-full h-full bg-slate-50 rounded-[6px] overflow-hidden relative flex items-center justify-center p-0.5">
           <img src="${p.image || 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=200&auto=format&fit=crop'}" alt="${p.name}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 mix-blend-multiply drop-shadow-sm">
-          <div class="absolute top-0 left-0 w-full h-1/3 bg-gradient-to-b from-white/80 to-transparent opacity-70 pointer-events-none"></div>
         </div>
         <div class="absolute -top-1 -right-1 bg-brand text-white text-[7px] font-bold px-1 py-0.5 rounded shadow-sm z-10 border border-white">تقسيط</div>
       </div>
-      
       <div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
         <div>
           <div class="flex justify-between items-start">
             <h3 class="text-xs font-extrabold text-royal line-clamp-1 cursor-pointer hover:text-brand transition-colors" onclick="openDetail('${p.id}')">${p.name}</h3>
-            <button onclick="event.stopPropagation(); shareProductById('${p.id}')" class="text-slate-300 hover:text-brand transition-colors shrink-0 p-0.5" title="مشاركة">
-              <i class="fa-solid fa-share-nodes text-[9px]"></i>
-            </button>
+            <button onclick="event.stopPropagation(); shareProductById('${p.id}')" class="text-slate-300 hover:text-brand transition-colors shrink-0 p-0.5" title="مشاركة"><i class="fa-solid fa-share-nodes text-[9px]"></i></button>
           </div>
           <p class="text-slate-400 text-[9px] line-clamp-1 mt-0.5">${p.description || 'لا يوجد وصف.'}</p>
         </div>
-        
         <div class="flex items-end justify-between mt-1">
-          <div class="flex flex-col">
-            <span class="text-sm font-extrabold text-brand block leading-none" dir="ltr">$${p.priceUSD || '0'}</span>
-          </div>
-          
-          <button class="bg-brand text-white px-2 py-1 rounded-md font-bold text-[9px] hover:bg-blue-700 transition-colors shadow-glow-sm shrink-0 whitespace-nowrap" onclick="openModal('${p.id}','${p.name}')">
-            <i class="fa-solid fa-cart-shopping ml-0.5"></i> اطلب
-          </button>
+          <div class="flex flex-col"><span class="text-sm font-extrabold text-brand block leading-none" dir="ltr">$${p.priceUSD || '0'}</span></div>
+          <button class="bg-brand text-white px-2 py-1 rounded-md font-bold text-[9px] hover:bg-blue-700 transition-colors shadow-sm shrink-0 whitespace-nowrap" onclick="openModal('${p.id}','${p.name}')"><i class="fa-solid fa-cart-shopping ml-0.5"></i> اطلب</button>
         </div>
       </div>
     </div>`;
@@ -219,13 +225,13 @@ function openDetail(id) {
             </select>
           </div>
         </div>
-        <div class="bg-brand text-white rounded-lg p-2 flex justify-between items-center shadow-glow-sm">
+        <div class="bg-brand text-white rounded-lg p-2 flex justify-between items-center shadow-sm">
           <span class="text-[10px] font-bold">القسط الشهري:</span>
           <strong id="detailMonthly" class="text-sm font-extrabold">$0</strong>
         </div>
       </div>
       <div class="flex gap-1.5">
-        <button onclick="orderFromDetail()" class="flex-1 bg-brand text-white font-bold py-1.5 rounded-md text-xs shadow-glow-sm hover:bg-blue-700 transition-colors"><i class="fa-solid fa-cart-shopping ml-0.5"></i> اطلب الآن</button>
+        <button onclick="orderFromDetail()" class="flex-1 bg-brand text-white font-bold py-1.5 rounded-md text-xs shadow-sm hover:bg-blue-700 transition-colors"><i class="fa-solid fa-cart-shopping ml-0.5"></i> اطلب الآن</button>
         <button onclick="shareProduct()" class="bg-slate-100 text-royal px-3 rounded-md text-xs font-bold hover:bg-slate-200 transition-colors" title="مشاركة"><i class="fa-solid fa-share-nodes"></i></button>
       </div>
     </div>
@@ -281,33 +287,23 @@ function shareProduct() {
 function calc() {
   const price = +document.getElementById('calcPrice').value || 0;
   const months = +document.getElementById('calcMonths').value || 1;
-  
   const down = Math.round(price * 0.5);
   document.getElementById('calcDown').value = down;
-  
   const remaining = Math.max(0, price - down);
   const monthly = remaining / months;
-  
   document.getElementById('calcRemaining').textContent = '$' + remaining.toLocaleString();
   document.getElementById('calcMonthly').textContent = '$' + Math.ceil(monthly).toLocaleString();
 }
 
-document.addEventListener('input', e => { 
-  if (['calcPrice','calcMonths'].includes(e.target.id)) calc(); 
-});
+document.addEventListener('input', e => { if (['calcPrice','calcMonths'].includes(e.target.id)) calc(); });
 
 function openModal(id, name, months) {
   const p = products.find(x => x.id === id);
   document.getElementById('orderProduct').value = id;
   document.getElementById('modalTitle').textContent = 'طلب: ' + name;
-  
-  // إلغاء تحديد التوصيل كخيار افتراضي
   document.getElementById('custDelivery').checked = false;
-  
   if (months !== undefined) document.getElementById('custMonths').value = months;
-  
   updateModalCalc();
-
   const modal = document.getElementById('modal');
   modal.classList.remove('hidden');
   modal.classList.add('flex');
@@ -317,19 +313,12 @@ function updateModalCalc() {
   const productId = document.getElementById('orderProduct').value;
   const p = products.find(x => x.id === productId);
   if (!p) return;
-
-  // الأقساط تُحسب بناءً على سعر المنتج فقط (بدون التوصيل)
   const productPrice = (+p.priceUSD || 0);
   const downPayment = Math.round(productPrice * 0.5);
   const remaining = Math.max(0, productPrice - downPayment);
-  
   const months = +document.getElementById('custMonths').value || 1;
   const monthly = Math.ceil(remaining / months);
-
-  // تعبئة حقل الدفعة الأولى
   document.getElementById('custDown').value = downPayment;
-
-  // تحديث صندوق الملخص (المتبقي والقسط)
   document.getElementById('modalRemaining').textContent = '$' + remaining.toLocaleString();
   document.getElementById('modalMonthly').textContent = '$' + monthly.toLocaleString();
 }
@@ -342,9 +331,7 @@ function closeModal() {
 
 async function submitOrder(e) {
   e.preventDefault();
-  
   const isDelivery = document.getElementById('custDelivery').checked;
-  
   const order = {
     productId: document.getElementById('orderProduct').value,
     customerName: document.getElementById('custName').value,
@@ -352,37 +339,25 @@ async function submitOrder(e) {
     city: document.getElementById('custCity').value,
     downPayment: +document.getElementById('custDown').value,
     months: +document.getElementById('custMonths').value,
-    delivery: isDelivery, // إرسال حالة التوصيل للسيرفر
+    delivery: isDelivery,
     deliveryFee: isDelivery ? DELIVERY_FEE : 0
   };
-
   const product = products.find(p => p.id === order.productId);
-  // حساب الأقساط بناءً على سعر المنتج فقط
   const basePrice = product ? (+product.priceUSD || 0) : 0;
   const remainingPrice = Math.max(0, basePrice - order.downPayment);
   const monthly = Math.ceil(remainingPrice / order.months);
   
-  // صياغة رسالة الواتساب مع التنبيه
-  let deliveryMsg = '';
-  if (isDelivery) {
-    deliveryMsg = `\n🚚 خدمة التوصيل: مطلوبة (+$${DELIVERY_FEE})\n⚠️ ملاحظة: مبلغ التوصيل يُدفع فوري ولا يُضاف للقسط.`;
-  } else {
-    deliveryMsg = `\n🚚 خدمة التوصيل: لا (استلام من المحل)`;
-  }
+  let deliveryMsg = isDelivery ? `\n🚚 خدمة التوصيل: مطلوبة (+$${DELIVERY_FEE})\n⚠️ ملاحظة: مبلغ التوصيل يُدفع فوري.` : `\n🚚 خدمة التوصيل: لا (استلام من المحل)`;
 
   try {
     const res = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) });
     const data = await res.json();
-
     if (data.ok) {
       document.getElementById('successOrderId').textContent = data.orderId;
       document.getElementById('successProduct').textContent = product ? product.name : 'غير محدد';
       document.getElementById('successMonthly').textContent = '$' + monthly.toLocaleString();
-
       const msg = `مرحباً، أريد تأكيد طلبي 🙏\n\n📦 رقم الطلب: ${data.orderId}\n🛍️ المنتج: ${product ? product.name : 'غير محدد'}\n👤 العميل: ${order.customerName}\n📱 الهاتف: ${order.phone}\n📍 المدينة: ${order.city}${deliveryMsg}\n💰 الدفعة الأولى (50%): $${Number(order.downPayment).toLocaleString()}\n📅 عدد الأشهر: ${order.months}\n💳 القسط الشهري: $${monthly.toLocaleString()}`;
-
       document.getElementById('successWhatsapp').href = 'https://wa.me/' + (settings.whatsapp || '') + '?text=' + encodeURIComponent(msg);
-
       closeModal();
       const sm = document.getElementById('successModal');
       sm.classList.remove('hidden');
