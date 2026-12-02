@@ -78,8 +78,22 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <input id="pName" placeholder="اسم المنتج" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand w-full">
             <input id="pPriceUSD" type="number" placeholder="السعر بالدولار ($)" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand w-full" dir="ltr">
+            
+            <!-- حقل الفئة الجديد -->
             <div class="md:col-span-2">
-              <label class="block text-[10px] font-bold text-slate-500 mb-1">صورة المنتج (اختر من المعرض)</label>
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">الفئة (القسم)</label>
+              <select id="pCategory" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand w-full">
+                <option value="phones">هواتف</option>
+                <option value="screens">شاشات</option>
+                <option value="tablets">تابلت</option>
+                <option value="laptops">لابتوبات</option>
+                <option value="computers">كمبيوترات</option>
+                <option value="dresses">فساتين أعراس</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-[10px] font-bold text-slate-500 mb-1">صورة المنتج</label>
               <input type="file" id="pImage" accept="image/*" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand transition-all w-full file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand file:text-white">
             </div>
             <textarea id="pDesc" placeholder="وصف المنتج..." rows="2" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand w-full md:col-span-2"></textarea>
@@ -91,7 +105,7 @@
 
       <div id="tab-banners" class="tab-content hidden">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
-          <h3 class="text-sm font-extrabold text-royal mb-3 flex items-center gap-1"><i class="fa-solid fa-images text-brand"></i> إدارة صور الموقع (السلايدر)</h3>
+          <h3 class="text-sm font-extrabold text-royal mb-3 flex items-center gap-1"><i class="fa-solid fa-images text-brand"></i> إدارة صور الموقع</h3>
           <div class="flex gap-2 mb-3 items-end">
             <div class="flex-1">
               <label class="block text-[10px] font-bold text-slate-500 mb-1">اختر صورة جديدة</label>
@@ -103,9 +117,7 @@
         </div>
       </div>
 
-      <div id="tab-orders" class="tab-content hidden">
-        <div id="ordersList" class="space-y-3"></div>
-      </div>
+      <div id="tab-orders" class="tab-content hidden"><div id="ordersList" class="space-y-3"></div></div>
 
       <div id="tab-settings" class="tab-content hidden">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 max-w-md">
@@ -132,6 +144,20 @@
       <input type="hidden" id="editId">
       <div><label class="text-xs font-bold text-slate-500 mb-1 block">اسم المنتج</label><input type="text" id="editName" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></div>
       <div><label class="text-xs font-bold text-slate-500 mb-1 block">السعر بالدولار ($)</label><input type="number" id="editPriceUSD" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" dir="ltr"></div>
+      
+      <!-- حقل الفئة في التعديل -->
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-1 block">الفئة</label>
+        <select id="editCategory" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand">
+          <option value="phones">هواتف</option>
+          <option value="screens">شاشات</option>
+          <option value="tablets">تابلت</option>
+          <option value="laptops">لابتوبات</option>
+          <option value="computers">كمبيوترات</option>
+          <option value="dresses">فساتين أعراس</option>
+        </select>
+      </div>
+
       <div><label class="text-xs font-bold text-slate-500 mb-1 block">الوصف</label><textarea id="editDesc" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></textarea></div>
       <button onclick="saveEdit()" class="w-full bg-brand text-white font-bold text-sm py-2.5 rounded-lg mt-2 hover:bg-blue-700 transition-colors">حفظ التعديلات</button>
     </div>
@@ -191,28 +217,19 @@ function renderBanners() {
 async function addBanner() {
   const fileInput = document.getElementById('bImage');
   if (fileInput.files.length === 0) return alert('الرجاء اختيار صورة');
-  
   const formData = new FormData();
   formData.append('image', fileInput.files[0]);
   try {
     const upRes = await fetch('/api/upload', { method: 'POST', body: formData });
     const upData = await upRes.json();
     if (upData.ok) {
-      await fetch('/api/banners', {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ url: upData.url })
-      });
-      fileInput.value = '';
-      loadAll();
+      await fetch('/api/banners', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ url: upData.url }) });
+      fileInput.value = ''; loadAll();
     } else { alert('فشل رفع الصورة'); }
   } catch (e) { alert('حدث خطأ'); }
 }
 
-async function delBanner(id) {
-  if (confirm('تأكيد حذف الصورة؟')) {
-    await fetch('/api/banners/'+id, {method:'DELETE'}); loadAll();
-  }
-}
+async function delBanner(id) { if (confirm('تأكيد حذف الصورة؟')) { await fetch('/api/banners/'+id, {method:'DELETE'}); loadAll(); } }
 
 function renderProducts() {
   const container = document.getElementById('productsList');
@@ -226,8 +243,9 @@ function renderProducts() {
       <img src="${p.image || 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=150&auto=format&fit=crop'}" class="w-14 h-14 rounded-lg object-contain bg-slate-50 border border-slate-100 shrink-0 p-1">
       <div class="flex-1 min-w-0">
         <h4 class="font-extrabold text-royal text-sm truncate">${p.name}</h4>
-        <div class="flex items-center mt-1 flex-wrap">
+        <div class="flex items-center mt-1 flex-wrap gap-2">
           <span class="text-sm font-extrabold text-green-600" dir="ltr">$${p.priceUSD || '0'}</span>
+          <span class="text-[9px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full font-bold">${p.category || 'غير محدد'}</span>
         </div>
       </div>
       <div class="flex flex-col gap-1 shrink-0">
@@ -240,10 +258,7 @@ function renderProducts() {
 
 function renderOrders() {
   const container = document.getElementById('ordersList');
-  if (!orders.length) {
-    container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد طلبات</div>';
-    return;
-  }
+  if (!orders.length) { container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد طلبات</div>'; return; }
   container.innerHTML = orders.map(o => {
     const p = products.find(x => x.id === o.productId);
     let statusColor = o.status === 'pending' ? 'bg-orange-100 text-orange-600' : o.status === 'approved' ? 'bg-green-100 text-green-600' : o.status === 'rejected' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600';
@@ -273,6 +288,7 @@ function renderOrders() {
 async function addProduct() {
   const name = document.getElementById('pName').value.trim();
   let priceUSD = +document.getElementById('pPriceUSD').value || 0;
+  const category = document.getElementById('pCategory').value;
   const description = document.getElementById('pDesc').value.trim();
   const fileInput = document.getElementById('pImage');
 
@@ -287,13 +303,13 @@ async function addProduct() {
       const upRes = await fetch('/api/upload', { method: 'POST', body: formData });
       const upData = await upRes.json();
       if (upData.ok) imageUrl = upData.url;
-      else return alert('فشل رفع الصورة: ' + (upData.error || ''));
+      else return alert('فشل رفع الصورة');
     } catch (e) { return alert('حدث خطأ أثناء رفع الصورة'); }
   }
 
   await fetch('/api/products', {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name, price: 0, priceUSD, image: imageUrl, description})
+    body:JSON.stringify({name, price: 0, priceUSD, image: imageUrl, description, category})
   });
   
   ['pName','pPriceUSD','pImage','pDesc'].forEach(id => document.getElementById(id).value='');
@@ -308,36 +324,28 @@ function editProduct(id) {
   document.getElementById('editId').value = p.id;
   document.getElementById('editName').value = p.name;
   document.getElementById('editPriceUSD').value = p.priceUSD || '';
+  document.getElementById('editCategory').value = p.category || 'phones';
   document.getElementById('editDesc').value = p.description || '';
-  
   const modal = document.getElementById('editModal');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
 }
 
-function closeEditModal() {
-  const modal = document.getElementById('editModal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-}
+function closeEditModal() { const modal = document.getElementById('editModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
 
 async function saveEdit() {
   const id = document.getElementById('editId').value;
   const name = document.getElementById('editName').value.trim();
   let priceUSD = +document.getElementById('editPriceUSD').value || 0;
+  const category = document.getElementById('editCategory').value;
   const description = document.getElementById('editDesc').value.trim();
-  
   if (!name) return alert('الرجاء إدخال اسم المنتج');
   if (priceUSD <= 0) return alert('الرجاء إدخال السعر بالدولار');
   
   await fetch('/api/products/' + id, {
-    method: 'PUT',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({name, price: 0, priceUSD, description})
+    method: 'PUT', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name, price: 0, priceUSD, description, category})
   });
-  
-  closeEditModal();
-  loadAll();
+  closeEditModal(); loadAll();
 }
 
 async function updateStatus(id, status) { await fetch('/api/orders/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})}); loadAll(); }

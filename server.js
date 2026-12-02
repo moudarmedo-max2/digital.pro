@@ -53,7 +53,6 @@ async function sendTelegramMessage(text) {
   } catch (err) { console.error('فشل إرسال إشعار تلجرام:', err); }
 }
 
-// === تتبع الزوار ===
 app.get('/', async (req, res) => {
   if (!req.session.visited) {
     req.session.visited = true;
@@ -81,12 +80,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const admin = (req, res, next) => req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
 
-// === API عام ===
 app.get('/api/products', (req, res) => res.json(read('products')));
 app.get('/api/banners', (req, res) => res.json(read('banners')));
 app.get('/api/settings', (req, res) => { const { adminPassword, ...s } = read('settings', {}); res.json(s); });
 
-// === استقبال الطلبات ===
 app.post('/api/orders', async (req, res) => {
   const orders = read('orders');
   const order = { id: 'ORD' + Date.now(), ...req.body, status: 'pending', createdAt: new Date().toISOString() };
@@ -96,13 +93,13 @@ app.post('/api/orders', async (req, res) => {
     const products = read('products');
     const product = products.find(p => p.id === order.productId);
     const pName = product ? product.name : 'غير معروف';
-    const msg = `🚨 *طلب جديد!*\n\n📦 *المنتج:* ${pName}\n👤 *الاسم:* ${order.customerName}\n📱 *الهاتف:* ${order.phone}\n📍 *المدينة:* ${order.city}\n💰 *الدفعة:* $${order.downPayment}\n📅 *الأشهر:* ${order.months}\n🚚 *التوصيل:* ${order.delivery ? 'نعم (+$2)' : 'لا'}`;
+    const type = order.isBooking ? 'حجز' : 'طلب';
+    const msg = `🚨 *${type} جديد!*\n\n📦 *المنتج:* ${pName}\n👤 *الاسم:* ${order.customerName}\n📱 *الهاتف:* ${order.phone}\n📍 *المدينة:* ${order.city}\n💰 *الدفعة:* $${order.downPayment}\n📅 *الأشهر:* ${order.months}\n🚚 *التوصيل:* ${order.delivery ? 'نعم (+$2)' : 'لا'}`;
     sendTelegramMessage(msg);
   } catch (err) {}
   res.json({ ok: true, orderId: order.id });
 });
 
-// === Auth ===
 app.post('/api/login', (req, res) => {
   const s = read('settings', {});
   if (req.body.password === (s.adminPassword || 'admin123')) {
@@ -113,26 +110,20 @@ app.post('/api/login', (req, res) => {
 app.post('/api/logout', (req, res) => { req.session.destroy(); res.json({ ok: true }); });
 app.get('/api/auth', (req, res) => res.json({ isAdmin: !!req.session.isAdmin }));
 
-// === رفع الصور ===
 app.post('/api/upload', admin, upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'لم يتم اختيار صورة' });
   res.json({ ok: true, url: '/uploads/' + req.file.filename });
 });
 
-// === إدارة البانرات (الصور المتحركة) ===
 app.post('/api/banners', admin, (req, res) => {
   const banners = read('banners');
   const b = { id: Date.now().toString(), url: req.body.url };
-  banners.push(b);
-  write('banners', banners);
-  res.json(b);
+  banners.push(b); write('banners', banners); res.json(b);
 });
 app.delete('/api/banners/:id', admin, (req, res) => {
-  write('banners', read('banners').filter(b => b.id !== req.params.id));
-  res.json({ ok: true });
+  write('banners', read('banners').filter(b => b.id !== req.params.id)); res.json({ ok: true });
 });
 
-// === إدارة المنتجات ===
 app.post('/api/products', admin, (req, res) => {
   const products = read('products');
   const p = { id: Date.now().toString(), ...req.body, createdAt: new Date().toISOString() };
@@ -147,7 +138,6 @@ app.delete('/api/products/:id', admin, (req, res) => {
   write('products', read('products').filter(p => p.id !== req.params.id)); res.json({ ok: true });
 });
 
-// === إدارة الطلبات والإعدادات ===
 app.get('/api/orders', admin, (req, res) => res.json(read('orders')));
 app.put('/api/orders/:id', admin, (req, res) => {
   const orders = read('orders'); const i = orders.findIndex(o => o.id === req.params.id);
