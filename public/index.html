@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -12,40 +12,50 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>
   tailwind.config = {
+    darkMode: 'class', // تفعيل الوضع الليلي
     theme: { extend: { colors: { royal: '#0A192F', brand: '#1D4ED8', gold: '#D4AF37' }, fontFamily: { almarai: ['Almarai', 'sans-serif'] } } }
   }
 </script>
 <style>
-  body { font-family: 'Almarai', sans-serif; background-color: #F0F4F8; background-image: radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%), radial-gradient(at 0% 100%, rgba(212, 175, 55, 0.1) 0px, transparent 50%); background-attachment: fixed; overflow-x: hidden; color: #1E293B; }
+  /* إعدادات الخلفية النهارية */
+  body { font-family: 'Almarai', sans-serif; background-color: #F0F4F8; background-image: radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%), radial-gradient(at 0% 100%, rgba(212, 175, 55, 0.1) 0px, transparent 50%); background-attachment: fixed; overflow-x: hidden; color: #1E293B; transition: background-color 0.3s, color 0.3s; }
+  
+  /* إعدادات الخلفية الليلية */
+  .dark body { background-color: #0F172A; background-image: radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%); color: #E2E8F0; }
+
   .gradient-text { background: linear-gradient(to right, #1D4ED8, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03); }
+  .dark .glass-nav { background: rgba(15, 23, 42, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  
   .marquee-container { overflow: hidden; white-space: nowrap; background: linear-gradient(90deg, #0A192F 0%, #1D4ED8 50%, #0A192F 100%); }
   .marquee-content { display: flex; width: max-content; animation: scroll-marquee 30s linear infinite; }
   @keyframes scroll-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
   .marquee-text { display: flex; align-items: center; margin: 0 15px; font-size: 0.75rem; font-weight: 700; color: #fff; }
+  
   .swiper { width: 100%; height: 180px; border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
   .swiper-slide { text-align: center; background: #fff; display: flex; justify-content: center; align-items: center; }
   .swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
   
-  /* شريط الفئات */
   .category-pill { padding: 6px 16px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; border: 1px solid transparent; }
   .category-pill.active { background: #1D4ED8; color: #fff; box-shadow: 0 4px 10px rgba(29,78,216,0.3); }
   .category-pill:not(.active) { background: rgba(255,255,255,0.7); color: #64748B; border-color: #E2E8F0; }
+  .dark .category-pill:not(.active) { background: rgba(30, 41, 59, 0.7); color: #94A3B8; border-color: #334155; }
   .category-pill:not(.active):hover { background: #fff; color: #1D4ED8; }
+  .dark .category-pill:not(.active):hover { background: #1E293B; color: #fff; }
 </style>
 </head>
-<body class="text-slate-800 antialiased pb-16 md:pb-0 relative">
+<body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
 <div id="toastContainer" class="fixed top-2 left-1/2 -translate-x-1/2 z-[300] space-y-1 pointer-events-none flex flex-col items-center"></div>
 
 <div id="welcomeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md hidden items-center justify-center z-[500] p-4">
-  <div class="bg-white/95 rounded-2xl w-full max-w-sm relative shadow-[0_0_50px_rgba(29,78,216,0.3)] border border-white text-center p-6 overflow-hidden transform scale-95 transition-transform duration-500" id="welcomeModalContent">
+  <div class="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-sm relative shadow-[0_0_50px_rgba(29,78,216,0.3)] border border-white dark:border-slate-700 text-center p-6 overflow-hidden transform scale-95 transition-transform duration-500" id="welcomeModalContent">
     <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand via-gold to-brand"></div>
     <div class="w-16 h-16 bg-gradient-to-br from-brand to-blue-900 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm border-2 border-white relative z-10"><i class="fa-solid fa-crown text-gold drop-shadow-md"></i></div>
-    <h2 class="text-xl font-extrabold text-royal mb-2 relative z-10">مرحباً بك في <span class="text-brand">Digital Pro</span></h2>
-    <p class="text-slate-600 text-xs mb-5 leading-relaxed font-semibold relative z-10">بوابتك الملكية والآمنة لامتلاك أحدث الأجهزة الذكية بالتقسيط الميسر.</p>
+    <h2 class="text-xl font-extrabold text-royal dark:text-white mb-2 relative z-10">مرحباً بك في <span class="text-brand dark:text-blue-400">Digital Pro</span></h2>
+    <p class="text-slate-600 dark:text-slate-400 text-xs mb-5 leading-relaxed font-semibold relative z-10">بوابتك الملكية والآمنة لامتلاك أحدث الأجهزة الذكية بالتقسيط الميسر.</p>
     <button onclick="closeWelcome()" class="w-full bg-brand text-white font-bold py-2.5 rounded-xl shadow-sm hover:bg-blue-700 transition-all text-sm border border-blue-500 relative overflow-hidden group z-10"><span class="relative z-10">ابدأ التسوق الآن</span></button>
   </div>
 </div>
@@ -58,15 +68,24 @@
     </div>
   </div>
   <div class="container mx-auto px-2 py-1.5 flex justify-between items-center max-w-6xl w-full">
-    <a href="#" class="text-base md:text-lg font-extrabold flex items-center gap-1 text-royal">
+    <a href="#" class="text-base md:text-lg font-extrabold flex items-center gap-1 text-royal dark:text-white">
       <div class="w-7 h-7 bg-brand text-white rounded-lg flex items-center justify-center shadow-sm text-xs"><i class="fa-solid fa-cube"></i></div>
       <span id="siteName">Digital pro</span>
     </a>
-    <div class="hidden md:flex gap-4 font-bold text-xs text-slate-600">
-      <a href="#home" class="hover:text-brand transition-colors">الرئيسية</a>
-      <a href="#products" class="hover:text-brand transition-colors">المنتجات</a>
-      <a href="#calc" class="hover:text-brand transition-colors">حاسبة الأقساط</a>
-      <a href="#contact" class="hover:text-brand transition-colors">تواصل معنا</a>
+    
+    <div class="flex items-center gap-3">
+      <div class="hidden md:flex gap-4 font-bold text-xs text-slate-600 dark:text-slate-300">
+        <a href="#home" class="hover:text-brand dark:hover:text-blue-400 transition-colors">الرئيسية</a>
+        <a href="#products" class="hover:text-brand dark:hover:text-blue-400 transition-colors">المنتجات</a>
+        <a href="#calc" class="hover:text-brand dark:hover:text-blue-400 transition-colors">حاسبة الأقساط</a>
+        <a href="#contact" class="hover:text-brand dark:hover:text-blue-400 transition-colors">تواصل معنا</a>
+      </div>
+      
+      <!-- زر الوضع الليلي -->
+      <button id="theme-toggle" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
+        <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+        <i class="fa-solid fa-sun hidden dark:inline text-sm"></i>
+      </button>
     </div>
   </div>
 </nav>
@@ -78,29 +97,29 @@
     <div class="swiper-pagination"></div>
   </div>
   <div class="relative z-10 text-center">
-    <span class="inline-block py-0.5 px-2 rounded-full bg-white/60 backdrop-blur-md text-brand text-[10px] font-bold mb-2 border border-white shadow-sm">الجيل الجديد من التقسيط الآمن</span>
-    <h1 class="text-2xl md:text-4xl font-extrabold text-royal leading-tight mb-2">امتلك جهازك الآن<br><span class="gradient-text">بأقساط تناسبك</span></h1>
-    <p class="text-slate-600 text-[11px] md:text-sm max-w-xl mx-auto mb-3 px-2 leading-relaxed font-semibold">أحدث الهواتف والأجهزة الذكية بأقساط ميسرة. تجربة تسوق سريعة وآمنة تماماً في كافة المحافظات السورية.</p>
+    <span class="inline-block py-0.5 px-2 rounded-full bg-white/60 dark:bg-slate-800/60 backdrop-blur-md text-brand dark:text-blue-400 text-[10px] font-bold mb-2 border border-white dark:border-slate-700 shadow-sm">الجيل الجديد من التقسيط الآمن</span>
+    <h1 class="text-2xl md:text-4xl font-extrabold text-royal dark:text-white leading-tight mb-2">امتلك جهازك الآن<br><span class="gradient-text">بأقساط تناسبك</span></h1>
+    <p class="text-slate-600 dark:text-slate-400 text-[11px] md:text-sm max-w-xl mx-auto mb-3 px-2 leading-relaxed font-semibold">أحدث الهواتف والأجهزة الذكية بأقساط ميسرة. تجربة تسوق سريعة وآمنة تماماً في كافة المحافظات السورية.</p>
     <div class="flex flex-row justify-center gap-2 px-4">
       <a href="#products" class="bg-brand text-white px-4 py-1.5 rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors shadow-sm">تسوق الآن</a>
-      <a href="#calc" class="bg-white/60 backdrop-blur-md border border-white text-royal px-4 py-1.5 rounded-lg font-bold text-xs hover:bg-white transition-colors shadow-sm">احسب قسطك</a>
+      <a href="#calc" class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 text-royal dark:text-white px-4 py-1.5 rounded-lg font-bold text-xs hover:bg-white dark:hover:bg-slate-700 transition-colors shadow-sm">احسب قسطك</a>
     </div>
   </div>
 </section>
 
 <section class="py-2 relative z-10">
   <div class="container mx-auto px-2 max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-2">
-    <div class="p-2 rounded-xl bg-white/70 backdrop-blur-md shadow-sm border border-white flex items-center gap-2 text-right">
-      <div class="w-8 h-8 bg-blue-100 text-brand rounded-full flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-bolt"></i></div>
-      <div><h3 class="text-xs font-bold text-royal">موافقة فورية</h3><p class="text-slate-600 text-[10px]">أقساطك جاهزة في 24 ساعة.</p></div>
+    <div class="p-2 rounded-xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-sm border border-white dark:border-slate-700 flex items-center gap-2 text-right">
+      <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900/50 text-brand dark:text-blue-400 rounded-full flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-bolt"></i></div>
+      <div><h3 class="text-xs font-bold text-royal dark:text-white">موافقة فورية</h3><p class="text-slate-600 dark:text-slate-400 text-[10px]">أقساطك جاهزة في 24 ساعة.</p></div>
     </div>
-    <div class="p-2 rounded-xl bg-white/70 backdrop-blur-md shadow-sm border border-white flex items-center gap-2 text-right">
-      <div class="w-8 h-8 bg-blue-100 text-brand rounded-full flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
-      <div><h3 class="text-xs font-bold text-royal">حماية مطلقة</h3><p class="text-slate-600 text-[10px]">أجهزة أصلية 100% بضمان.</p></div>
+    <div class="p-2 rounded-xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-sm border border-white dark:border-slate-700 flex items-center gap-2 text-right">
+      <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900/50 text-brand dark:text-blue-400 rounded-full flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
+      <div><h3 class="text-xs font-bold text-royal dark:text-white">حماية مطلقة</h3><p class="text-slate-600 dark:text-slate-400 text-[10px]">أجهزة أصلية 100% بضمان.</p></div>
     </div>
-    <div class="p-2 rounded-xl bg-white/70 backdrop-blur-md shadow-sm border border-white flex items-center gap-2 text-right">
-      <div class="w-8 h-8 bg-blue-100 text-brand rounded-full flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-wallet"></i></div>
-      <div><h3 class="text-xs font-bold text-royal">مرونة تامة</h3><p class="text-slate-600 text-[10px]">خطط دفع من 3 إلى 24 شهر.</p></div>
+    <div class="p-2 rounded-xl bg-white/70 dark:bg-slate-800/70 backdrop-blur-md shadow-sm border border-white dark:border-slate-700 flex items-center gap-2 text-right">
+      <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900/50 text-brand dark:text-blue-400 rounded-full flex items-center justify-center text-sm shrink-0"><i class="fa-solid fa-wallet"></i></div>
+      <div><h3 class="text-xs font-bold text-royal dark:text-white">مرونة تامة</h3><p class="text-slate-600 dark:text-slate-400 text-[10px]">خطط دفع من 3 إلى 24 شهر.</p></div>
     </div>
   </div>
 </section>
@@ -108,21 +127,18 @@
 <section id="products" class="py-2 relative z-10">
   <div class="container mx-auto px-2 max-w-6xl">
     <div class="text-center mb-2">
-      <h2 class="text-xl font-extrabold text-royal mb-1">أحدث الأجهزة</h2>
+      <h2 class="text-xl font-extrabold text-royal dark:text-white mb-1">أحدث الأجهزة</h2>
       <div class="h-0.5 w-10 bg-brand mx-auto rounded-full shadow-sm"></div>
     </div>
     
-    <!-- شريط الفئات -->
-    <div id="categoriesContainer" class="flex overflow-x-auto gap-2 py-2 mb-2 scrollbar-hide" style="scrollbar-width: none;">
-      <!-- سيتم تعبئتها ديناميكياً -->
-    </div>
+    <div id="categoriesContainer" class="flex overflow-x-auto gap-2 py-2 mb-2 scrollbar-hide" style="scrollbar-width: none;"></div>
 
-    <div class="bg-white/60 backdrop-blur-md border border-white rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
+    <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
       <div class="relative flex-1">
         <i class="fa-solid fa-magnifying-glass absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
-        <input id="searchInput" type="text" placeholder="ابحث عن منتج..." class="w-full bg-white/80 border border-slate-200 rounded-md pr-7 pl-2 py-1.5 text-xs focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all">
+        <input id="searchInput" type="text" placeholder="ابحث عن منتج..." class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md pr-7 pl-2 py-1.5 text-xs focus:outline-none focus:border-brand transition-all">
       </div>
-      <select id="sortSelect" class="bg-white/80 border border-slate-200 rounded-md px-2 py-1.5 text-xs font-bold text-slate-600 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all md:w-32">
+      <select id="sortSelect" class="bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-brand transition-all md:w-32">
         <option value="newest">🆕 الأحدث</option>
         <option value="price-asc">💰 الأرخص</option>
         <option value="price-desc">💎 الأغلى</option>
@@ -136,20 +152,20 @@
 <section id="calc" class="py-2 relative z-10">
   <div class="container mx-auto px-2 max-w-4xl">
     <div class="text-center mb-2">
-      <h2 class="text-xl font-extrabold text-royal mb-0.5">حاسبة الأقساط</h2>
-      <p class="text-slate-600 text-[10px] font-semibold">تحكم بميزانيتك بكل شفافية</p>
+      <h2 class="text-xl font-extrabold text-royal dark:text-white mb-0.5">حاسبة الأقساط</h2>
+      <p class="text-slate-600 dark:text-slate-400 text-[10px] font-semibold">تحكم بميزانيتك بكل شفافية</p>
     </div>
-    <div class="bg-white/80 backdrop-blur-xl border border-white rounded-xl p-3 flex flex-col md:flex-row gap-3 shadow-sm">
+    <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white dark:border-slate-700 rounded-xl p-3 flex flex-col md:flex-row gap-3 shadow-sm">
       <div class="space-y-2 flex-1">
-        <div><label class="block text-[10px] font-bold text-slate-600 mb-0.5">سعر الجهاز ($)</label><input type="number" id="calcPrice" value="1000" class="w-full bg-white border border-slate-200 rounded-md px-2 py-1.5 text-xs text-royal focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all"></div>
+        <div><label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 mb-0.5">سعر الجهاز ($)</label><input type="number" id="calcPrice" value="1000" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-royal dark:text-white focus:outline-none focus:border-brand transition-all"></div>
         <div>
-          <label class="block text-[10px] font-bold text-slate-600 mb-0.5 flex justify-between"><span>الدفعة الأولى ($)</span><span class="text-brand bg-blue-50 px-1 py-0.5 rounded text-[9px]">ثابتة 50%</span></label>
-          <input type="number" id="calcDown" value="500" readonly class="w-full bg-slate-100 border border-slate-200 rounded-md px-2 py-1.5 text-xs text-slate-600 cursor-not-allowed focus:outline-none">
+          <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 mb-0.5 flex justify-between"><span>الدفعة الأولى ($)</span><span class="text-brand bg-blue-50 dark:bg-blue-900/50 dark:text-blue-400 px-1 py-0.5 rounded text-[9px]">ثابتة 50%</span></label>
+          <input type="number" id="calcDown" value="500" readonly class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-not-allowed focus:outline-none">
         </div>
-        <div><label class="block text-[10px] font-bold text-slate-600 mb-0.5">فترة السداد</label><select id="calcMonths" class="w-full bg-white border border-slate-200 rounded-md px-2 py-1.5 text-xs text-royal focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-all"><option value="3">3 أشهر</option><option value="6" selected>6 أشهر</option><option value="12">12 شهر</option><option value="24">24 شهر</option></select></div>
+        <div><label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 mb-0.5">فترة السداد</label><select id="calcMonths" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-royal dark:text-white focus:outline-none focus:border-brand transition-all"><option value="3">3 أشهر</option><option value="6" selected>6 أشهر</option><option value="12">12 شهر</option><option value="24">24 شهر</option></select></div>
       </div>
       <div class="flex flex-col justify-center gap-2 flex-1">
-        <div class="bg-white/90 p-2.5 rounded-lg border border-slate-100 flex justify-between items-center shadow-sm"><span class="text-slate-500 font-bold text-[10px]">المتبقي للتقسيط:</span><strong id="calcRemaining" class="text-sm font-extrabold text-royal">$0</strong></div>
+        <div class="bg-white/90 dark:bg-slate-900 p-2.5 rounded-lg border border-slate-100 dark:border-slate-700 flex justify-between items-center shadow-sm"><span class="text-slate-500 dark:text-slate-400 font-bold text-[10px]">المتبقي للتقسيط:</span><strong id="calcRemaining" class="text-sm font-extrabold text-royal dark:text-white">$0</strong></div>
         <div class="bg-brand p-2.5 rounded-lg flex justify-between items-center shadow-sm text-white"><span class="font-bold text-[10px]">القسط الشهري:</span><strong id="calcMonthly" class="text-base font-extrabold">$0</strong></div>
       </div>
     </div>
@@ -158,15 +174,15 @@
 
 <section id="contact" class="py-2 relative z-10">
   <div class="container mx-auto px-2 max-w-lg text-center">
-    <h2 class="text-xl font-extrabold text-royal mb-2">تواصل معنا</h2>
-    <div id="contactInfo" class="bg-white/70 backdrop-blur-lg p-2 rounded-xl border border-white shadow-sm flex flex-col gap-2"></div>
+    <h2 class="text-xl font-extrabold text-royal dark:text-white mb-2">تواصل معنا</h2>
+    <div id="contactInfo" class="bg-white/70 dark:bg-slate-800/70 backdrop-blur-lg p-2 rounded-xl border border-white dark:border-slate-700 shadow-sm flex flex-col gap-2"></div>
   </div>
 </section>
 
-<footer class="bg-white/40 backdrop-blur-md text-slate-500 py-2 text-center mt-2 border-t border-white/50 relative z-10">
+<footer class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-md text-slate-500 dark:text-slate-400 py-2 text-center mt-2 border-t border-white/50 dark:border-slate-700/50 relative z-10">
   <div class="container mx-auto px-2 max-w-lg">
-    <p id="footerSiteName" class="text-royal text-sm font-extrabold mb-1">Digital pro</p>
-    <div class="flex items-center justify-center gap-1 mb-1.5 text-[10px] text-green-700 font-bold bg-green-50/80 w-fit mx-auto px-2 py-0.5 rounded-full border border-green-200"><i class="fa-solid fa-shield-halved text-green-600"></i> بيئة تسوق آمنة ومشفرة 100%</div>
+    <p id="footerSiteName" class="text-royal dark:text-white text-sm font-extrabold mb-1">Digital pro</p>
+    <div class="flex items-center justify-center gap-1 mb-1.5 text-[10px] text-green-700 dark:text-green-400 font-bold bg-green-50/80 dark:bg-green-900/30 w-fit mx-auto px-2 py-0.5 rounded-full border border-green-200 dark:border-green-800"><i class="fa-solid fa-shield-halved text-green-600 dark:text-green-500"></i> بيئة تسوق آمنة ومشفرة 100%</div>
     <p class="text-[10px] text-slate-400">© 2026 جميع الحقوق محفوظة.</p>
   </div>
 </footer>
@@ -174,53 +190,53 @@
 <a id="whatsappBtn" href="#" target="_blank" class="fixed bottom-3 left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50"><i class="fa-brands fa-whatsapp"></i></a>
 
 <div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
-  <div class="bg-white rounded-xl w-full max-w-xl relative shadow-2xl border border-white max-h-[92vh] overflow-y-auto">
-    <button onclick="closeDetail()" class="absolute top-2 left-2 z-10 bg-white/90 text-slate-600 hover:bg-red-500 hover:text-white w-6 h-6 rounded-full flex items-center justify-center text-xs transition-colors shadow-sm"><i class="fa-solid fa-xmark"></i></button>
+  <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xl relative shadow-2xl border border-white dark:border-slate-700 max-h-[92vh] overflow-y-auto">
+    <button onclick="closeDetail()" class="absolute top-2 left-2 z-10 bg-white/90 dark:bg-slate-700 text-slate-600 dark:text-white hover:bg-red-500 hover:text-white w-6 h-6 rounded-full flex items-center justify-center text-xs transition-colors shadow-sm"><i class="fa-solid fa-xmark"></i></button>
     <div id="detailContent"></div>
   </div>
 </div>
 
 <div id="successModal" onclick="if(event.target===this)closeSuccess()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
-  <div class="bg-white rounded-xl w-full max-w-xs relative shadow-2xl border border-white text-center p-3">
+  <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xs relative shadow-2xl border border-white dark:border-slate-700 text-center p-3">
     <div class="w-10 h-10 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-2 text-xl"><i class="fa-solid fa-check"></i></div>
-    <h3 class="text-base font-extrabold text-royal mb-0.5">تم استلام طلبك!</h3><p class="text-slate-500 text-[10px] mb-2">سنتواصل معك قريباً</p>
-    <div class="bg-slate-50 rounded-lg p-2 mb-2 text-right space-y-1 border border-slate-100">
-      <div class="flex justify-between text-[10px] items-center"><span class="text-slate-500 font-bold">رقم الطلب:</span><strong id="successOrderId" class="text-royal font-extrabold text-[10px]" dir="ltr"></strong></div>
-      <div class="flex justify-between text-[10px] items-center"><span class="text-slate-500 font-bold">المنتج:</span><strong id="successProduct" class="text-royal text-[10px]"></strong></div>
-      <div class="flex justify-between text-[10px] items-center border-t border-slate-200 pt-1"><span class="text-slate-500 font-bold">القسط:</span><strong id="successMonthly" class="text-brand font-extrabold"></strong></div>
+    <h3 class="text-base font-extrabold text-royal dark:text-white mb-0.5">تم استلام طلبك!</h3><p class="text-slate-500 dark:text-slate-400 text-[10px] mb-2">سنتواصل معك قريباً</p>
+    <div class="bg-slate-50 dark:bg-slate-900 rounded-lg p-2 mb-2 text-right space-y-1 border border-slate-100 dark:border-slate-700">
+      <div class="flex justify-between text-[10px] items-center"><span class="text-slate-500 dark:text-slate-400 font-bold">رقم الطلب:</span><strong id="successOrderId" class="text-royal dark:text-white font-extrabold text-[10px]" dir="ltr"></strong></div>
+      <div class="flex justify-between text-[10px] items-center"><span class="text-slate-500 dark:text-slate-400 font-bold">المنتج:</span><strong id="successProduct" class="text-royal dark:text-white text-[10px]"></strong></div>
+      <div class="flex justify-between text-[10px] items-center border-t border-slate-200 dark:border-slate-700 pt-1"><span class="text-slate-500 dark:text-slate-400 font-bold">القسط:</span><strong id="successMonthly" class="text-brand dark:text-blue-400 font-extrabold"></strong></div>
     </div>
     <a id="successWhatsapp" href="#" target="_blank" class="w-full bg-[#25D366] text-white font-bold py-1.5 rounded-md flex items-center justify-center gap-1 hover:bg-[#20ba59] transition-colors text-[11px] mb-1"><i class="fa-brands fa-whatsapp text-base"></i> إرسال عبر واتساب</a>
-    <button onclick="closeSuccess()" class="w-full bg-slate-100 text-royal font-bold py-1.5 rounded-md text-[11px] hover:bg-slate-200 transition-colors">إغلاق</button>
+    <button onclick="closeSuccess()" class="w-full bg-slate-100 dark:bg-slate-700 text-royal dark:text-white font-bold py-1.5 rounded-md text-[11px] hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">إغلاق</button>
   </div>
 </div>
 
 <div id="modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[100] p-2">
-  <div class="bg-white rounded-xl p-3 w-full max-w-xs relative shadow-2xl border border-white">
-    <button onclick="closeModal()" class="absolute top-2 left-2 text-slate-400 hover:text-red-500 text-sm bg-slate-100 w-5 h-5 rounded-full flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
-    <h3 id="modalTitle" class="text-base font-extrabold text-royal mb-2 pl-4">طلب منتج</h3>
+  <div class="bg-white dark:bg-slate-800 rounded-xl p-3 w-full max-w-xs relative shadow-2xl border border-white dark:border-slate-700">
+    <button onclick="closeModal()" class="absolute top-2 left-2 text-slate-400 hover:text-red-500 text-sm bg-slate-100 dark:bg-slate-700 w-5 h-5 rounded-full flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
+    <h3 id="modalTitle" class="text-base font-extrabold text-royal dark:text-white mb-2 pl-4">طلب منتج</h3>
     <form id="orderForm" onsubmit="submitOrder(event)" class="space-y-2">
       <input type="hidden" id="orderProduct">
       <input type="hidden" id="isBooking" value="false">
-      <div><label class="text-[10px] font-bold text-slate-500 mb-0.5 block">الاسم</label><input type="text" id="custName" required class="w-full bg-slate-50 border border-slate-200 rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
-      <div><label class="text-[10px] font-bold text-slate-500 mb-0.5 block">الهاتف</label><input type="tel" id="custPhone" required class="w-full bg-slate-50 border border-slate-200 rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr"></div>
-      <div><label class="text-[10px] font-bold text-slate-500 mb-0.5 block">المدينة</label><input type="text" id="custCity" required class="w-full bg-slate-50 border border-slate-200 rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
+      <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الاسم</label><input type="text" id="custName" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
+      <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الهاتف</label><input type="tel" id="custPhone" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr"></div>
+      <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">المدينة</label><input type="text" id="custCity" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
       
-      <div class="flex items-start gap-2 bg-slate-50 p-2 rounded-md border border-slate-200 mt-1">
-        <input type="checkbox" id="custDelivery" onchange="updateModalCalc()" class="mt-0.5 w-4 h-4 text-brand bg-white border-slate-300 rounded focus:ring-brand cursor-pointer accent-brand shrink-0">
+      <div class="flex items-start gap-2 bg-slate-50 dark:bg-slate-900 p-2 rounded-md border border-slate-200 dark:border-slate-600 mt-1">
+        <input type="checkbox" id="custDelivery" onchange="updateModalCalc()" class="mt-0.5 w-4 h-4 text-brand bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded focus:ring-brand cursor-pointer accent-brand shrink-0">
         <label for="custDelivery" class="cursor-pointer select-none flex-1">
-          <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-truck-fast text-brand ml-1"></i> توصيل دليفري</span><span class="text-brand text-[10px] bg-blue-100 px-1.5 py-0.5 rounded font-extrabold">+$2</span></div>
-          <div class="text-[9px] text-red-500 font-bold mt-0.5 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> يُدفع فوري، ولا يُضاف للقسط.</div>
+          <div class="flex justify-between items-center"><span class="text-xs font-bold text-slate-700 dark:text-slate-300"><i class="fa-solid fa-truck-fast text-brand ml-1"></i> توصيل دليفري</span><span class="text-brand dark:text-blue-400 text-[10px] bg-blue-100 dark:bg-blue-900/50 px-1.5 py-0.5 rounded font-extrabold">+$2</span></div>
+          <div class="text-[9px] text-red-500 dark:text-red-400 font-bold mt-0.5 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> يُدفع فوري، ولا يُضاف للقسط.</div>
         </label>
       </div>
 
       <div class="grid grid-cols-2 gap-2 mt-1">
-        <div><label class="text-[9px] font-bold text-slate-500 mb-0.5 flex justify-between"><span>الدفعة ($)</span><span class="text-brand">50%</span></label><input type="number" id="custDown" readonly class="w-full bg-slate-200 border border-slate-300 rounded-md px-2 py-1.5 text-xs text-slate-600 cursor-not-allowed"></div>
-        <div><label class="text-[10px] font-bold text-slate-500 mb-0.5 block">الأشهر</label><select id="custMonths" onchange="updateModalCalc()" class="w-full bg-slate-50 border border-slate-200 rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option></select></div>
+        <div><label class="text-[9px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex justify-between"><span>الدفعة ($)</span><span class="text-brand dark:text-blue-400">50%</span></label><input type="number" id="custDown" readonly class="w-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-not-allowed"></div>
+        <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الأشهر</label><select id="custMonths" onchange="updateModalCalc()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option></select></div>
       </div>
 
-      <div class="bg-blue-50 border border-blue-100 rounded-md p-2 my-1 flex flex-col gap-1">
-        <div class="flex justify-between items-center"><span class="text-slate-600 font-bold text-[10px]">المتبقي للتقسيط:</span><strong id="modalRemaining" class="text-royal font-extrabold text-xs" dir="ltr">$0</strong></div>
-        <div class="flex justify-between items-center border-t border-blue-200 pt-1 mt-0.5"><span class="text-slate-600 font-bold text-[10px]">القسط الشهري:</span><strong id="modalMonthly" class="text-brand font-extrabold text-sm" dir="ltr">$0</strong></div>
+      <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-md p-2 my-1 flex flex-col gap-1">
+        <div class="flex justify-between items-center"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">المتبقي للتقسيط:</span><strong id="modalRemaining" class="text-royal dark:text-white font-extrabold text-xs" dir="ltr">$0</strong></div>
+        <div class="flex justify-between items-center border-t border-blue-200 dark:border-blue-800 pt-1 mt-0.5"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">القسط الشهري:</span><strong id="modalMonthly" class="text-brand dark:text-blue-400 font-extrabold text-sm" dir="ltr">$0</strong></div>
       </div>
 
       <button type="submit" id="submitBtn" class="w-full bg-brand text-white font-bold text-xs py-2 rounded-md mt-1 shadow-sm hover:bg-blue-700 transition-colors">تأكيد الطلب</button>
