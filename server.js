@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 3000;
 const DATA = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA)) fs.mkdirSync(DATA);
 
-// === إعدادات Cloudinary ===
+// إعدادات Cloudinary
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
@@ -23,8 +23,10 @@ const storage = new CloudinaryStorage({
   params: {
     folder: 'digital_pro_uploads',
     allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
+    resource_type: 'auto',
   },
 });
+
 const upload = multer({ storage: storage });
 
 function read(name, def = []) {
@@ -62,44 +64,25 @@ async function sendTelegramMessage(text) {
   } catch (err) { console.error('فشل إرسال إشعار تلجرام:', err); }
 }
 
-// === تتبع الزوار بدقة عالية ===
 app.get('/', async (req, res) => {
   if (!req.session.visited) {
     req.session.visited = true;
     let ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
     if (ip && ip.includes(',')) ip = ip.split(',')[0].trim();
     if (ip === '::1' || ip === '127.0.0.1') ip = 'Localhost';
-
     const ua = req.headers['user-agent'] || '';
     let device = 'كمبيوتر 🖥️';
     if (/mobile/i.test(ua)) device = 'هاتف 📱';
     if (/tablet|ipad/i.test(ua)) device = 'تابلت 📟';
-    let os = 'غير معروف';
-    if (/windows/i.test(ua)) os = 'Windows';
-    else if (/mac/i.test(ua)) os = 'MacOS';
-    else if (/android/i.test(ua)) os = 'Android';
-    else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
-    else if (/linux/i.test(ua)) os = 'Linux';
-    let browser = 'غير معروف';
-    if (/chrome/i.test(ua) && !/edg/i.test(ua)) browser = 'Google Chrome';
-    else if (/safari/i.test(ua) && !/chrome/i.test(ua)) browser = 'Safari';
-    else if (/firefox/i.test(ua)) browser = 'Firefox';
-    else if (/edg/i.test(ua)) browser = 'Microsoft Edge';
-
     let location = 'غير معروف 🌐';
-    let isVPN = false;
     try {
       if (ip !== 'Localhost') {
         const geoRes = await fetch(`https://ipapi.co/${ip}/json/`);
         const geoData = await geoRes.json();
-        if (!geoData.error) {
-          location = `${geoData.country_name || geoData.country} - ${geoData.city || geoData.region}`;
-          if (geoData.org && (geoData.org.includes('Google') || geoData.org.includes('Amazon') || geoData.org.includes('Cloudflare'))) isVPN = true;
-        }
+        if (!geoData.error) location = `${geoData.country_name || geoData.country} - ${geoData.city || geoData.region}`;
       }
     } catch (e) {}
-
-    let msg = `👁️ *زائر جديد دخل الموقع!*\n\n🌐 *الآي بي:* \`${ip}\`\n📍 *الموقع:* ${location} ${isVPN ? '⚠️ (VPN محتمل)' : ''}\n💻 *الجهاز:* ${device} - ${os}\n🌍 *المتصفح:* ${browser}\n⏰ *الوقت:* ${new Date().toLocaleString('ar-SY')}\n\nℹ️ _ملاحظة: لا يمكن معرفة يوزر تلجرام الزائر إلا إذا قام بتسجيل الدخول._`;
+    let msg = `👁️ *زائر جديد دخل الموقع!*\n\n🌐 *الآي بي:* \`${ip}\`\n📍 *الموقع:* ${location}\n💻 *الجهاز:* ${device}\n⏰ *الوقت:* ${new Date().toLocaleString('ar-SY')}`;
     sendTelegramMessage(msg);
   }
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -140,9 +123,15 @@ app.post('/api/login', (req, res) => {
 app.post('/api/logout', (req, res) => { req.session.destroy(); res.json({ ok: true }); });
 app.get('/api/auth', (req, res) => res.json({ isAdmin: !!req.session.isAdmin }));
 
-app.post('/api/upload', admin, upload.single('image'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'لم يتم اختيار صورة' });
-  res.json({ ok: true, url: req.file.path });
+app.post('/api/upload', admin, (req, res) => {
+  upload.single('image')(req, res, (err) => {
+    if (err) {
+      console.error('خطأ في الرفع:', err);
+      return res.status(500).json({ error: 'حدث خطأ أثناء رفع الصورة: ' + err.message });
+    }
+    if (!req.file) return res.status(400).json({ error: 'لم يتم استلام أي صورة.' });
+    res.json({ ok: true, url: req.file.path });
+  });
 });
 
 app.post('/api/banners', admin, (req, res) => {
