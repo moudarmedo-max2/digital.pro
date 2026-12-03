@@ -3,20 +3,29 @@ const session = require('express-session');
 const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
+const cloudinary = require('cloudinary').v2;
+const { CloudinaryStorage } = require('multer-storage-cloudinary');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DATA = path.join(__dirname, 'data');
 if (!fs.existsSync(DATA)) fs.mkdirSync(DATA);
 
-const UPLOADS = path.join(__dirname, 'public', 'uploads');
-if (!fs.existsSync(UPLOADS)) fs.mkdirSync(UPLOADS, { recursive: true });
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, UPLOADS),
-  filename: (req, file, cb) => cb(null, Date.now() + '-' + Math.round(Math.random() * 1E9) + path.extname(file.originalname))
+// === إعدادات Cloudinary ===
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
 });
-const upload = multer({ storage });
+
+const storage = new CloudinaryStorage({
+  cloudinary: cloudinary,
+  params: {
+    folder: 'digital_pro_uploads',
+    allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
+  },
+});
+const upload = multer({ storage: storage });
 
 function read(name, def = []) {
   const f = path.join(DATA, name + '.json');
@@ -36,7 +45,7 @@ if (!fs.existsSync(path.join(DATA, 'settings.json'))) {
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.set('trust proxy', true); // هام جداً لمعرفة IP الحقيقي
+app.set('trust proxy', true);
 app.use(session({
   secret: 'change-this-secret-2024', resave: false, saveUninitialized: false, cookie: { maxAge: 86400000 }
 }));
@@ -57,58 +66,40 @@ async function sendTelegramMessage(text) {
 app.get('/', async (req, res) => {
   if (!req.session.visited) {
     req.session.visited = true;
-    
-    // 1. استخراج الآي بي الحقيقي
     let ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
     if (ip && ip.includes(',')) ip = ip.split(',')[0].trim();
     if (ip === '::1' || ip === '127.0.0.1') ip = 'Localhost';
 
-    // 2. تحليل جهاز الزائر
     const ua = req.headers['user-agent'] || '';
     let device = 'كمبيوتر 🖥️';
     if (/mobile/i.test(ua)) device = 'هاتف 📱';
     if (/tablet|ipad/i.test(ua)) device = 'تابلت 📟';
-    
-    let os = 'نظام غير معروف';
+    let os = 'غير معروف';
     if (/windows/i.test(ua)) os = 'Windows';
     else if (/mac/i.test(ua)) os = 'MacOS';
     else if (/android/i.test(ua)) os = 'Android';
     else if (/iphone|ipad|ipod/i.test(ua)) os = 'iOS';
     else if (/linux/i.test(ua)) os = 'Linux';
-
-    let browser = 'متصفح غير معروف';
+    let browser = 'غير معروف';
     if (/chrome/i.test(ua) && !/edg/i.test(ua)) browser = 'Google Chrome';
     else if (/safari/i.test(ua) && !/chrome/i.test(ua)) browser = 'Safari';
     else if (/firefox/i.test(ua)) browser = 'Firefox';
     else if (/edg/i.test(ua)) browser = 'Microsoft Edge';
 
-    // 3. جلب الموقع الجغرافي (بخدمة أدق)
     let location = 'غير معروف 🌐';
     let isVPN = false;
     try {
       if (ip !== 'Localhost') {
         const geoRes = await fetch(`https://ipapi.co/${ip}/json/`);
         const geoData = await geoRes.json();
-        
         if (!geoData.error) {
           location = `${geoData.country_name || geoData.country} - ${geoData.city || geoData.region}`;
-          // إذا كانت الشركة المزودة هي جوجل أو أمازون أو Cloudflare، فهذا يعني غالباً VPN
-          if (geoData.org && (geoData.org.includes('Google') || geoData.org.includes('Amazon') || geoData.org.includes('Cloudflare'))) {
-             isVPN = true;
-          }
+          if (geoData.org && (geoData.org.includes('Google') || geoData.org.includes('Amazon') || geoData.org.includes('Cloudflare'))) isVPN = true;
         }
       }
-    } catch (e) { console.error('GeoIP Error'); }
+    } catch (e) {}
 
-    // 4. صياغة الرسالة بشكل احترافي وواضح
-    let msg = `👁️ *زائر جديد دخل الموقع!*\n\n`;
-    msg += `🌐 *الآي بي:* \`${ip}\`\n`;
-    msg += `📍 *الموقع:* ${location} ${isVPN ? '⚠️ (VPN محتمل)' : ''}\n`;
-    msg += `💻 *الجهاز:* ${device} - ${os}\n`;
-    msg += `🌍 *المتصفح:* ${browser}\n`;
-    msg += `⏰ *الوقت:* ${new Date().toLocaleString('ar-SY')}\n\n`;
-    msg += `ℹ️ _ملاحظة: لا يمكن معرفة اسم أو يوزر تلجرام الزائر إلا إذا قام بتسجيل الدخول._`;
-
+    let msg = `👁️ *زائر جديد دخل الموقع!*\n\n🌐 *الآي بي:* \`${ip}\`\n📍 *الموقع:* ${location} ${isVPN ? '⚠️ (VPN محتمل)' : ''}\n💻 *الجهاز:* ${device} - ${os}\n🌍 *المتصفح:* ${browser}\n⏰ *الوقت:* ${new Date().toLocaleString('ar-SY')}\n\nℹ️ _ملاحظة: لا يمكن معرفة يوزر تلجرام الزائر إلا إذا قام بتسجيل الدخول._`;
     sendTelegramMessage(msg);
   }
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -122,37 +113,23 @@ app.get('/api/products', (req, res) => res.json(read('products')));
 app.get('/api/banners', (req, res) => res.json(read('banners')));
 app.get('/api/settings', (req, res) => { const { adminPassword, ...s } = read('settings', {}); res.json(s); });
 
-// === استقبال الطلبات ===
 app.post('/api/orders', async (req, res) => {
   const orders = read('orders');
   const order = { id: 'ORD' + Date.now(), ...req.body, status: 'pending', createdAt: new Date().toISOString() };
   orders.push(order);
   write('orders', orders);
-  
   try {
     const products = read('products');
     const product = products.find(p => p.id === order.productId);
     const pName = product ? product.name : 'غير معروف';
     const type = order.isBooking ? 'حجز' : 'طلب';
-    
-    // إضافة تفاصيل التوصيل
     let deliveryInfo = order.delivery ? `نعم (+$${order.deliveryFee})` : 'لا (استلام)';
-
-    const msg = `🚨 *${type} جديد!*\n\n` +
-                `📦 *المنتج:* ${pName}\n` +
-                `👤 *الاسم:* ${order.customerName}\n` +
-                `📱 *الهاتف:* ${order.phone}\n` +
-                `📍 *المدينة:* ${order.city}\n` +
-                `🚚 *التوصيل:* ${deliveryInfo}\n` +
-                `💰 *الدفعة الأولى:* $${Number(order.downPayment).toLocaleString()}\n` +
-                `📅 *الأشهر:* ${order.months}`;
+    const msg = `🚨 *${type} جديد!*\n\n📦 *المنتج:* ${pName}\n👤 *الاسم:* ${order.customerName}\n📱 *الهاتف:* ${order.phone}\n📍 *المدينة:* ${order.city}\n🚚 *التوصيل:* ${deliveryInfo}\n💰 *الدفعة الأولى:* $${Number(order.downPayment).toLocaleString()}\n📅 *الأشهر:* ${order.months}`;
     sendTelegramMessage(msg);
   } catch (err) {}
-  
   res.json({ ok: true, orderId: order.id });
 });
 
-// === Auth ===
 app.post('/api/login', (req, res) => {
   const s = read('settings', {});
   if (req.body.password === (s.adminPassword || 'admin123')) {
@@ -163,10 +140,9 @@ app.post('/api/login', (req, res) => {
 app.post('/api/logout', (req, res) => { req.session.destroy(); res.json({ ok: true }); });
 app.get('/api/auth', (req, res) => res.json({ isAdmin: !!req.session.isAdmin }));
 
-// === رفع الصور والبانرات ===
 app.post('/api/upload', admin, upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'لم يتم اختيار صورة' });
-  res.json({ ok: true, url: '/uploads/' + req.file.filename });
+  res.json({ ok: true, url: req.file.path });
 });
 
 app.post('/api/banners', admin, (req, res) => {
@@ -178,7 +154,6 @@ app.delete('/api/banners/:id', admin, (req, res) => {
   write('banners', read('banners').filter(b => b.id !== req.params.id)); res.json({ ok: true });
 });
 
-// === إدارة المنتجات والطلبات والإعدادات ===
 app.post('/api/products', admin, (req, res) => {
   const products = read('products');
   const p = { id: Date.now().toString(), ...req.body, createdAt: new Date().toISOString() };
