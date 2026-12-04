@@ -94,13 +94,11 @@ const admin = (req, res, next) => req.session.isAdmin ? next() : res.status(401)
 
 app.get('/api/products', (req, res) => res.json(read('products')));
 
-// ✨ هنا السر: قراءة الصور مباشرة من Cloudinary بدلاً من الملفات المحلية ✨
+// ✨ هنا التعديل: جلب الصور التي تحمل الوسم banner فقط ✨
 app.get('/api/banners', async (req, res) => {
   try {
-    const result = await cloudinary.api.resources({
-      type: 'upload',
-      prefix: 'digital_pro_uploads/Banners',
-      max_results: 100
+    const result = await cloudinary.api.resources_by_tag('banner', {
+      max_results: 20
     });
     const banners = result.resources.map(img => ({
       id: img.public_id,
@@ -157,7 +155,6 @@ app.post('/api/banners', admin, (req, res) => {
   res.json({ ok: true, message: 'تم الرفع إلى Cloudinary بنجاح' });
 });
 
-// ✨ الحذف أيضاً يتم مباشرة من Cloudinary ✨
 app.delete('/api/banners/:id', admin, async (req, res) => {
   try {
     await cloudinary.uploader.destroy(req.params.id);
