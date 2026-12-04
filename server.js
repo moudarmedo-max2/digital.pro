@@ -4,13 +4,13 @@ const path = require('path');
 const multer = require('multer');
 const cloudinary = require('cloudinary').v2;
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
-const mongoose = require('mongoose'); // تمت إضافة قاعدة البيانات
+const mongoose = require('mongoose');
+const MongoStore = require('connect-mongo'); // تمت إضافة هذا السطر
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const MONGODB_URI = process.env.MONGODB_URI;
 
-// الاتصال بقاعدة البيانات السحابية
 if (MONGODB_URI) {
   mongoose.connect(MONGODB_URI).then(() => console.log('✅ متصل بقاعدة البيانات MongoDB بنجاح'));
 } else {
@@ -38,7 +38,6 @@ async function write(name, data) {
   } catch (err) { console.error('DB Write Error:', err); }
 }
 
-// إنشاء البيانات الأولية إذا كانت القاعدة فارغة
 async function initDB() {
   if (!MONGODB_URI) return;
   const state = await State.findOne();
@@ -57,7 +56,6 @@ async function initDB() {
 }
 initDB();
 
-// إعدادات Cloudinary
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
@@ -73,7 +71,15 @@ const upload = multer({ storage: storage });
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.set('trust proxy', true);
-app.use(session({ secret: 'change-this-secret-2024', resave: false, saveUninitialized: false, cookie: { maxAge: 86400000 } }));
+
+// هنا التعديل: استخدام قاعدة البيانات لحفظ الجلسات
+app.use(session({
+  secret: 'change-this-secret-2024',
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({ mongoUrl: MONGODB_URI }), // هذا السطر يمنع تسجيل الخروج التلقائي
+  cookie: { maxAge: 86400000 }
+}));
 
 async function sendTelegramMessage(text) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
