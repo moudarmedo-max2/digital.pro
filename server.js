@@ -1,4 +1,5 @@
 const express = require('express');
+const compression = require('compression');
 const session = require('express-session');
 const path = require('path');
 const multer = require('multer');
@@ -67,7 +68,7 @@ const storage = new CloudinaryStorage({
   params: { folder: 'digital_pro_uploads', allowed_formats: ['jpg', 'png', 'jpeg', 'webp'], resource_type: 'auto' },
 });
 const upload = multer({ storage: storage });
-
+app.use(compression());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.set('trust proxy', true);
