@@ -93,7 +93,26 @@ app.use(express.static(path.join(__dirname, 'public')));
 const admin = (req, res, next) => req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
 
 app.get('/api/products', (req, res) => res.json(read('products')));
-app.get('/api/banners', (req, res) => res.json(read('banners')));
+
+// ✨ هنا السر: قراءة الصور مباشرة من Cloudinary بدلاً من الملفات المحلية ✨
+app.get('/api/banners', async (req, res) => {
+  try {
+    const result = await cloudinary.api.resources({
+      type: 'upload',
+      prefix: 'digital_pro_uploads/',
+      max_results: 100
+    });
+    const banners = result.resources.map(img => ({
+      id: img.public_id,
+      url: img.secure_url
+    }));
+    res.json(banners);
+  } catch (err) {
+    console.error('خطأ في جلب الصور من Cloudinary:', err);
+    res.json([]);
+  }
+});
+
 app.get('/api/settings', (req, res) => { const { adminPassword, ...s } = read('settings', {}); res.json(s); });
 
 app.post('/api/orders', async (req, res) => {
@@ -135,12 +154,17 @@ app.post('/api/upload', admin, (req, res) => {
 });
 
 app.post('/api/banners', admin, (req, res) => {
-  const banners = read('banners');
-  const b = { id: Date.now().toString(), url: req.body.url };
-  banners.push(b); write('banners', banners); res.json(b);
+  res.json({ ok: true, message: 'تم الرفع إلى Cloudinary بنجاح' });
 });
-app.delete('/api/banners/:id', admin, (req, res) => {
-  write('banners', read('banners').filter(b => b.id !== req.params.id)); res.json({ ok: true });
+
+// ✨ الحذف أيضاً يتم مباشرة من Cloudinary ✨
+app.delete('/api/banners/:id', admin, async (req, res) => {
+  try {
+    await cloudinary.uploader.destroy(req.params.id);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: 'حدث خطأ أثناء الحذف' });
+  }
 });
 
 app.post('/api/products', admin, (req, res) => {
