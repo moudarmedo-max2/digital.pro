@@ -1,0 +1,23 @@
+
+{
+  "name": "Digital Pro",
+  "short_name": "Digital Pro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/u8holvbr/image/upload/v1796427305/file_00000000212481f4b2fe0fbc2e9e2ddd.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://res.cloudinary.com/u8holvbr/image/upload/v1796427305/file_00000000212481f4b2fe0fbc2e9e2ddd.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
