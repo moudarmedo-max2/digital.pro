@@ -1,15 +1,61 @@
 const express = require('express');
 const session = require('express-session');
-const fs = require('fs');
 const path = require('path');
 const multer = require('multer');
 const cloudinary = require('cloudinary').v2;
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
+const mongoose = require('mongoose'); // تمت إضافة قاعدة البيانات
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DATA = path.join(__dirname, 'data');
-if (!fs.existsSync(DATA)) fs.mkdirSync(DATA);
+const MONGODB_URI = process.env.MONGODB_URI;
+
+// الاتصال بقاعدة البيانات السحابية
+if (MONGODB_URI) {
+  mongoose.connect(MONGODB_URI).then(() => console.log('✅ متصل بقاعدة البيانات MongoDB بنجاح'));
+} else {
+  console.error('❌ تنبيه: لم يتم العثور على MONGODB_URI');
+}
+
+const StateSchema = new mongoose.Schema({ data: Object });
+const State = mongoose.model('State', StateSchema);
+
+async function read(name, def = []) {
+  try {
+    const state = await State.findOne();
+    if (!state || !state.data[name]) return def;
+    return state.data[name];
+  } catch (err) { return def; }
+}
+
+async function write(name, data) {
+  try {
+    let state = await State.findOne();
+    if (!state) state = new State({ data: {} });
+    state.data[name] = data;
+    state.markModified('data');
+    await state.save();
+  } catch (err) { console.error('DB Write Error:', err); }
+}
+
+// إنشاء البيانات الأولية إذا كانت القاعدة فارغة
+async function initDB() {
+  if (!MONGODB_URI) return;
+  const state = await State.findOne();
+  if (!state) {
+    await State.create({
+      data: {
+        products: [], banners: [], orders: [],
+        settings: {
+          siteName: 'Digital pro', phone: '+963 999 999 999', whatsapp: '963999999999',
+          address: 'النبك - ريف دمشق', adminPassword: 'admin123', currency: 'ل.س'
+        }
+      }
+    });
+    console.log('✅ تم إنشاء قاعدة البيانات الأولية');
+  }
+}
+initDB();
 
 // إعدادات Cloudinary
 cloudinary.config({
@@ -20,37 +66,14 @@ cloudinary.config({
 
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
-  params: {
-    folder: 'digital_pro_uploads',
-    allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
-    resource_type: 'auto',
-  },
+  params: { folder: 'digital_pro_uploads', allowed_formats: ['jpg', 'png', 'jpeg', 'webp'], resource_type: 'auto' },
 });
-
 const upload = multer({ storage: storage });
-
-function read(name, def = []) {
-  const f = path.join(DATA, name + '.json');
-  if (!fs.existsSync(f)) return def;
-  try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; }
-}
-function write(name, data) {
-  fs.writeFileSync(path.join(DATA, name + '.json'), JSON.stringify(data, null, 2));
-}
-
-if (!fs.existsSync(path.join(DATA, 'settings.json'))) {
-  write('settings', {
-    siteName: 'Digital pro', phone: '+963 999 999 999', whatsapp: '963999999999',
-    address: 'النبك - ريف دمشق', adminPassword: 'admin123', currency: 'ل.س'
-  });
-}
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.set('trust proxy', true);
-app.use(session({
-  secret: 'change-this-secret-2024', resave: false, saveUninitialized: false, cookie: { maxAge: 86400000 }
-}));
+app.use(session({ secret: 'change-this-secret-2024', resave: false, saveUninitialized: false, cookie: { maxAge: 86400000 } }));
 
 async function sendTelegramMessage(text) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
@@ -61,7 +84,7 @@ async function sendTelegramMessage(text) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: text, parse_mode: 'Markdown' })
     });
-  } catch (err) { console.error('فشل إرسال إشعار تلجرام:', err); }
+  } catch (err) {}
 }
 
 app.get('/', async (req, res) => {
@@ -92,34 +115,25 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const admin = (req, res, next) => req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
 
-app.get('/api/products', (req, res) => res.json(read('products')));
+app.get('/api/products', async (req, res) => res.json(await read('products')));
 
-// ✨ هنا التعديل: جلب الصور التي تحمل الوسم banner فقط ✨
 app.get('/api/banners', async (req, res) => {
   try {
-    const result = await cloudinary.api.resources_by_tag('banner', {
-      max_results: 20
-    });
-    const banners = result.resources.map(img => ({
-      id: img.public_id,
-      url: img.secure_url
-    }));
+    const result = await cloudinary.api.resources_by_tag('banner', { max_results: 20 });
+    const banners = result.resources.map(img => ({ id: img.public_id, url: img.secure_url }));
     res.json(banners);
-  } catch (err) {
-    console.error('خطأ في جلب الصور من Cloudinary:', err);
-    res.json([]);
-  }
+  } catch (err) { res.json([]); }
 });
 
-app.get('/api/settings', (req, res) => { const { adminPassword, ...s } = read('settings', {}); res.json(s); });
+app.get('/api/settings', async (req, res) => { const { adminPassword, ...s } = await read('settings', {}); res.json(s); });
 
 app.post('/api/orders', async (req, res) => {
-  const orders = read('orders');
+  const orders = await read('orders');
   const order = { id: 'ORD' + Date.now(), ...req.body, status: 'pending', createdAt: new Date().toISOString() };
   orders.push(order);
-  write('orders', orders);
+  await write('orders', orders);
   try {
-    const products = read('products');
+    const products = await read('products');
     const product = products.find(p => p.id === order.productId);
     const pName = product ? product.name : 'غير معروف';
     const type = order.isBooking ? 'حجز' : 'طلب';
@@ -130,11 +144,10 @@ app.post('/api/orders', async (req, res) => {
   res.json({ ok: true, orderId: order.id });
 });
 
-app.post('/api/login', (req, res) => {
-  const s = read('settings', {});
+app.post('/api/login', async (req, res) => {
+  const s = await read('settings', {});
   if (req.body.password === (s.adminPassword || 'admin123')) {
-    req.session.isAdmin = true;
-    res.json({ ok: true });
+    req.session.isAdmin = true; res.json({ ok: true });
   } else res.status(401).json({ error: 'كلمة مرور خاطئة' });
 });
 app.post('/api/logout', (req, res) => { req.session.destroy(); res.json({ ok: true }); });
@@ -142,50 +155,39 @@ app.get('/api/auth', (req, res) => res.json({ isAdmin: !!req.session.isAdmin }))
 
 app.post('/api/upload', admin, (req, res) => {
   upload.single('image')(req, res, (err) => {
-    if (err) {
-      console.error('خطأ في الرفع:', err);
-      return res.status(500).json({ error: 'حدث خطأ أثناء رفع الصورة: ' + err.message });
-    }
+    if (err) return res.status(500).json({ error: 'حدث خطأ: ' + err.message });
     if (!req.file) return res.status(400).json({ error: 'لم يتم استلام أي صورة.' });
     res.json({ ok: true, url: req.file.path });
   });
 });
 
-app.post('/api/banners', admin, (req, res) => {
-  res.json({ ok: true, message: 'تم الرفع إلى Cloudinary بنجاح' });
-});
-
+app.post('/api/banners', admin, (req, res) => { res.json({ ok: true }); });
 app.delete('/api/banners/:id', admin, async (req, res) => {
-  try {
-    await cloudinary.uploader.destroy(req.params.id);
-    res.json({ ok: true });
-  } catch (err) {
-    res.status(500).json({ error: 'حدث خطأ أثناء الحذف' });
-  }
+  try { await cloudinary.uploader.destroy(req.params.id); res.json({ ok: true }); } catch (err) { res.status(500).json({ error: 'حدث خطأ' }); }
 });
 
-app.post('/api/products', admin, (req, res) => {
-  const products = read('products');
+app.post('/api/products', admin, async (req, res) => {
+  const products = await read('products');
   const p = { id: Date.now().toString(), ...req.body, createdAt: new Date().toISOString() };
-  products.push(p); write('products', products); res.json(p);
+  products.push(p); await write('products', products); res.json(p);
 });
-app.put('/api/products/:id', admin, (req, res) => {
-  const products = read('products'); const i = products.findIndex(p => p.id === req.params.id);
+app.put('/api/products/:id', admin, async (req, res) => {
+  const products = await read('products'); const i = products.findIndex(p => p.id === req.params.id);
   if (i < 0) return res.status(404).json({ error: 'غير موجود' });
-  products[i] = { ...products[i], ...req.body }; write('products', products); res.json(products[i]);
+  products[i] = { ...products[i], ...req.body }; await write('products', products); res.json(products[i]);
 });
-app.delete('/api/products/:id', admin, (req, res) => {
-  write('products', read('products').filter(p => p.id !== req.params.id)); res.json({ ok: true });
+app.delete('/api/products/:id', admin, async (req, res) => {
+  await write('products', (await read('products')).filter(p => p.id !== req.params.id)); res.json({ ok: true });
 });
 
-app.get('/api/orders', admin, (req, res) => res.json(read('orders')));
-app.put('/api/orders/:id', admin, (req, res) => {
-  const orders = read('orders'); const i = orders.findIndex(o => o.id === req.params.id);
+app.get('/api/orders', admin, async (req, res) => res.json(await read('orders')));
+app.put('/api/orders/:id', admin, async (req, res) => {
+  const orders = await read('orders'); const i = orders.findIndex(o => o.id === req.params.id);
   if (i < 0) return res.status(404).json({ error: 'غير موجود' });
-  orders[i] = { ...orders[i], ...req.body }; write('orders', orders); res.json(orders[i]);
+  orders[i] = { ...orders[i], ...req.body }; await write('orders', orders); res.json(orders[i]);
 });
-app.put('/api/settings', admin, (req, res) => {
-  const current = read('settings', {}); write('settings', { ...current, ...req.body }); res.json({ ok: true });
+app.put('/api/settings', admin, async (req, res) => {
+  const current = await read('settings', {}); await write('settings', { ...current, ...req.body }); res.json({ ok: true });
 });
 
 app.listen(PORT, '0.0.0.0', () => console.log('✅ السيرفر يعمل على المنفذ ' + PORT));
