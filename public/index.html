@@ -276,5 +276,34 @@
   });
 </script>
 <!-- ================================== -->
+  <!-- ✨ الكود السحري لصوت النقرات الملكية ✨ -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    let audioCtx;
+
+    document.body.addEventListener('click', function(e) {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1200, audioCtx.currentTime); 
+      osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.05);
+
+      gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.1);
+    });
+  });
+</script>
+<!-- ========================================== -->
 </body>
           </html>
