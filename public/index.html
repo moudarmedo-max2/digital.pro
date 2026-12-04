@@ -249,34 +249,7 @@
 </div>
 
 <script src="/js/main.js"></script>
-  <!-- ✨ الكود السحري لتسريع الصور ✨ -->
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    function optimizeImages() {
-      document.querySelectorAll('img').forEach(img => {
-        if (!img.hasAttribute('loading')) {
-          img.setAttribute('loading', 'lazy');
-        }
-        if (img.src && img.src.includes('res.cloudinary.com') && img.src.includes('/upload/')) {
-          if (!img.src.includes('f_auto') && !img.src.includes('q_auto')) {
-            img.src = img.src.replace('/upload/', '/upload/f_auto,q_auto,w_800/');
-          }
-        }
-      });
-    }
-    optimizeImages();
-    const observer = new MutationObserver(function(mutations) {
-      mutations.forEach(function(mutation) {
-        if (mutation.addedNodes.length) {
-          optimizeImages();
-        }
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-</script>
-<!-- ================================== -->
-  <!-- ✨ الكود السحري لصوت النقرات الملكية ✨ -->
+<!-- ✨ الكود السحري لصوت النقرات الملكية (الهادئ والعميق) ✨ -->
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     let audioCtx;
@@ -290,17 +263,20 @@
       const gainNode = audioCtx.createGain();
 
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(1200, audioCtx.currentTime); 
-      osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.05);
+      
+      // تردد أعمق (من 400 إلى 100) لإعطاء إحساس بالنقرة الثقيلة
+      osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
+      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
 
-      gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+      // مستوى صوت هادئ ومريح، مع تلاشي أبطأ (0.2 ثانية)
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
 
       osc.connect(gainNode);
       gainNode.connect(audioCtx.destination);
 
       osc.start();
-      osc.stop(audioCtx.currentTime + 0.1);
+      osc.stop(audioCtx.currentTime + 0.2);
     });
   });
 </script>
