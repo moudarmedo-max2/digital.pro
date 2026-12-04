@@ -99,7 +99,7 @@ app.get('/api/banners', async (req, res) => {
   try {
     const result = await cloudinary.api.resources({
       type: 'upload',
-      prefix: 'digital_pro_uploads/',
+      prefix: 'digital_pro_uploads/Banners',
       max_results: 100
     });
     const banners = result.resources.map(img => ({
