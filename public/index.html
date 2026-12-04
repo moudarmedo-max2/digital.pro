@@ -249,5 +249,32 @@
 </div>
 
 <script src="/js/main.js"></script>
+  <!-- ✨ الكود السحري لتسريع الصور ✨ -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    function optimizeImages() {
+      document.querySelectorAll('img').forEach(img => {
+        if (!img.hasAttribute('loading')) {
+          img.setAttribute('loading', 'lazy');
+        }
+        if (img.src && img.src.includes('res.cloudinary.com') && img.src.includes('/upload/')) {
+          if (!img.src.includes('f_auto') && !img.src.includes('q_auto')) {
+            img.src = img.src.replace('/upload/', '/upload/f_auto,q_auto,w_800/');
+          }
+        }
+      });
+    }
+    optimizeImages();
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.addedNodes.length) {
+          optimizeImages();
+        }
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+<!-- ================================== -->
 </body>
           </html>
