@@ -352,16 +352,42 @@ if ('serviceWorker' in navigator) {
   });
 </script>
 <!-- ========================================== -->
-<!-- زر تثبيت التطبيق (في الأعلى) -->
-<button id="installBtn" style="display:none; position:fixed; top-[80px]; left:50%; transform:translateX(-50%); z-index:10000; background:#1D4ED8; color:#fff; padding:10px 20px; border-radius:50px; font-weight:bold; font-size:14px; box-shadow:0 4px 15px rgba(0,0,0,0.3); border: 2px solid #fff; width: max-content; animation: floatCrown 3s ease-in-out infinite;">
-  📲 تثبيت تطبيق Digital Pro
-</button>
+<!-- 👑 شريط تثبيت التطبيق الملكي (يظهر فوراً) 👑 -->
+<div id="installBanner" style="display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 10000; background: linear-gradient(135deg, #1D4ED8, #0A192F); color: white; padding: 12px 20px; border-radius: 50px; box-shadow: 0 10px 25px rgba(29, 78, 216, 0.4); border: 2px solid #d4af37; width: 90%; max-width: 350px; align-items: center; justify-content: space-between; animation: popIn 0.5s ease-out;">
+  
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <i class="fa-solid fa-download text-xl" style="color: #d4af37;"></i>
+    <div>
+      <div style="font-weight: bold; font-size: 14px;">ثبّت تطبيق Digital Pro</div>
+      <div style="font-size: 10px; color: #cbd5e1;">تصفح أسرع وتوصل بالعروض أولاً</div>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="installBtn" style="background: #d4af37; color: #0A192F; border: none; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; cursor: pointer;">تثبيت</button>
+    <span id="closeInstallBanner" style="cursor: pointer; font-size: 20px; color: #94a3b8; line-height: 1;">&times;</span>
+  </div>
+</div>
 
 <script>
+  // 1. إظهار الشريط فوراً عند الدخول (إذا لم يقم الزائر بإغلاقه سابقاً)
+  window.addEventListener('load', function() {
+    if (!localStorage.getItem('hideInstallBanner')) {
+      setTimeout(() => {
+        document.getElementById('installBanner').style.display = 'flex';
+      }, 1000); // يظهر بعد ثانية واحدة
+    }
+  });
+
+  // 2. إغلاق الشريط عند الضغط على X
+  document.getElementById('closeInstallBanner').addEventListener('click', function() {
+    document.getElementById('installBanner').style.display = 'none';
+    localStorage.setItem('hideInstallBanner', 'true'); // لا يظهر مرة أخرى
+  });
+
+  // 3. تفعيل التطبيق وربط زر التثبيت
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' })
-      .then(() => console.log('✅ التطبيق جاهز'))
-      .catch((err) => console.log('خطأ:', err));
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => console.log(err));
   }
 
   let deferredPrompt;
@@ -370,15 +396,19 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    installBtn.style.display = 'block';
   });
 
   installBtn.addEventListener('click', async () => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') installBtn.style.display = 'none';
+      if (outcome === 'accepted') {
+        document.getElementById('installBanner').style.display = 'none';
+      }
       deferredPrompt = null;
+    } else {
+      // إذا لم يكن المتصفح جاهزاً بعد (يحتاج تفاعل أكثر)
+      alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
     }
   });
 </script>
