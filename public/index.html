@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
+  <link rel="manifest" href="/manifest.json">
   <link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -351,5 +352,35 @@ if ('serviceWorker' in navigator) {
   });
 </script>
 <!-- ========================================== -->
+  <!-- كود تفعيل التطبيق وزر التثبيت -->
+<button id="installBtn" style="display:none; position:fixed; bottom-[150px]; left:50%; transform:translateX(-50%); z-index:10000; background:#1D4ED8; color:#fff; padding:10px 20px; border-radius:50px; font-weight:bold; font-size:14px; box-shadow:0 4px 15px rgba(0,0,0,0.3); border: 2px solid #fff;">
+  📲 تثبيت تطبيق Digital Pro
+</button>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' })
+      .then(() => console.log('✅ التطبيق جاهز'))
+      .catch((err) => console.log('خطأ:', err));
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') installBtn.style.display = 'none';
+      deferredPrompt = null;
+    }
+  });
+</script>
 </body>
           </html>
