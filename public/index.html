@@ -623,4 +623,80 @@ if ('serviceWorker' in navigator) {
     mutationObserver.observe(document.body, { childList: true, subtree: true });
   });
 </script>
+  <!-- 💎 كود التفاعل ثلاثي الأبعاد الملكي (3D Tilt & Glare) 💎 -->
+<style>
+  /* نجعل كروت المنتجات قابلة للتحول ثلاثي الأبعاد */
+  #productsGrid > div {
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* تأثير الوميض الضوئي (Glare) */
+  #productsGrid > div::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(
+      circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0) 60%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 10;
+    border-radius: inherit;
+  }
+
+  /* إظهار الوميض عند التمرير */
+  #productsGrid > div:hover::before {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    function apply3DTilt() {
+      const cards = document.querySelectorAll('#productsGrid > div');
+      
+      cards.forEach(card => {
+        if (card.dataset.tiltApplied) return;
+        card.dataset.tiltApplied = 'true';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = ((y - centerY) / centerY) * -10; 
+          const rotateY = ((x - centerX) / centerX) * 10;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+          
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+          card.style.transition = 'transform 0.5s ease'; 
+          setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
+        });
+      });
+    }
+
+    setTimeout(apply3DTilt, 1000);
+
+    const observer = new MutationObserver(() => {
+      apply3DTilt();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+                    </script>
           </html>
