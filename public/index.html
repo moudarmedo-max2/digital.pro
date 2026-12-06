@@ -537,4 +537,42 @@ if ('serviceWorker' in navigator) {
 </script>
 <!-- ========================================== -->
 </body>
+  <!-- 🚀 الكود الصاروخي لتسريع الصور (Cloudinary Auto-Optimize) 🚀 -->
+<script>
+  const originalSetAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function(name, value) {
+    if (name === 'src' && typeof value === 'string' && value.includes('res.cloudinary.com')) {
+      let size = this.closest('.swiper') || this.closest('.banner') ? 'w_800' : 'w_500';
+      if (!value.includes('f_auto') && value.includes('/upload/')) {
+        value = value.replace('/upload/', `/upload/${size},f_auto,q_auto,c_limit/`);
+      }
+    }
+    return originalSetAttribute.call(this, name, value);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.addedNodes) {
+          mutation.addedNodes.forEach((node) => {
+            if (node.tagName === 'IMG') { optimizeImg(node); }
+            else if (node.querySelectorAll) { node.querySelectorAll('img').forEach(optimizeImg); }
+          });
+        }
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+
+  function optimizeImg(img) {
+    if (img.src && img.src.includes('res.cloudinary.com') && !img.src.includes('f_auto') && img.src.includes('/upload/')) {
+      let size = img.closest('.swiper') || img.closest('.banner') ? 'w_800' : 'w_500';
+      img.src = img.src.replace('/upload/', `/upload/${size},f_auto,q_auto,c_limit/`);
+    }
+    if (!img.hasAttribute('loading')) {
+      img.setAttribute('loading', 'lazy');
+    }
+  }
+</script>
+<!-- ========================================== -->
           </html>
