@@ -18,27 +18,20 @@
   }
 </script>
 <style>
-  /* إعدادات الخلفية النهارية */
   body { font-family: 'Almarai', sans-serif; background-color: #F0F4F8; background-image: radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.15) 0px, transparent 50%), radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%), radial-gradient(at 0% 100%, rgba(212, 175, 55, 0.1) 0px, transparent 50%); background-attachment: fixed; overflow-x: hidden; color: #1E293B; transition: background-color 0.3s, color 0.3s; }
-  
-  /* إعدادات الخلفية الليلية */
   .dark body { background-color: #0F172A; background-image: radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%); color: #E2E8F0; }
-
   .gradient-text { background: linear-gradient(to right, #1D4ED8, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
   .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03); }
   .dark .glass-nav { background: rgba(15, 23, 42, 0.8); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-  
   .marquee-container { overflow: hidden; white-space: nowrap; background: linear-gradient(90deg, #0A192F 0%, #1D4ED8 50%, #0A192F 100%); }
   .marquee-content { display: flex; width: max-content; animation: scroll-marquee 30s linear infinite; }
   @keyframes scroll-marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
   .marquee-text { display: flex; align-items: center; margin: 0 15px; font-size: 0.75rem; font-weight: 700; color: #fff; }
-  
   .swiper { width: 100%; height: 180px; border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
   .swiper-slide { text-align: center; background: #fff; display: flex; justify-content: center; align-items: center; }
   .swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
-  
   .category-pill { padding: 6px 16px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; border: 1px solid transparent; }
   .category-pill.active { background: #1D4ED8; color: #fff; box-shadow: 0 4px 10px rgba(29,78,216,0.3); }
   .category-pill:not(.active) { background: rgba(255,255,255,0.7); color: #64748B; border-color: #E2E8F0; }
@@ -49,7 +42,7 @@
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
-<!-- 🌌 شاشة التحميل الأسطورية (Legendary Preloader) 🌌 -->
+<!-- 🌌 شاشة التحميل الأسطورية 🌌 -->
 <style>
   #legendPreloader { position: fixed; inset: 0; background: #050505; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s; opacity: 1; visibility: visible; overflow: hidden; font-family: 'Almarai', sans-serif; }
   #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
@@ -93,7 +86,6 @@
       <div class="w-7 h-7 bg-brand text-white rounded-lg flex items-center justify-center shadow-sm text-xs"><i class="fa-solid fa-cube"></i></div>
       <span id="siteName">Digital pro</span>
     </a>
-    
     <div class="flex items-center gap-3">
       <div class="hidden md:flex gap-4 font-bold text-xs text-slate-600 dark:text-slate-300">
         <a href="#home" class="hover:text-brand dark:hover:text-blue-400 transition-colors">الرئيسية</a>
@@ -302,60 +294,57 @@
   </div>
 </div>
 
-<!-- 📜 العقد الرسمي الملكي (النسخة الاحترافية الجديدة) 📜 -->
+<!-- 👑 العقد الرسمي الملكي (النسخة الفاخرة - Black & Gold) 👑 -->
 <style>
-  .contract-overlay { position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(10px); z-index: 100000; display: none; align-items: center; justify-content: center; padding: 15px; font-family: 'Almarai', sans-serif; }
-  .contract-box { background: #F8FAFC; background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px); background-size: 20px 20px; color: #0A192F; width: 100%; max-width: 480px; border-radius: 4px; padding: 35px 25px; position: relative; border: 2px solid #D4AF37; outline: 4px solid #0A192F; outline-offset: 4px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-  .contract-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 70px; font-weight: 900; color: rgba(29, 78, 216, 0.05); pointer-events: none; white-space: nowrap; rotate: -30deg; z-index: 0; }
-  .contract-header { text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 15px; margin-bottom: 20px; position: relative; z-index: 1; }
-  .contract-header h2 { color: #0A192F; font-size: 26px; font-weight: 900; margin: 0; letter-spacing: 1px; }
-  .contract-header p { color: #64748B; font-size: 12px; margin: 5px 0 0 0; font-weight: bold; }
-  .contract-body { font-size: 14px; line-height: 2.2; position: relative; z-index: 1; }
-  .contract-row { display: flex; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding: 8px 0; }
-  .contract-row:last-child { border-bottom: none; }
-  .contract-row span:first-child { color: #64748B; font-weight: 700; }
-  .contract-row span:last-child { color: #0A192F; font-weight: 900; font-size: 15px; }
-  .contract-footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 1; }
-  .signature-area { text-align: center; font-size: 12px; color: #64748B; font-weight: bold; }
-  .signature-line { width: 120px; border-bottom: 1px dashed #94A3B8; margin-top: 30px; }
-  .royal-stamp { width: 80px; height: 80px; border: 2px solid #D4AF37; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #D4AF37; font-weight: 900; font-size: 11px; transform: rotate(-10deg); text-align: center; line-height: 1.3; position: relative; }
-  .royal-stamp::before { content: ''; position: absolute; inset: 3px; border: 1px solid #D4AF37; border-radius: 50%; }
-  .btn-print { background: #0A192F; color: #D4AF37; border: 1px solid #D4AF37; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 20px; font-size: 15px; position: relative; z-index: 1; }
-  .btn-print:hover { background: #D4AF37; color: #0A192F; }
-  .btn-close-contract { display: block; text-align: center; margin-top: 15px; background: transparent; color: #94A3B8; border: none; font-size: 13px; cursor: pointer; text-decoration: underline; width: 100%; position: relative; z-index: 1; }
+  .royal-contract-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); z-index: 100000; display: none; align-items: center; justify-content: center; padding: 20px; font-family: 'Almarai', sans-serif; }
+  .royal-contract-box { background: #0A192F; border: 1px solid #D4AF37; border-radius: 16px; width: 100%; max-width: 420px; padding: 30px 25px; position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.05); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; color: #fff; }
+  .royal-contract-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); border-radius: 16px 16px 0 0; }
+  .contract-header { text-align: center; margin-bottom: 25px; }
+  .contract-header h2 { color: #D4AF37; font-size: 26px; font-weight: 900; margin: 0; letter-spacing: 1px; }
+  .contract-header p { color: #94a3b8; font-size: 12px; margin: 5px 0 0 0; font-weight: bold; }
+  .contract-body { display: flex; flex-direction: column; gap: 12px; }
+  .contract-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px; }
+  .contract-row span:first-child { color: #94a3b8; font-size: 13px; font-weight: bold; }
+  .contract-row span:last-child { color: #fff; font-size: 15px; font-weight: 900; }
+  .contract-row .highlight { color: #D4AF37; font-size: 16px; }
+  .contract-footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; }
+  .royal-stamp { border: 2px solid #D4AF37; color: #D4AF37; padding: 8px 15px; border-radius: 8px; font-weight: 900; font-size: 12px; transform: rotate(-5deg); display: flex; flex-direction: column; align-items: center; line-height: 1.2; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+  .btn-print-royal { background: transparent; color: #D4AF37; border: 1px solid #D4AF37; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 20px; }
+  .btn-print-royal:hover { background: #D4AF37; color: #0A192F; }
+  .btn-close-royal { background: transparent; color: #64748B; border: none; font-size: 13px; cursor: pointer; width: 100%; margin-top: 15px; text-decoration: underline; }
   @media print {
     body * { visibility: hidden; }
-    .contract-overlay { position: absolute; left: 0; top: 0; background: transparent; display: flex !important; visibility: visible; }
-    .contract-box { visibility: visible; border: 2px solid #000; outline: none; box-shadow: none; background: #fff; }
-    .contract-box * { visibility: visible; }
-    .btn-print, .btn-close-contract { display: none; }
+    .royal-contract-overlay { position: absolute; left: 0; top: 0; background: transparent; display: flex !important; visibility: visible; }
+    .royal-contract-box { visibility: visible; border: 2px solid #000; box-shadow: none; background: #fff; color: #000; }
+    .royal-contract-box * { visibility: visible; }
+    .contract-row span:first-child { color: #555; }
+    .contract-row span:last-child { color: #000; }
+    .btn-print-royal, .btn-close-royal { display: none; }
   }
 </style>
 
-<div id="royalContractModal" class="contract-overlay">
-  <div class="contract-box" id="printableContract">
-    <div class="contract-watermark">DIGITAL PRO</div>
+<div id="royalContractModal" class="royal-contract-overlay">
+  <div class="royal-contract-box">
     <div class="contract-header">
-      <h2>Digital Pro</h2>
-      <p>عقد بيع بالتقسيط - وثيقة إلكترونية رسمية</p>
+      <h2>DIGITAL PRO</h2>
+      <p>عقد بيع بالتقسيط - نسخة إلكترونية</p>
     </div>
     <div class="contract-body">
-      <div class="contract-row"><span>رقم الطلب:</span><span id="contractOrderId">-</span></div>
-      <div class="contract-row"><span>التاريخ:</span><span id="contractDate">-</span></div>
-      <div class="contract-row"><span>اسم العميل:</span><span id="contractCustomerName">-</span></div>
-      <div class="contract-row"><span>رقم الهاتف:</span><span id="contractCustomerPhone" dir="ltr">-</span></div>
-      <div class="contract-row"><span>المدينة:</span><span id="contractCustomerCity">-</span></div>
-      <div class="contract-row"><span>المنتج المطلوب:</span><span id="contractProduct">-</span></div>
-      <div class="contract-row"><span>الدفعة الأولى:</span><span id="contractDownPayment" style="color: #1D4ED8;">-</span></div>
-      <div class="contract-row"><span>فترة التقسيط:</span><span id="contractMonths">-</span></div>
-      <div class="contract-row"><span>القسط الشهري:</span><span id="contractMonthly" style="color: #1D4ED8;">-</span></div>
+      <div class="contract-row"><span>رقم الطلب</span><span id="c_orderId">-</span></div>
+      <div class="contract-row"><span>التاريخ</span><span id="c_date">-</span></div>
+      <div class="contract-row"><span>اسم العميل</span><span id="c_name">-</span></div>
+      <div class="contract-row"><span>رقم الهاتف</span><span id="c_phone" dir="ltr">-</span></div>
+      <div class="contract-row"><span>المدينة</span><span id="c_city">-</span></div>
+      <div class="contract-row"><span>المنتج</span><span id="c_product">-</span></div>
+      <div class="contract-row"><span>الدفعة الأولى</span><span id="c_down" class="highlight">-</span></div>
+      <div class="contract-row"><span>فترة التقسيط</span><span id="c_months">-</span></div>
+      <div class="contract-row"><span>القسط الشهري</span><span id="c_monthly" class="highlight">-</span></div>
     </div>
     <div class="contract-footer">
-      <div class="signature-area">توقيع العميل<div class="signature-line"></div></div>
       <div class="royal-stamp"><span>Digital Pro</span><span>✓ معتمد</span></div>
     </div>
-    <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-    <button class="btn-close-contract" onclick="document.getElementById('royalContractModal').style.display='none'">إغلاق النافذة</button>
+    <button class="btn-print-royal" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    <button class="btn-close-royal" onclick="document.getElementById('royalContractModal').style.display='none'">إغلاق النافذة</button>
   </div>
 </div>
 
@@ -374,7 +363,7 @@
         preloader.classList.add('fade-out');
         setTimeout(() => { preloader.style.display = 'none'; }, 800);
       }
-    }, 2000); // 2 ثانية
+    }, 2000); 
   });
 
   // 2. صوت النقرات الملكي
@@ -489,7 +478,7 @@
         }
       });
     }
-    setTimeout(applyScrollAnimation, 2500); // ننتظر شاشة التحميل
+    setTimeout(applyScrollAnimation, 2500); 
     const mutationObserver = new MutationObserver(() => { applyScrollAnimation(); });
     mutationObserver.observe(document.body, { childList: true, subtree: true });
   });
@@ -547,39 +536,48 @@
 
   // 10. الاحتفال والعقد الرسمي (Confetti & Contract)
   document.addEventListener('DOMContentLoaded', function() {
+    const orderForm = document.getElementById('orderForm');
+    let savedData = {};
+
+    // حفظ البيانات قبل أن تمسح
+    if (orderForm) {
+      orderForm.addEventListener('submit', function() {
+        savedData = {
+          name: document.getElementById('custName').value,
+          phone: document.getElementById('custPhone').value,
+          city: document.getElementById('custCity').value,
+          down: document.getElementById('custDown').value,
+          months: document.getElementById('custMonths').value,
+          product: document.getElementById('modalTitle').innerText.replace('طلب ', '').trim()
+        };
+      });
+    }
+
     const successModal = document.getElementById('successModal');
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
+          
           const sound = document.getElementById('celebrationSound');
           if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('Autoplay blocked')); }
           
-          // إطلاق النجوم
           confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#D4AF37', '#FFD700', '#ffffff'] });
           
-          // سحب البيانات للعقد
           setTimeout(() => {
-            document.getElementById('contractOrderId').innerText = document.getElementById('successOrderId').innerText || '-';
-            document.getElementById('contractProduct').innerText = document.getElementById('successProduct').innerText || '-';
-            document.getElementById('contractMonthly').innerText = document.getElementById('successMonthly').innerText || '-';
+            document.getElementById('c_orderId').innerText = document.getElementById('successOrderId').innerText || '-';
+            document.getElementById('c_product').innerText = savedData.product || document.getElementById('successProduct').innerText || '-';
+            document.getElementById('c_monthly').innerText = document.getElementById('successMonthly').innerText || '-';
             
-            const custName = document.getElementById('custName').value;
-            const custPhone = document.getElementById('custPhone').value;
-            const custCity = document.getElementById('custCity').value;
-            const custDown = document.getElementById('custDown').value;
-            const custMonths = document.getElementById('custMonths').value;
+            document.getElementById('c_name').innerText = savedData.name || '-';
+            document.getElementById('c_phone').innerText = savedData.phone || '-';
+            document.getElementById('c_city').innerText = savedData.city || '-';
+            document.getElementById('c_down').innerText = savedData.down ? '$' + savedData.down : '$0';
+            document.getElementById('c_months').innerText = savedData.months ? savedData.months + ' أشهر' : '-';
             
-            document.getElementById('contractCustomerName').innerText = custName ? custName : 'غير مدخل';
-            document.getElementById('contractCustomerPhone').innerText = custPhone ? custPhone : '-';
-            document.getElementById('contractCustomerCity').innerText = custCity ? custCity : '-';
-            document.getElementById('contractDownPayment').innerText = custDown ? '$' + custDown : '$0';
-            document.getElementById('contractMonths').innerText = custMonths ? custMonths + ' أشهر' : '-';
-            
-            const today = new Date().toLocaleDateString('ar-SY');
-            document.getElementById('contractDate').innerText = today;
+            document.getElementById('c_date').innerText = new Date().toLocaleDateString('ar-SY');
 
             document.getElementById('royalContractModal').style.display = 'flex';
-          }, 1200); 
+          }, 1000); 
         }
       });
     });
@@ -587,4 +585,4 @@
   });
 </script>
 </body>
-                                                                                                                                                         </html>
+  </html>
