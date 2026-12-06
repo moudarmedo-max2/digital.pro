@@ -584,5 +584,53 @@
     observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
   });
 </script>
+  <!-- 🌊 كود حركة ظهور المنتجات الانسيابية (Scroll Reveal) 🌊 -->
+<style>
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    function applyScrollAnimation() {
+      const elements = document.querySelectorAll('section, #productsGrid > div, .swiper, h2');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target); 
+          }
+        });
+      }, { 
+        threshold: 0.1, 
+        rootMargin: "0px 0px -50px 0px" 
+      });
+
+      elements.forEach(el => {
+        if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
+          el.classList.add('scroll-reveal');
+          observer.observe(el);
+        }
+      });
+    }
+
+    setTimeout(applyScrollAnimation, 2600); // ننتظر انتهاء شاشة التحميل
+
+    const mutationObserver = new MutationObserver(() => {
+      applyScrollAnimation();
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
+<!-- ========================================== -->
 </body>
   </html>
