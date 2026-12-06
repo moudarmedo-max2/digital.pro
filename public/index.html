@@ -752,4 +752,142 @@ if ('serviceWorker' in navigator) {
   }, { passive: true });
 </script>
 <!-- ========================================== -->  
+  <!-- 🎉 مكتبة الاحتفال (Confetti) 🎉 -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<!-- 🔊 صوت الاحتفال (أبواق وتصفيق) 🔊 -->
+<audio id="celebrationSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
+
+<!-- 📜 العقد الرسمي الملكي 📜 -->
+<style>
+  .contract-overlay {
+    position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95);
+    backdrop-filter: blur(10px); z-index: 100000; display: none;
+    align-items: center; justify-content: center; padding: 15px;
+    font-family: 'Almarai', sans-serif;
+  }
+  .contract-box {
+    background: #fff; color: #0A192F; width: 100%; max-width: 450px;
+    border-radius: 12px; padding: 30px 20px; position: relative;
+    border: 8px double #D4AF37; box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  .contract-header { text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 15px; margin-bottom: 15px; }
+  .contract-header h2 { color: #0A192F; font-size: 22px; font-weight: 900; margin: 0; }
+  .contract-header p { color: #64748B; font-size: 12px; margin: 5px 0 0 0; }
+  .contract-body { font-size: 14px; line-height: 2; }
+  .contract-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #CBD5E1; padding: 5px 0; }
+  .contract-row span:first-child { color: #64748B; font-weight: bold; }
+  .contract-row span:last-child { color: #0A192F; font-weight: 900; }
+  
+  /* الختم الملكي */
+  .royal-stamp {
+    position: absolute; bottom: 20px; left: 20px;
+    width: 90px; height: 90px; border: 3px solid #D4AF37; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #D4AF37; font-weight: 900; font-size: 12px; transform: rotate(-15deg);
+    opacity: 0.8; text-align: center; line-height: 1.2;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2) inset;
+  }
+  .contract-footer { margin-top: 25px; text-align: center; }
+  .btn-print {
+    background: #0A192F; color: #D4AF37; border: 1px solid #D4AF37;
+    padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;
+    transition: all 0.3s; width: 100%; margin-bottom: 10px;
+  }
+  .btn-print:hover { background: #D4AF37; color: #0A192F; }
+  .btn-close-contract {
+    background: transparent; color: #94A3B8; border: none; font-size: 14px; cursor: pointer; text-decoration: underline;
+  }
+
+  /* إعدادات الطباعة */
+  @media print {
+    body * { visibility: hidden; }
+    .contract-overlay { position: absolute; left: 0; top: 0; background: transparent; display: flex !important; visibility: visible; }
+    .contract-box { visibility: visible; border: 4px solid #D4AF37; box-shadow: none; }
+    .contract-box * { visibility: visible; }
+    .btn-print, .btn-close-contract { display: none; }
+  }
+</style>
+
+<div id="royalContractModal" class="contract-overlay">
+  <div class="contract-box" id="printableContract">
+    <div class="contract-header">
+      <h2>Digital Pro</h2>
+      <p>عقد بيع بالتقسيط - نسخة إلكترونية معتمدة</p>
+    </div>
+    
+    <div class="contract-body">
+      <div class="contract-row"><span>رقم الطلب:</span><span id="contractOrderId">-</span></div>
+      <div class="contract-row"><span>اسم العميل:</span><span id="contractCustomerName">-</span></div>
+      <div class="contract-row"><span>المنتج:</span><span id="contractProduct">-</span></div>
+      <div class="contract-row"><span>الدفعة الأولى:</span><span id="contractDownPayment">-</span></div>
+      <div class="contract-row"><span>عدد الأشهر:</span><span id="contractMonths">-</span></div>
+      <div class="contract-row"><span>القسط الشهري:</span><span id="contractMonthly" style="color: #1D4ED8;">-</span></div>
+      <div class="contract-row"><span>التاريخ:</span><span id="contractDate">-</span></div>
+    </div>
+
+    <div class="royal-stamp">
+      <span>Digital Pro</span>
+      <span>✓ معتمد</span>
+    </div>
+
+    <div class="contract-footer">
+      <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button class="btn-close-contract" onclick="document.getElementById('royalContractModal').style.display='none'">إغلاق النافذة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const successModal = document.getElementById('successModal');
+    
+    // مراقبة ظهور نافذة النجاح (عند تأكيد الطلب)
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
+          
+          // 1. تشغيل صوت الأبواق
+          const sound = document.getElementById('celebrationSound');
+          if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('المتصفح منع الصوت')); }
+
+          // 2. إطلاق النجوم الذهبية
+          const duration = 3 * 1000;
+          const animationEnd = Date.now() + duration;
+          const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100000 };
+          function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+          
+          const interval = setInterval(function() {
+            const timeLeft = animationEnd - Date.now();
+            if (timeLeft <= 0) { return clearInterval(interval); }
+            const particleCount = 50 * (timeLeft / duration);
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }, colors: [ '#D4AF37', '#FFD700', '#FFDF00', '#ffffff' ] }));
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }, colors: [ '#D4AF37', '#FFD700', '#FFDF00', '#ffffff' ] }));
+          }, 250);
+
+          // 3. تجهيز العقد (سحب البيانات من النموذج)
+          setTimeout(() => {
+            document.getElementById('contractOrderId').innerText = document.getElementById('successOrderId').innerText;
+            document.getElementById('contractProduct').innerText = document.getElementById('successProduct').innerText;
+            document.getElementById('contractMonthly').innerText = document.getElementById('successMonthly').innerText;
+            
+            document.getElementById('contractCustomerName').innerText = document.getElementById('custName').value || 'غير محدد';
+            document.getElementById('contractDownPayment').innerText = '$' + (document.getElementById('custDown').value || '0');
+            document.getElementById('contractMonths').innerText = (document.getElementById('custMonths').value || '3') + ' أشهر';
+            
+            const today = new Date().toLocaleDateString('ar-SY');
+            document.getElementById('contractDate').innerText = today;
+
+            // إظهار العقد
+            document.getElementById('royalContractModal').style.display = 'flex';
+          }, 1000); // يظهر العقد بعد ثانية واحدة من الاحتفال
+        }
+      });
+    });
+
+    // مراقبة تغييرات الفئات (class) في نافذة النجاح
+    observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
+  });
+</script>
+<!-- ========================================== -->
           </html>
