@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <link rel="manifest" href="/manifest.json">
-  <link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1D4ED8">
 <title>Digital pro | التسوق الذكي</title>
+<link rel="manifest" href="/manifest.json">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -14,7 +13,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>
   tailwind.config = {
-    darkMode: 'class', // تفعيل الوضع الليلي
+    darkMode: 'class',
     theme: { extend: { colors: { royal: '#0A192F', brand: '#1D4ED8', gold: '#D4AF37' }, fontFamily: { almarai: ['Almarai', 'sans-serif'] } } }
   }
 </script>
@@ -50,17 +49,37 @@
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
-<div id="toastContainer" class="fixed top-2 left-1/2 -translate-x-1/2 z-[300] space-y-1 pointer-events-none flex flex-col items-center"></div>
+<!-- 🌌 شاشة التحميل الأسطورية (Legendary Preloader) 🌌 -->
+<style>
+  #legendPreloader { position: fixed; inset: 0; background: #050505; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s; opacity: 1; visibility: visible; overflow: hidden; font-family: 'Almarai', sans-serif; }
+  #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
+  .stars-bg { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(2px 2px at 90px 40px, #D4AF37, rgba(0,0,0,0)), radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 160px 120px, #fff, rgba(0,0,0,0)); background-size: 200px 200px; animation: twinkleStars 4s infinite linear; opacity: 0.3; }
+  @keyframes twinkleStars { 0% { background-position: 0 0; } 100% { background-position: 200px 200px; } }
+  .orbit-spinner { position: relative; width: 100px; height: 100px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; }
+  .orbit-ring-1, .orbit-ring-2 { position: absolute; border-radius: 50%; border: 2px solid transparent; }
+  .orbit-ring-1 { inset: 0; border-top-color: #D4AF37; border-left-color: #D4AF37; animation: spinRight 1.5s linear infinite; box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+  .orbit-ring-2 { inset: 15px; border-bottom-color: #fff; border-right-color: #fff; animation: spinLeft 2s linear infinite; opacity: 0.7; }
+  @keyframes spinRight { 100% { transform: rotate(360deg); } }
+  @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
+  .legend-text { font-size: 28px; font-weight: 900; letter-spacing: 5px; color: #fff; text-transform: uppercase; background: linear-gradient(90deg, #888, #fff, #D4AF37, #fff, #888); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shineGold 3s linear infinite; margin-bottom: 5px; }
+  @keyframes shineGold { to { background-position: 200% center; } }
+  .legend-tagline { font-size: 12px; color: #94a3b8; letter-spacing: 1px; margin-bottom: 40px; font-weight: 600; animation: fadeInUp 2s ease; }
+  @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+  .brand-icons { display: flex; gap: 20px; color: #475569; font-size: 24px; animation: fadeIn 2.5s ease; }
+  .brand-icons i { transition: color 0.3s; }
+  .brand-icons i:hover { color: #D4AF37; }
+  @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+</style>
 
-<div id="welcomeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md hidden items-center justify-center z-[500] p-4">
-  <div class="bg-white dark:bg-slate-800 rounded-2xl w-full max-w-sm relative shadow-[0_0_50px_rgba(29,78,216,0.3)] border border-white dark:border-slate-700 text-center p-6 overflow-hidden transform scale-95 transition-transform duration-500" id="welcomeModalContent">
-    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand via-gold to-brand"></div>
-    <div class="w-16 h-16 bg-gradient-to-br from-brand to-blue-900 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm border-2 border-white relative z-10"><i class="fa-solid fa-crown text-gold drop-shadow-md"></i></div>
-    <h2 class="text-xl font-extrabold text-royal dark:text-white mb-2 relative z-10">مرحباً بك في <span class="text-brand dark:text-blue-400">Digital Pro</span></h2>
-    <p class="text-slate-600 dark:text-slate-400 text-xs mb-5 leading-relaxed font-semibold relative z-10">بوابتك الملكية والآمنة لامتلاك أحدث الأجهزة الذكية بالتقسيط الميسر.</p>
-    <button onclick="closeWelcome()" class="w-full bg-brand text-white font-bold py-2.5 rounded-xl shadow-sm hover:bg-blue-700 transition-all text-sm border border-blue-500 relative overflow-hidden group z-10"><span class="relative z-10">ابدأ التسوق الآن</span></button>
-  </div>
+<div id="legendPreloader">
+  <div class="stars-bg"></div>
+  <div class="orbit-spinner"><div class="orbit-ring-1"></div></div>
+  <div class="legend-text">Digital Pro</div>
+  <div class="legend-tagline">بوابتك إلى التكنولوجيا الفاخرة</div>
+  <div class="brand-icons"><i class="fa-brands fa-apple"></i><i class="fa-brands fa-android"></i><i class="fa-brands fa-playstation"></i><i class="fa-brands fa-windows"></i></div>
 </div>
+
+<div id="toastContainer" class="fixed top-2 left-1/2 -translate-x-1/2 z-[300] space-y-1 pointer-events-none flex flex-col items-center"></div>
 
 <nav class="fixed w-full z-50 glass-nav transition-all duration-300 flex flex-col">
   <div class="marquee-container w-full py-1" dir="ltr">
@@ -82,8 +101,6 @@
         <a href="#calc" class="hover:text-brand dark:hover:text-blue-400 transition-colors">حاسبة الأقساط</a>
         <a href="#contact" class="hover:text-brand dark:hover:text-blue-400 transition-colors">تواصل معنا</a>
       </div>
-      
-      <!-- زر الوضع الليلي -->
       <button id="theme-toggle" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
         <i class="fa-solid fa-moon dark:hidden text-sm"></i>
         <i class="fa-solid fa-sun hidden dark:inline text-sm"></i>
@@ -132,19 +149,14 @@
       <h2 class="text-xl font-extrabold text-royal dark:text-white mb-1">أحدث الأجهزة</h2>
       <div class="h-0.5 w-10 bg-brand mx-auto rounded-full shadow-sm"></div>
     </div>
-    
     <div id="categoriesContainer" class="flex overflow-x-auto gap-2 py-2 mb-2 scrollbar-hide" style="scrollbar-width: none;"></div>
-
     <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
       <div class="relative flex-1">
         <i class="fa-solid fa-magnifying-glass absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-[10px]"></i>
         <input id="searchInput" type="text" placeholder="ابحث عن منتج..." class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md pr-7 pl-2 py-1.5 text-xs focus:outline-none focus:border-brand transition-all">
       </div>
       <select id="sortSelect" class="bg-white/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs font-bold focus:outline-none focus:border-brand transition-all md:w-32">
-        <option value="newest">🆕 الأحدث</option>
-        <option value="price-asc">💰 الأرخص</option>
-        <option value="price-desc">💎 الأغلى</option>
-        <option value="name">🔤 الاسم</option>
+        <option value="newest">🆕 الأحدث</option><option value="price-asc">💰 الأرخص</option><option value="price-desc">💎 الأغلى</option><option value="name">🔤 الاسم</option>
       </select>
     </div>
     <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
@@ -160,10 +172,7 @@
     <div class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl border border-white dark:border-slate-700 rounded-xl p-3 flex flex-col md:flex-row gap-3 shadow-sm">
       <div class="space-y-2 flex-1">
         <div><label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 mb-0.5">سعر الجهاز ($)</label><input type="number" id="calcPrice" value="1000" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-royal dark:text-white focus:outline-none focus:border-brand transition-all"></div>
-        <div>
-          <label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 mb-0.5 flex justify-between"><span>الدفعة الأولى ($)</span><span class="text-brand bg-blue-50 dark:bg-blue-900/50 dark:text-blue-400 px-1 py-0.5 rounded text-[9px]">ثابتة 50%</span></label>
-          <input type="number" id="calcDown" value="500" readonly class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-not-allowed focus:outline-none">
-        </div>
+        <div><label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 mb-0.5 flex justify-between"><span>الدفعة الأولى ($)</span><span class="text-brand bg-blue-50 dark:bg-blue-900/50 dark:text-blue-400 px-1 py-0.5 rounded text-[9px]">ثابتة 50%</span></label><input type="number" id="calcDown" value="500" readonly class="w-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-not-allowed focus:outline-none"></div>
         <div><label class="block text-[10px] font-bold text-slate-600 dark:text-slate-400 mb-0.5">فترة السداد</label><select id="calcMonths" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-royal dark:text-white focus:outline-none focus:border-brand transition-all"><option value="3">3 أشهر</option><option value="6" selected>6 أشهر</option><option value="12">12 شهر</option><option value="24">24 شهر</option></select></div>
       </div>
       <div class="flex flex-col justify-center gap-2 flex-1">
@@ -190,19 +199,13 @@
 </footer>
 
 <!-- 🔴 زر واتساب القناة (الأعلى) -->
-<a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="fixed bottom-[120px] left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="قناة الواتساب">
-  <i class="fa-brands fa-whatsapp"></i>
-</a>
-
+<a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="fixed bottom-[120px] left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="قناة الواتساب"><i class="fa-brands fa-whatsapp"></i></a>
 <!-- 🔵 زر التلجرام (الوسط) -->
-<a href="https://t.me/DigitalProSupportSyria" target="_blank" class="fixed bottom-[68px] left-3 bg-[#0088cc] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="تواصل تلجرام">
-  <i class="fa-brands fa-telegram"></i>
-</a>
-
+<a href="https://t.me/DigitalProSupportSyria" target="_blank" class="fixed bottom-[68px] left-3 bg-[#0088cc] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="تواصل تلجرام"><i class="fa-brands fa-telegram"></i></a>
 <!-- 🟢 زر الواتساب الأساسي (الأسفل) -->
-<a id="whatsappBtn" href="#" target="_blank" class="fixed bottom-4 left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50">
-  <i class="fa-brands fa-whatsapp"></i>
-</a>
+<a id="whatsappBtn" href="#" target="_blank" class="fixed bottom-4 left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50"><i class="fa-brands fa-whatsapp"></i></a>
+
+<!-- نافذة تفاصيل المنتج -->
 <div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xl relative shadow-2xl border border-white dark:border-slate-700 max-h-[92vh] overflow-y-auto">
     <button onclick="closeDetail()" class="absolute top-2 left-2 z-10 bg-white/90 dark:bg-slate-700 text-slate-600 dark:text-white hover:bg-red-500 hover:text-white w-6 h-6 rounded-full flex items-center justify-center text-xs transition-colors shadow-sm"><i class="fa-solid fa-xmark"></i></button>
@@ -210,6 +213,7 @@
   </div>
 </div>
 
+<!-- نافذة نجاح الطلب -->
 <div id="successModal" onclick="if(event.target===this)closeSuccess()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xs relative shadow-2xl border border-white dark:border-slate-700 text-center p-3">
     <div class="w-10 h-10 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-2 text-xl"><i class="fa-solid fa-check"></i></div>
@@ -224,6 +228,7 @@
   </div>
 </div>
 
+<!-- نموذج طلب المنتج -->
 <div id="modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[100] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl p-3 w-full max-w-xs relative shadow-2xl border border-white dark:border-slate-700">
     <button onclick="closeModal()" class="absolute top-2 left-2 text-slate-400 hover:text-red-500 text-sm bg-slate-100 dark:bg-slate-700 w-5 h-5 rounded-full flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
@@ -234,7 +239,6 @@
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الاسم</label><input type="text" id="custName" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الهاتف</label><input type="tel" id="custPhone" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">المدينة</label><input type="text" id="custCity" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
-      
       <div class="flex items-start gap-2 bg-slate-50 dark:bg-slate-900 p-2 rounded-md border border-slate-200 dark:border-slate-600 mt-1">
         <input type="checkbox" id="custDelivery" onchange="updateModalCalc()" class="mt-0.5 w-4 h-4 text-brand bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded focus:ring-brand cursor-pointer accent-brand shrink-0">
         <label for="custDelivery" class="cursor-pointer select-none flex-1">
@@ -242,75 +246,24 @@
           <div class="text-[9px] text-red-500 dark:text-red-400 font-bold mt-0.5 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> يُدفع فوري، ولا يُضاف للقسط.</div>
         </label>
       </div>
-
       <div class="grid grid-cols-2 gap-2 mt-1">
         <div><label class="text-[9px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex justify-between"><span>الدفعة ($)</span><span class="text-brand dark:text-blue-400">50%</span></label><input type="number" id="custDown" readonly class="w-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-not-allowed"></div>
         <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الأشهر</label><select id="custMonths" onchange="updateModalCalc()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option></select></div>
       </div>
-
       <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-md p-2 my-1 flex flex-col gap-1">
         <div class="flex justify-between items-center"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">المتبقي للتقسيط:</span><strong id="modalRemaining" class="text-royal dark:text-white font-extrabold text-xs" dir="ltr">$0</strong></div>
         <div class="flex justify-between items-center border-t border-blue-200 dark:border-blue-800 pt-1 mt-0.5"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">القسط الشهري:</span><strong id="modalMonthly" class="text-brand dark:text-blue-400 font-extrabold text-sm" dir="ltr">$0</strong></div>
       </div>
-
       <button type="submit" id="submitBtn" class="w-full bg-brand text-white font-bold text-xs py-2 rounded-md mt-1 shadow-sm hover:bg-blue-700 transition-colors">تأكيد الطلب</button>
     </form>
   </div>
 </div>
 
-<script src="./js/main.js"></script>
-<!-- ✨ الكود السحري لصوت النقرات الملكية (الهادئ والعميق) ✨ -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    let audioCtx;
-
-    document.body.addEventListener('click', function(e) {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-
-      const osc = audioCtx.createOscillator();
-      const gainNode = audioCtx.createGain();
-
-      osc.type = 'sine';
-      
-      // تردد أعمق (من 400 إلى 100) لإعطاء إحساس بالنقرة الثقيلة
-      osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
-      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
-
-      // مستوى صوت هادئ ومريح، مع تلاشي أبطأ (0.2 ثانية)
-      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-
-      osc.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.2);
-    });
-  });
-</script>
-<!-- ========================================== -->
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', async () => {
-    try {
-      const registration =
-        await navigator.serviceWorker.register('./sw.js');
-
-      console.log('تم تسجيل Service Worker بنجاح');
-    } catch (error) {
-      console.error('خطأ تسجيل Service Worker:', error);
-    }
-  });
-}
-</script>
-<!-- 👑 نافذة الانضمام لقناة الواتساب الملكية 👑 -->
+<!-- 👑 نافذة الانضمام لقناة الواتساب 👑 -->
 <style>
   @keyframes royalShine { 0% { left: -100%; } 20% { left: 100%; } 100% { left: 100%; } }
   @keyframes floatCrown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   @keyframes popIn { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
-
   .royal-wa-overlay { position: fixed; inset: 0; background: rgba(5, 10, 25, 0.85); backdrop-filter: blur(8px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 20px; }
   .royal-wa-box { background: linear-gradient(135deg, #0a1128, #1e1b4b, #0a1128); border: 2px solid #d4af37; border-radius: 20px; padding: 30px 20px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 20px rgba(212, 175, 55, 0.2); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; font-family: 'Almarai', sans-serif; }
   .royal-wa-box::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent); transform: skewX(-25deg); animation: royalShine 3s infinite; }
@@ -329,32 +282,13 @@ if ('serviceWorker' in navigator) {
     <span class="royal-wa-close" onclick="closeRoyalWa()">&times;</span>
     <div class="royal-crown-icon">👑</div>
     <h2 class="royal-wa-title">انضم إلى نخبة Digital Pro!</h2>
-    <p class="royal-wa-text">
-      لا تفوّت الفرصة! 💎<br>
-      انضم الآن إلى قناتنا الرسمية على واتساب لتصلك <b>العروض الملكية، التخفيضات الحصرية، وأحدث الأجهزة فور توفرها</b>. مكانك معنا!
-    </p>
-    <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="royal-wa-btn">
-      <i class="fa-brands fa-whatsapp text-2xl"></i> انضم لقناة الواتساب الآن
-    </a>
+    <p class="royal-wa-text">لا تفوّت الفرصة! 💎<br>انضم الآن إلى قناتنا الرسمية على واتساب لتصلك <b>العروض الملكية، التخفيضات الحصرية، وأحدث الأجهزة فور توفرها</b>. مكانك معنا!</p>
+    <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="royal-wa-btn"><i class="fa-brands fa-whatsapp text-2xl"></i> انضم لقناة الواتساب الآن</a>
   </div>
 </div>
 
-<script>
-  function closeRoyalWa() { document.getElementById('royalWhatsappModal').style.display = 'none'; }
-  window.addEventListener('load', function() {
-    if (!localStorage.getItem('hasSeenWaRoyal')) {
-      // تظهر بعد ثانية واحدة فقط
-      setTimeout(function() {
-        document.getElementById('royalWhatsappModal').style.display = 'flex';
-        localStorage.setItem('hasSeenWaRoyal', 'true');
-      }, 1000); 
-    }
-  });
-</script>
-<!-- ========================================== -->
-<!-- 👑 شريط تثبيت التطبيق الملكي (يظهر فوراً) 👑 -->
+<!-- 👑 شريط تثبيت التطبيق الملكي 👑 -->
 <div id="installBanner" style="display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 10000; background: linear-gradient(135deg, #1D4ED8, #0A192F); color: white; padding: 12px 20px; border-radius: 50px; box-shadow: 0 10px 25px rgba(29, 78, 216, 0.4); border: 2px solid #d4af37; width: 90%; max-width: 350px; align-items: center; justify-content: space-between; animation: popIn 0.5s ease-out;">
-  
   <div style="display: flex; align-items: center; gap: 10px;">
     <i class="fa-solid fa-download text-xl" style="color: #d4af37;"></i>
     <div>
@@ -362,183 +296,149 @@ if ('serviceWorker' in navigator) {
       <div style="font-size: 10px; color: #cbd5e1;">تصفح أسرع وتوصل بالعروض أولاً</div>
     </div>
   </div>
-
   <div style="display: flex; align-items: center; gap: 10px;">
     <button id="installBtn" style="background: #d4af37; color: #0A192F; border: none; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; cursor: pointer;">تثبيت</button>
     <span id="closeInstallBanner" style="cursor: pointer; font-size: 20px; color: #94a3b8; line-height: 1;">&times;</span>
   </div>
 </div>
 
-<script>
-  // 1. إظهار الشريط فوراً عند الدخول (إذا لم يقم الزائر بإغلاقه سابقاً)
-  window.addEventListener('load', function() {
-    if (!localStorage.getItem('hideInstallBanner')) {
-      setTimeout(() => {
-        document.getElementById('installBanner').style.display = 'flex';
-      }, 1000); // يظهر بعد ثانية واحدة
-    }
-  });
-
-  // 2. إغلاق الشريط عند الضغط على X
-  document.getElementById('closeInstallBanner').addEventListener('click', function() {
-    document.getElementById('installBanner').style.display = 'none';
-    localStorage.setItem('hideInstallBanner', 'true'); // لا يظهر مرة أخرى
-  });
-
-  // 3. تفعيل التطبيق وربط زر التثبيت
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => console.log(err));
-  }
-
-  let deferredPrompt;
-  const installBtn = document.getElementById('installBtn');
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-
-  installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        document.getElementById('installBanner').style.display = 'none';
-      }
-      deferredPrompt = null;
-    } else {
-      // إذا لم يكن المتصفح جاهزاً بعد (يحتاج تفاعل أكثر)
-      alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
-    }
-  });
-</script>
-  <!-- 🌌 شاشة التحميل الأسطورية (Legendary Preloader) 🌌 -->
+<!-- 📜 العقد الرسمي الملكي (النسخة الاحترافية الجديدة) 📜 -->
 <style>
-  /* الخلفية والنجوم */
-  #legendPreloader {
-    position: fixed; inset: 0;
-    background: #050505; /* أسود أعمق */
-    z-index: 9999999;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    transition: opacity 0.8s ease, visibility 0.8s;
-    opacity: 1; visibility: visible;
-    overflow: hidden;
-    font-family: 'Almarai', sans-serif;
+  .contract-overlay { position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(10px); z-index: 100000; display: none; align-items: center; justify-content: center; padding: 15px; font-family: 'Almarai', sans-serif; }
+  .contract-box { background: #F8FAFC; background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px); background-size: 20px 20px; color: #0A192F; width: 100%; max-width: 480px; border-radius: 4px; padding: 35px 25px; position: relative; border: 2px solid #D4AF37; outline: 4px solid #0A192F; outline-offset: 4px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  .contract-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 70px; font-weight: 900; color: rgba(29, 78, 216, 0.05); pointer-events: none; white-space: nowrap; rotate: -30deg; z-index: 0; }
+  .contract-header { text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 15px; margin-bottom: 20px; position: relative; z-index: 1; }
+  .contract-header h2 { color: #0A192F; font-size: 26px; font-weight: 900; margin: 0; letter-spacing: 1px; }
+  .contract-header p { color: #64748B; font-size: 12px; margin: 5px 0 0 0; font-weight: bold; }
+  .contract-body { font-size: 14px; line-height: 2.2; position: relative; z-index: 1; }
+  .contract-row { display: flex; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding: 8px 0; }
+  .contract-row:last-child { border-bottom: none; }
+  .contract-row span:first-child { color: #64748B; font-weight: 700; }
+  .contract-row span:last-child { color: #0A192F; font-weight: 900; font-size: 15px; }
+  .contract-footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; position: relative; z-index: 1; }
+  .signature-area { text-align: center; font-size: 12px; color: #64748B; font-weight: bold; }
+  .signature-line { width: 120px; border-bottom: 1px dashed #94A3B8; margin-top: 30px; }
+  .royal-stamp { width: 80px; height: 80px; border: 2px solid #D4AF37; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #D4AF37; font-weight: 900; font-size: 11px; transform: rotate(-10deg); text-align: center; line-height: 1.3; position: relative; }
+  .royal-stamp::before { content: ''; position: absolute; inset: 3px; border: 1px solid #D4AF37; border-radius: 50%; }
+  .btn-print { background: #0A192F; color: #D4AF37; border: 1px solid #D4AF37; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 20px; font-size: 15px; position: relative; z-index: 1; }
+  .btn-print:hover { background: #D4AF37; color: #0A192F; }
+  .btn-close-contract { display: block; text-align: center; margin-top: 15px; background: transparent; color: #94A3B8; border: none; font-size: 13px; cursor: pointer; text-decoration: underline; width: 100%; position: relative; z-index: 1; }
+  @media print {
+    body * { visibility: hidden; }
+    .contract-overlay { position: absolute; left: 0; top: 0; background: transparent; display: flex !important; visibility: visible; }
+    .contract-box { visibility: visible; border: 2px solid #000; outline: none; box-shadow: none; background: #fff; }
+    .contract-box * { visibility: visible; }
+    .btn-print, .btn-close-contract { display: none; }
   }
-  #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
-
-  /* تأثير النجوم المتلألئة */
-  .stars-bg {
-    position: absolute; inset: 0;
-    background-image: 
-      radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
-      radial-gradient(2px 2px at 90px 40px, #D4AF37, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
-      radial-gradient(1.5px 1.5px at 160px 120px, #fff, rgba(0,0,0,0));
-    background-size: 200px 200px;
-    animation: twinkleStars 4s infinite linear;
-    opacity: 0.3;
-  }
-  @keyframes twinkleStars { 0% { background-position: 0 0; } 100% { background-position: 200px 200px; } }
-
-  /* الحلقة الاحترافية (المحرك) */
-  .orbit-spinner {
-    position: relative; width: 100px; height: 100px;
-    margin-bottom: 30px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .orbit-ring-1, .orbit-ring-2 {
-    position: absolute; border-radius: 50%; border: 2px solid transparent;
-  }
-  .orbit-ring-1 {
-    inset: 0;
-    border-top-color: #D4AF37; border-left-color: #D4AF37;
-    animation: spinRight 1.5s linear infinite;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-  }
-  .orbit-ring-2 {
-    inset: 15px;
-    border-bottom-color: #fff; border-right-color: #fff;
-    animation: spinLeft 2s linear infinite;
-    opacity: 0.7;
-  }
-  .orbit-core {
-    width: 15px; height: 15px;
-    background: #D4AF37; border-radius: 50%;
-    box-shadow: 0 0 20px #D4AF37, 0 0 40px #D4AF37;
-    animation: pulseCore 1.5s ease-in-out infinite alternate;
-  }
-  @keyframes spinRight { 100% { transform: rotate(360deg); } }
-  @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
-  @keyframes pulseCore { 0% { transform: scale(0.8); opacity: 0.7; } 100% { transform: scale(1.2); opacity: 1; } }
-
-  /* النص الذهبي اللامع */
-  .legend-text {
-    font-size: 28px; font-weight: 900; letter-spacing: 5px;
-    color: #fff; text-transform: uppercase;
-    background: linear-gradient(90deg, #888, #fff, #D4AF37, #fff, #888);
-    background-size: 200% auto;
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    animation: shineGold 3s linear infinite;
-    margin-bottom: 5px;
-  }
-  @keyframes shineGold { to { background-position: 200% center; } }
-
-  /* الكلام القوي */
-  .legend-tagline {
-    font-size: 12px; color: #94a3b8; letter-spacing: 1px;
-    margin-bottom: 40px; font-weight: 600;
-    animation: fadeInUp 2s ease;
-  }
-  @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
-
-  /* الشعارات الاحترافية */
-  .brand-icons {
-    display: flex; gap: 20px; color: #475569; font-size: 24px;
-    animation: fadeIn 2.5s ease;
-  }
-  .brand-icons i { transition: color 0.3s; }
-  .brand-icons i:hover { color: #D4AF37; }
-  @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
 </style>
 
-<div id="legendPreloader">
-  <div class="stars-bg"></div>
-  
-  <!-- المحرك/الحلقة -->
-  <div class="orbit-spinner">
-    <div class="orbit-ring-1"></div>
-  </div>
-
-  <!-- النصوص -->
-  <div class="legend-text">Digital Pro</div>
-  <div class="legend-tagline">بوابتك إلى التكنولوجيا الفاخرة</div>
-
-  <!-- الشعارات العالمية -->
-  <div class="brand-icons">
-    <i class="fa-brands fa-apple"></i>
-    <i class="fa-brands fa-android"></i>
-    <i class="fa-brands fa-playstation"></i>
-    <i class="fa-brands fa-windows"></i>
+<div id="royalContractModal" class="contract-overlay">
+  <div class="contract-box" id="printableContract">
+    <div class="contract-watermark">DIGITAL PRO</div>
+    <div class="contract-header">
+      <h2>Digital Pro</h2>
+      <p>عقد بيع بالتقسيط - وثيقة إلكترونية رسمية</p>
+    </div>
+    <div class="contract-body">
+      <div class="contract-row"><span>رقم الطلب:</span><span id="contractOrderId">-</span></div>
+      <div class="contract-row"><span>التاريخ:</span><span id="contractDate">-</span></div>
+      <div class="contract-row"><span>اسم العميل:</span><span id="contractCustomerName">-</span></div>
+      <div class="contract-row"><span>رقم الهاتف:</span><span id="contractCustomerPhone" dir="ltr">-</span></div>
+      <div class="contract-row"><span>المدينة:</span><span id="contractCustomerCity">-</span></div>
+      <div class="contract-row"><span>المنتج المطلوب:</span><span id="contractProduct">-</span></div>
+      <div class="contract-row"><span>الدفعة الأولى:</span><span id="contractDownPayment" style="color: #1D4ED8;">-</span></div>
+      <div class="contract-row"><span>فترة التقسيط:</span><span id="contractMonths">-</span></div>
+      <div class="contract-row"><span>القسط الشهري:</span><span id="contractMonthly" style="color: #1D4ED8;">-</span></div>
+    </div>
+    <div class="contract-footer">
+      <div class="signature-area">توقيع العميل<div class="signature-line"></div></div>
+      <div class="royal-stamp"><span>Digital Pro</span><span>✓ معتمد</span></div>
+    </div>
+    <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    <button class="btn-close-contract" onclick="document.getElementById('royalContractModal').style.display='none'">إغلاق النافذة</button>
   </div>
 </div>
 
+<!-- مكتبة الاحتفال وصوت الأبواق -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<audio id="celebrationSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
+
+<!-- 💻 الأكواد البرمجية (Javascript) -->
+<script src="./js/main.js"></script>
 <script>
-  // إخفاء الشاشة بسلاسة بعد اكتمال تحميل الموقع
+  // 1. إخفاء شاشة التحميل
   window.addEventListener('load', function() {
     setTimeout(function() {
       const preloader = document.getElementById('legendPreloader');
-      preloader.classList.add('fade-out');
-      setTimeout(() => { preloader.style.display = 'none'; }, 800);
-    }, 2500); // 2.5 ثانية لكي يستمتع الزائر بالتصميم الخرافي
+      if (preloader) {
+        preloader.classList.add('fade-out');
+        setTimeout(() => { preloader.style.display = 'none'; }, 800);
+      }
+    }, 2000); // 2 ثانية
   });
-</script>
-<!-- ========================================== -->
-</body>
-  <!-- 🚀 الكود الصاروخي لتسريع الصور (Cloudinary Auto-Optimize) 🚀 -->
-<script>
+
+  // 2. صوت النقرات الملكي
+  document.addEventListener('DOMContentLoaded', function() {
+    let audioCtx;
+    document.body.addEventListener('click', function(e) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
+      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.2);
+    });
+  });
+
+  // 3. تسجيل Service Worker (PWA)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => {
+      try { await navigator.serviceWorker.register('/sw.js'); console.log('SW Registered'); } catch (e) { console.error('SW Error', e); }
+    });
+  }
+
+  // 4. نافذة الواتساب الملكية
+  function closeRoyalWa() { document.getElementById('royalWhatsappModal').style.display = 'none'; }
+  window.addEventListener('load', function() {
+    if (!localStorage.getItem('hasSeenWaRoyal')) {
+      setTimeout(function() {
+        document.getElementById('royalWhatsappModal').style.display = 'flex';
+        localStorage.setItem('hasSeenWaRoyal', 'true');
+      }, 1500); 
+    }
+  });
+
+  // 5. شريط تثبيت التطبيق
+  window.addEventListener('load', function() {
+    if (!localStorage.getItem('hideInstallBanner')) {
+      setTimeout(() => { document.getElementById('installBanner').style.display = 'flex'; }, 2500); 
+    }
+  });
+  document.getElementById('closeInstallBanner')?.addEventListener('click', function() {
+    document.getElementById('installBanner').style.display = 'none';
+    localStorage.setItem('hideInstallBanner', 'true');
+  });
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+  installBtn?.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') document.getElementById('installBanner').style.display = 'none';
+      deferredPrompt = null;
+    } else {
+      alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق".');
+    }
+  });
+
+  // 6. الكود الصاروخي لتسريع الصور
   const originalSetAttribute = Element.prototype.setAttribute;
   Element.prototype.setAttribute = function(name, value) {
     if (name === 'src' && typeof value === 'string' && value.includes('res.cloudinary.com')) {
@@ -549,7 +449,6 @@ if ('serviceWorker' in navigator) {
     }
     return originalSetAttribute.call(this, name, value);
   };
-
   document.addEventListener('DOMContentLoaded', () => {
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
@@ -563,38 +462,18 @@ if ('serviceWorker' in navigator) {
     });
     observer.observe(document.body, { childList: true, subtree: true });
   });
-
   function optimizeImg(img) {
     if (img.src && img.src.includes('res.cloudinary.com') && !img.src.includes('f_auto') && img.src.includes('/upload/')) {
       let size = img.closest('.swiper') || img.closest('.banner') ? 'w_800' : 'w_500';
       img.src = img.src.replace('/upload/', `/upload/${size},f_auto,q_auto,c_limit/`);
     }
-    if (!img.hasAttribute('loading')) {
-      img.setAttribute('loading', 'lazy');
-    }
+    if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
   }
-</script>
-<!-- ========================================== -->
-  <!-- 🌊 كود السلاسة (Scroll Reveal Animations) 🌊 -->
-<style>
-  .scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
-    will-change: opacity, transform;
-  }
-  .scroll-reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
-</style>
 
-<script>
+  // 7. كود السلاسة (Scroll Reveal)
   document.addEventListener('DOMContentLoaded', function() {
-    
     function applyScrollAnimation() {
       const elements = document.querySelectorAll('section, #productsGrid > div, .swiper, h2');
-      
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -602,11 +481,7 @@ if ('serviceWorker' in navigator) {
             observer.unobserve(entry.target); 
           }
         });
-      }, { 
-        threshold: 0.1, 
-        rootMargin: "0px 0px -50px 0px" 
-      });
-
+      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
       elements.forEach(el => {
         if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
           el.classList.add('scroll-reveal');
@@ -614,75 +489,26 @@ if ('serviceWorker' in navigator) {
         }
       });
     }
-
-    setTimeout(applyScrollAnimation, 300);
-
-    const mutationObserver = new MutationObserver(() => {
-      applyScrollAnimation();
-    });
+    setTimeout(applyScrollAnimation, 2500); // ننتظر شاشة التحميل
+    const mutationObserver = new MutationObserver(() => { applyScrollAnimation(); });
     mutationObserver.observe(document.body, { childList: true, subtree: true });
   });
-</script>
-  <!-- 💎 كود التفاعل ثلاثي الأبعاد الملكي (3D Tilt & Glare) 💎 -->
-<style>
-  /* نجعل كروت المنتجات قابلة للتحول ثلاثي الأبعاد */
-  #productsGrid > div {
-    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
-    transform-style: preserve-3d;
-    will-change: transform;
-    position: relative;
-    overflow: hidden;
-  }
 
-  /* تأثير الوميض الضوئي (Glare) */
-  #productsGrid > div::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: radial-gradient(
-      circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      rgba(255, 255, 255, 0.4) 0%,
-      rgba(255, 255, 255, 0) 60%
-    );
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-    z-index: 10;
-    border-radius: inherit;
-  }
-
-  /* إظهار الوميض عند التمرير */
-  #productsGrid > div:hover::before {
-    opacity: 1;
-  }
-</style>
-
-<script>
+  // 8. كود التفاعل ثلاثي الأبعاد (3D Tilt)
   document.addEventListener('DOMContentLoaded', function() {
     function apply3DTilt() {
       const cards = document.querySelectorAll('#productsGrid > div');
-      
       cards.forEach(card => {
         if (card.dataset.tiltApplied) return;
         card.dataset.tiltApplied = 'true';
-
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
-
-          const rotateX = ((y - centerY) / centerY) * -10; 
-          const rotateY = ((x - centerX) / centerX) * 10;
-
+          const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+          const centerX = rect.width / 2; const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10;
           card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-          
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
+          card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`);
         });
-
         card.addEventListener('mouseleave', () => {
           card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
           card.style.transition = 'transform 0.5s ease'; 
@@ -690,204 +516,75 @@ if ('serviceWorker' in navigator) {
         });
       });
     }
-
-    setTimeout(apply3DTilt, 1000);
-
-    const observer = new MutationObserver(() => {
-      apply3DTilt();
-    });
+    setTimeout(apply3DTilt, 2500);
+    const observer = new MutationObserver(() => { apply3DTilt(); });
     observer.observe(document.body, { childList: true, subtree: true });
   });
-                    </script>
-<!-- ✨ كود النجوم الملكية التي تلحق المؤشر/الإصبع ✨ -->
-<script>
-  let lastSparkleTime = 0;
 
+  // 9. كود النجوم الملكية (Sparkles)
+  let lastSparkleTime = 0;
   function createSparkle(x, y) {
     const now = Date.now();
-    // نتحكم في سرعة ظهور النجوم (كل 40 مللي ثانية) لكي لا يثقل الموقع
     if (now - lastSparkleTime < 40) return; 
     lastSparkleTime = now;
-
     const sparkle = document.createElement('div');
-    sparkle.innerHTML = '✦'; // شكل النجمة
-    sparkle.style.position = 'fixed';
-    sparkle.style.left = x + 'px';
-    sparkle.style.top = y + 'px';
-    
-    // لون ذهبي ملكي
-    sparkle.style.color = '#D4AF37'; 
-    // حجم عشوائي للنجمة لتعطي شكل طبيعي
-    sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
-    
-    sparkle.style.pointerEvents = 'none';
-    sparkle.style.zIndex = '999999';
-    sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; // توهج خفيف
+    sparkle.innerHTML = '✦';
+    sparkle.style.position = 'fixed'; sparkle.style.left = x + 'px'; sparkle.style.top = y + 'px';
+    sparkle.style.color = '#D4AF37'; sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
+    sparkle.style.pointerEvents = 'none'; sparkle.style.zIndex = '999999';
+    sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; 
     sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
-    
-    // نقطة البداية
     sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`;
-    
     document.body.appendChild(sparkle);
-
-    // حركة التلاشي والسقوط البسيط
     requestAnimationFrame(() => {
       sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`;
       sparkle.style.opacity = '0';
     });
-
-    // إزالة النجمة من الكود بعد اختفائها
-    setTimeout(() => {
-      sparkle.remove();
-    }, 800);
+    setTimeout(() => { sparkle.remove(); }, 800);
   }
-
-  // تفعيل النجوم عند تحريك الماوس (للكمبيوتر)
   document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
-  
-  // تفعيل النجوم عند تحريك الإصبع (للهواتف)
-  document.addEventListener('touchmove', (e) => {
-    const touch = e.touches[0];
-    createSparkle(touch.clientX, touch.clientY);
-  }, { passive: true });
-</script>
-<!-- ========================================== -->  
-  <!-- 🎉 مكتبة الاحتفال (Confetti) 🎉 -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-<!-- 🔊 صوت الاحتفال (أبواق وتصفيق) 🔊 -->
-<audio id="celebrationSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
+  document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
-<!-- 📜 العقد الرسمي الملكي 📜 -->
-<style>
-  .contract-overlay {
-    position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95);
-    backdrop-filter: blur(10px); z-index: 100000; display: none;
-    align-items: center; justify-content: center; padding: 15px;
-    font-family: 'Almarai', sans-serif;
-  }
-  .contract-box {
-    background: #fff; color: #0A192F; width: 100%; max-width: 450px;
-    border-radius: 12px; padding: 30px 20px; position: relative;
-    border: 8px double #D4AF37; box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
-    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  }
-  .contract-header { text-align: center; border-bottom: 2px solid #D4AF37; padding-bottom: 15px; margin-bottom: 15px; }
-  .contract-header h2 { color: #0A192F; font-size: 22px; font-weight: 900; margin: 0; }
-  .contract-header p { color: #64748B; font-size: 12px; margin: 5px 0 0 0; }
-  .contract-body { font-size: 14px; line-height: 2; }
-  .contract-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #CBD5E1; padding: 5px 0; }
-  .contract-row span:first-child { color: #64748B; font-weight: bold; }
-  .contract-row span:last-child { color: #0A192F; font-weight: 900; }
-  
-  /* الختم الملكي */
-  .royal-stamp {
-    position: absolute; bottom: 20px; left: 20px;
-    width: 90px; height: 90px; border: 3px solid #D4AF37; border-radius: 50%;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #D4AF37; font-weight: 900; font-size: 12px; transform: rotate(-15deg);
-    opacity: 0.8; text-align: center; line-height: 1.2;
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2) inset;
-  }
-  .contract-footer { margin-top: 25px; text-align: center; }
-  .btn-print {
-    background: #0A192F; color: #D4AF37; border: 1px solid #D4AF37;
-    padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;
-    transition: all 0.3s; width: 100%; margin-bottom: 10px;
-  }
-  .btn-print:hover { background: #D4AF37; color: #0A192F; }
-  .btn-close-contract {
-    background: transparent; color: #94A3B8; border: none; font-size: 14px; cursor: pointer; text-decoration: underline;
-  }
-
-  /* إعدادات الطباعة */
-  @media print {
-    body * { visibility: hidden; }
-    .contract-overlay { position: absolute; left: 0; top: 0; background: transparent; display: flex !important; visibility: visible; }
-    .contract-box { visibility: visible; border: 4px solid #D4AF37; box-shadow: none; }
-    .contract-box * { visibility: visible; }
-    .btn-print, .btn-close-contract { display: none; }
-  }
-</style>
-
-<div id="royalContractModal" class="contract-overlay">
-  <div class="contract-box" id="printableContract">
-    <div class="contract-header">
-      <h2>Digital Pro</h2>
-      <p>عقد بيع بالتقسيط - نسخة إلكترونية معتمدة</p>
-    </div>
-    
-    <div class="contract-body">
-      <div class="contract-row"><span>رقم الطلب:</span><span id="contractOrderId">-</span></div>
-      <div class="contract-row"><span>اسم العميل:</span><span id="contractCustomerName">-</span></div>
-      <div class="contract-row"><span>المنتج:</span><span id="contractProduct">-</span></div>
-      <div class="contract-row"><span>الدفعة الأولى:</span><span id="contractDownPayment">-</span></div>
-      <div class="contract-row"><span>عدد الأشهر:</span><span id="contractMonths">-</span></div>
-      <div class="contract-row"><span>القسط الشهري:</span><span id="contractMonthly" style="color: #1D4ED8;">-</span></div>
-      <div class="contract-row"><span>التاريخ:</span><span id="contractDate">-</span></div>
-    </div>
-
-    <div class="royal-stamp">
-      <span>Digital Pro</span>
-      <span>✓ معتمد</span>
-    </div>
-
-    <div class="contract-footer">
-      <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-      <button class="btn-close-contract" onclick="document.getElementById('royalContractModal').style.display='none'">إغلاق النافذة</button>
-    </div>
-  </div>
-</div>
-
-<script>
+  // 10. الاحتفال والعقد الرسمي (Confetti & Contract)
   document.addEventListener('DOMContentLoaded', function() {
     const successModal = document.getElementById('successModal');
-    
-    // مراقبة ظهور نافذة النجاح (عند تأكيد الطلب)
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
-          
-          // 1. تشغيل صوت الأبواق
           const sound = document.getElementById('celebrationSound');
-          if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('المتصفح منع الصوت')); }
-
-          // 2. إطلاق النجوم الذهبية
-          const duration = 3 * 1000;
-          const animationEnd = Date.now() + duration;
-          const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100000 };
-          function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+          if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('Autoplay blocked')); }
           
-          const interval = setInterval(function() {
-            const timeLeft = animationEnd - Date.now();
-            if (timeLeft <= 0) { return clearInterval(interval); }
-            const particleCount = 50 * (timeLeft / duration);
-            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }, colors: [ '#D4AF37', '#FFD700', '#FFDF00', '#ffffff' ] }));
-            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }, colors: [ '#D4AF37', '#FFD700', '#FFDF00', '#ffffff' ] }));
-          }, 250);
-
-          // 3. تجهيز العقد (سحب البيانات من النموذج)
+          // إطلاق النجوم
+          confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#D4AF37', '#FFD700', '#ffffff'] });
+          
+          // سحب البيانات للعقد
           setTimeout(() => {
-            document.getElementById('contractOrderId').innerText = document.getElementById('successOrderId').innerText;
-            document.getElementById('contractProduct').innerText = document.getElementById('successProduct').innerText;
-            document.getElementById('contractMonthly').innerText = document.getElementById('successMonthly').innerText;
+            document.getElementById('contractOrderId').innerText = document.getElementById('successOrderId').innerText || '-';
+            document.getElementById('contractProduct').innerText = document.getElementById('successProduct').innerText || '-';
+            document.getElementById('contractMonthly').innerText = document.getElementById('successMonthly').innerText || '-';
             
-            document.getElementById('contractCustomerName').innerText = document.getElementById('custName').value || 'غير محدد';
-            document.getElementById('contractDownPayment').innerText = '$' + (document.getElementById('custDown').value || '0');
-            document.getElementById('contractMonths').innerText = (document.getElementById('custMonths').value || '3') + ' أشهر';
+            const custName = document.getElementById('custName').value;
+            const custPhone = document.getElementById('custPhone').value;
+            const custCity = document.getElementById('custCity').value;
+            const custDown = document.getElementById('custDown').value;
+            const custMonths = document.getElementById('custMonths').value;
+            
+            document.getElementById('contractCustomerName').innerText = custName ? custName : 'غير مدخل';
+            document.getElementById('contractCustomerPhone').innerText = custPhone ? custPhone : '-';
+            document.getElementById('contractCustomerCity').innerText = custCity ? custCity : '-';
+            document.getElementById('contractDownPayment').innerText = custDown ? '$' + custDown : '$0';
+            document.getElementById('contractMonths').innerText = custMonths ? custMonths + ' أشهر' : '-';
             
             const today = new Date().toLocaleDateString('ar-SY');
             document.getElementById('contractDate').innerText = today;
 
-            // إظهار العقد
             document.getElementById('royalContractModal').style.display = 'flex';
-          }, 1000); // يظهر العقد بعد ثانية واحدة من الاحتفال
+          }, 1200); 
         }
       });
     });
-
-    // مراقبة تغييرات الفئات (class) في نافذة النجاح
     observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
   });
 </script>
-<!-- ========================================== -->
-          </html>
+</body>
+                                                                                                                                                         </html>
