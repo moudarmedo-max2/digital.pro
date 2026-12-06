@@ -412,5 +412,85 @@ if ('serviceWorker' in navigator) {
     }
   });
 </script>
+  <!-- 🎬 شاشة التحميل السينمائية الملكية 🎬 -->
+<style>
+  #royalPreloader {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0A192F, #0F172A);
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    opacity: 1;
+    visibility: visible;
+  }
+  #royalPreloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .preloader-crown {
+    font-size: 60px;
+    color: #D4AF37;
+    margin-bottom: 15px;
+    animation: pulseCrown 1.5s infinite ease-in-out;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  }
+  .preloader-text {
+    font-family: 'Almarai', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(29, 78, 216, 0.5);
+  }
+  .preloader-bar {
+    width: 150px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .preloader-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 50%;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    animation: loadingBar 1.5s infinite linear;
+  }
+  @keyframes pulseCrown {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  @keyframes loadingBar {
+    0% { left: -50%; }
+    100% { left: 100%; }
+  }
+</style>
+
+<div id="royalPreloader">
+  <i class="fa-solid fa-crown preloader-crown"></i>
+  <div class="preloader-text">Digital Pro</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<script>
+  // إخفاء الشاشة بعد تحميل الموقع بالكامل
+  window.addEventListener('load', function() {
+    // ننتظر نصف ثانية إضافية لضمان عدم ظهور الشاشة لفترة طويلة جداً
+    setTimeout(function() {
+      const preloader = document.getElementById('royalPreloader');
+      preloader.classList.add('hidden');
+    }, 800); // ستختفي بعد 0.8 ثانية من اكتمال التحميل
+  });
+</script>
+<!-- ========================================== -->
 </body>
           </html>
