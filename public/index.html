@@ -412,94 +412,127 @@ if ('serviceWorker' in navigator) {
     }
   });
 </script>
-  <!-- 🖤 شاشة التحميل الاحترافية الفخمة (Premium Preloader) 🖤 -->
+  <!-- 🌌 شاشة التحميل الأسطورية (Legendary Preloader) 🌌 -->
 <style>
-  #premiumPreloader {
-    position: fixed;
-    inset: 0;
-    background: #000000; /* أسود عميق جداً */
+  /* الخلفية والنجوم */
+  #legendPreloader {
+    position: fixed; inset: 0;
+    background: #050505; /* أسود أعمق */
     z-index: 9999999;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
-    opacity: 1;
-    visibility: visible;
-  }
-  
-  #premiumPreloader.fade-out {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  /* الحلقة الذهبية الدوارة */
-  .premium-spinner {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    border: 2px solid rgba(212, 175, 55, 0.1); /* حلقة خلفية باهتة */
-    border-top: 2px solid #D4AF37; /* الجزء الذهبي المتحرك */
-    animation: spinPremium 1.2s linear infinite;
-    margin-bottom: 25px;
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
-  }
-
-  @keyframes spinPremium {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-
-  /* النص الفخم */
-  .premium-text {
-    font-family: 'Almarai', sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: 4px;
-    color: #ffffff;
-    text-transform: uppercase;
-    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s;
+    opacity: 1; visibility: visible;
     overflow: hidden;
-    background: linear-gradient(90deg, #aaa, #fff, #D4AF37, #fff, #aaa);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shineText 3s linear infinite;
-  }
-
-  @keyframes shineText {
-    to { background-position: 200% center; }
-  }
-
-  /* نص فرعي صغير */
-  .premium-subtext {
     font-family: 'Almarai', sans-serif;
-    font-size: 10px;
-    color: #666;
-    letter-spacing: 2px;
-    margin-top: 10px;
-    text-transform: uppercase;
   }
+  #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
+
+  /* تأثير النجوم المتلألئة */
+  .stars-bg {
+    position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 90px 40px, #D4AF37, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 160px 120px, #fff, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    animation: twinkleStars 4s infinite linear;
+    opacity: 0.3;
+  }
+  @keyframes twinkleStars { 0% { background-position: 0 0; } 100% { background-position: 200px 200px; } }
+
+  /* الحلقة الاحترافية (المحرك) */
+  .orbit-spinner {
+    position: relative; width: 100px; height: 100px;
+    margin-bottom: 30px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .orbit-ring-1, .orbit-ring-2 {
+    position: absolute; border-radius: 50%; border: 2px solid transparent;
+  }
+  .orbit-ring-1 {
+    inset: 0;
+    border-top-color: #D4AF37; border-left-color: #D4AF37;
+    animation: spinRight 1.5s linear infinite;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  }
+  .orbit-ring-2 {
+    inset: 15px;
+    border-bottom-color: #fff; border-right-color: #fff;
+    animation: spinLeft 2s linear infinite;
+    opacity: 0.7;
+  }
+  .orbit-core {
+    width: 15px; height: 15px;
+    background: #D4AF37; border-radius: 50%;
+    box-shadow: 0 0 20px #D4AF37, 0 0 40px #D4AF37;
+    animation: pulseCore 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes spinRight { 100% { transform: rotate(360deg); } }
+  @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
+  @keyframes pulseCore { 0% { transform: scale(0.8); opacity: 0.7; } 100% { transform: scale(1.2); opacity: 1; } }
+
+  /* النص الذهبي اللامع */
+  .legend-text {
+    font-size: 28px; font-weight: 900; letter-spacing: 5px;
+    color: #fff; text-transform: uppercase;
+    background: linear-gradient(90deg, #888, #fff, #D4AF37, #fff, #888);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shineGold 3s linear infinite;
+    margin-bottom: 5px;
+  }
+  @keyframes shineGold { to { background-position: 200% center; } }
+
+  /* الكلام القوي */
+  .legend-tagline {
+    font-size: 12px; color: #94a3b8; letter-spacing: 1px;
+    margin-bottom: 40px; font-weight: 600;
+    animation: fadeInUp 2s ease;
+  }
+  @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+
+  /* الشعارات الاحترافية */
+  .brand-icons {
+    display: flex; gap: 20px; color: #475569; font-size: 24px;
+    animation: fadeIn 2.5s ease;
+  }
+  .brand-icons i { transition: color 0.3s; }
+  .brand-icons i:hover { color: #D4AF37; }
+  @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
 </style>
 
-<div id="premiumPreloader">
-  <div class="premium-spinner"></div>
-  <div class="premium-text">Digital Pro</div>
-  <div class="premium-subtext">Premium Electronics</div>
+<div id="legendPreloader">
+  <div class="stars-bg"></div>
+  
+  <!-- المحرك/الحلقة -->
+  <div class="orbit-spinner">
+    <div class="orbit-ring-1"></div>
+  </div>
+
+  <!-- النصوص -->
+  <div class="legend-text">Digital Pro</div>
+  <div class="legend-tagline">بوابتك إلى التكنولوجيا الفاخرة</div>
+
+  <!-- الشعارات العالمية -->
+  <div class="brand-icons">
+    <i class="fa-brands fa-apple"></i>
+    <i class="fa-brands fa-android"></i>
+    <i class="fa-brands fa-playstation"></i>
+    <i class="fa-brands fa-windows"></i>
+  </div>
 </div>
 
 <script>
   // إخفاء الشاشة بسلاسة بعد اكتمال تحميل الموقع
   window.addEventListener('load', function() {
     setTimeout(function() {
-      const preloader = document.getElementById('premiumPreloader');
+      const preloader = document.getElementById('legendPreloader');
       preloader.classList.add('fade-out');
-      
-      // إزالة الشاشة من الصفحة نهائياً بعد اختفائها لكي لا تعيق التصفح
-      setTimeout(() => {
-        preloader.style.display = 'none';
-      }, 800);
-    }, 1000); // ستبقى لمدة ثانية واحدة بعد اكتمال التحميل (تعطي شعوراً بالفخامة)
+      setTimeout(() => { preloader.style.display = 'none'; }, 800);
+    }, 2500); // 2.5 ثانية لكي يستمتع الزائر بالتصميم الخرافي
   });
 </script>
 <!-- ========================================== -->
