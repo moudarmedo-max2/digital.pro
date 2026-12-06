@@ -699,4 +699,57 @@ if ('serviceWorker' in navigator) {
     observer.observe(document.body, { childList: true, subtree: true });
   });
                     </script>
+<!-- ✨ كود النجوم الملكية التي تلحق المؤشر/الإصبع ✨ -->
+<script>
+  let lastSparkleTime = 0;
+
+  function createSparkle(x, y) {
+    const now = Date.now();
+    // نتحكم في سرعة ظهور النجوم (كل 40 مللي ثانية) لكي لا يثقل الموقع
+    if (now - lastSparkleTime < 40) return; 
+    lastSparkleTime = now;
+
+    const sparkle = document.createElement('div');
+    sparkle.innerHTML = '✦'; // شكل النجمة
+    sparkle.style.position = 'fixed';
+    sparkle.style.left = x + 'px';
+    sparkle.style.top = y + 'px';
+    
+    // لون ذهبي ملكي
+    sparkle.style.color = '#D4AF37'; 
+    // حجم عشوائي للنجمة لتعطي شكل طبيعي
+    sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
+    
+    sparkle.style.pointerEvents = 'none';
+    sparkle.style.zIndex = '999999';
+    sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; // توهج خفيف
+    sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
+    
+    // نقطة البداية
+    sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`;
+    
+    document.body.appendChild(sparkle);
+
+    // حركة التلاشي والسقوط البسيط
+    requestAnimationFrame(() => {
+      sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`;
+      sparkle.style.opacity = '0';
+    });
+
+    // إزالة النجمة من الكود بعد اختفائها
+    setTimeout(() => {
+      sparkle.remove();
+    }, 800);
+  }
+
+  // تفعيل النجوم عند تحريك الماوس (للكمبيوتر)
+  document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
+  
+  // تفعيل النجوم عند تحريك الإصبع (للهواتف)
+  document.addEventListener('touchmove', (e) => {
+    const touch = e.touches[0];
+    createSparkle(touch.clientX, touch.clientY);
+  }, { passive: true });
+</script>
+<!-- ========================================== -->  
           </html>
