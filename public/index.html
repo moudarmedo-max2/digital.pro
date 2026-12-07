@@ -748,5 +748,41 @@
   });
 </script>
 <!-- ========================================== -->
+  <!-- 💳 نافذة الدفع الإلكتروني USDT 💳 -->
+<div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
+  <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700 text-center">
+    
+    <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
+    <p class="text-xs text-red-500 font-bold mb-3">يُرجى التحويل عبر شبكة TRC20 فقط</p>
+
+    <div class="bg-blue-50 dark:bg-slate-900 rounded-lg p-2 mb-3 border border-blue-200 dark:border-slate-700">
+      <span class="text-[10px] text-slate-500 block">المبلغ المطلوب (شامل التوصيل):</span>
+      <strong id="usdtAmountDisplay" class="text-xl font-extrabold text-brand dark:text-blue-400" dir="ltr">$0</strong>
+    </div>
+
+    <!-- رمز الاستجابة السريعة -->
+    <div class="flex justify-center mb-3">
+      <div id="qrcode" class="bg-white p-2 rounded-lg shadow-sm"></div>
+    </div>
+
+    <!-- عنوان المحفظة -->
+    <div class="mb-3">
+      <div class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-md p-2 border border-slate-200 dark:border-slate-600">
+        <input type="text" id="walletAddressInput" value="TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV" readonly class="w-full bg-transparent text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-none" dir="ltr">
+        <button type="button" onclick="copyWalletAddress()" class="text-brand dark:text-blue-400 ml-2"><i class="fa-solid fa-copy"></i></button>
+      </div>
+    </div>
+
+    <!-- خانة TXID -->
+    <div class="mb-4 text-right">
+      <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">رقم المعاملة (TXID) بعد التحويل:</label>
+      <input type="text" id="usdtTxidInput" placeholder="الصق رقم المعاملة هنا..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr">
+      <p class="text-[9px] text-slate-500 mt-1">يمكنك نسخه من تطبيق محفظتك بعد إتمام التحويل.</p>
+    </div>
+
+    <button onclick="submitUsdtOrder()" id="usdtSubmitBtn" class="w-full bg-green-600 text-white font-bold text-sm py-2 rounded-md shadow-sm hover:bg-green-700 transition-colors mb-2">لقد قمت بالتحويل - تأكيد الطلب</button>
+    <button onclick="closeUsdtModal()" class="w-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs py-1.5 rounded-md hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">إلغاء</button>
+  </div>
+</div>
 </body>
   </html>
