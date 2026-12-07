@@ -670,5 +670,69 @@
   }
 </style>
 <!-- ========================================== -->
+  <!-- ⏳ شاشة تحميل تأكيد الطلب الملكية ⏳ -->
+<style>
+  .royal-loading-overlay {
+    position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(15px); z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; font-family: 'Almarai', sans-serif; opacity: 0; transition: opacity 0.4s ease;
+  }
+  .royal-loading-overlay.active { display: flex; opacity: 1; }
+  .royal-loader-ring {
+    width: 90px; height: 90px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.1); border-top: 3px solid #D4AF37; border-right: 3px solid #D4AF37; animation: spinLoader 1s linear infinite; box-shadow: 0 0 25px rgba(212, 175, 55, 0.3); margin-bottom: 25px;
+  }
+  @keyframes spinLoader { 100% { transform: rotate(360deg); } }
+  .royal-loading-text {
+    color: #D4AF37; font-size: 24px; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.6); animation: pulseText 1.5s infinite alternate;
+  }
+  @keyframes pulseText { 0% { opacity: 0.7; } 100% { opacity: 1; } }
+  .royal-loading-subtext { color: #94a3b8; font-size: 13px; font-weight: bold; }
+</style>
+
+<div id="royalLoadingOverlay" class="royal-loading-overlay">
+  <div class="royal-loader-ring"></div>
+  <div class="royal-loading-text">جارٍ تأكيد طلبك...</div>
+  <div class="royal-loading-subtext">يتم الآن تجهيز العقد الملكي والتحقق من البيانات</div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const orderForm = document.getElementById('orderForm');
+    const loadingOverlay = document.getElementById('royalLoadingOverlay');
+    const modal = document.getElementById('modal');
+    const successModal = document.getElementById('successModal');
+
+    // 1. إظهار شاشة التحميل عند ضغط الزبون على "تأكيد الطلب"
+    if (orderForm) {
+      orderForm.addEventListener('submit', function() {
+        loadingOverlay.style.display = 'flex';
+        // إضافة كلاس active بعد جزء من الثانية لتفعيل تأثير الظهور
+        setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
+        
+        // إخفاء نموذج الطلب حتى لا يبدو شكله سيئاً خلف شاشة التحميل
+        if(modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    }
+
+    // 2. إخفاء شاشة التحميل بمجرد ظهور رسالة النجاح
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
+          // رسالة النجاح ظهرت! نخفي شاشة التحميل
+          loadingOverlay.classList.remove('active');
+          setTimeout(() => {
+            loadingOverlay.style.display = 'none';
+          }, 400); 
+        }
+      });
+    });
+    
+    if (successModal) {
+      observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
+</script>
+<!-- ========================================== -->
 </body>
   </html>
