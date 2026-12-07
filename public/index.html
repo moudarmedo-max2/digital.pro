@@ -715,19 +715,23 @@
     const successModal = document.getElementById('successModal');
 
     // 1. إظهار شاشة التحميل عند ضغط الزبون على "تأكيد الطلب"
-    if (orderForm) {
-      orderForm.addEventListener('submit', function() {
-        loadingOverlay.style.display = 'flex';
-        // إضافة كلاس active بعد جزء من الثانية لتفعيل تأثير الظهور
-        setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
-        
-        // إخفاء نموذج الطلب حتى لا يبدو شكله سيئاً خلف شاشة التحميل
-        if(modal) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-      });
+if (orderForm) {
+  orderForm.addEventListener('submit', function(event) {
+    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+    
+    // إذا اختار USDT، لا تظهر شاشة التحميل (لأن نافذة الدفع الخاصة بالـ USDT ستظهر)
+    if (paymentMethod !== 'usdt') {
+      loadingOverlay.style.display = 'flex';
+      setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
+      
+      if(modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
+  });
+  }
+    
 
     // 2. إخفاء شاشة التحميل بمجرد ظهور رسالة النجاح
     const observer = new MutationObserver((mutations) => {
