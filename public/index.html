@@ -632,5 +632,43 @@
   });
 </script>
 <!-- ========================================== -->
+  <!-- 💎 إصلاح وتفعيل حركات الـ 3D والـ Scroll 💎 -->
+<style>
+  /* 1. تصميم حركة الظهور عند النزول (Scroll Reveal) */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 2. تصميم حركة الـ 3D للمنتجات */
+  #productsGrid > div {
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+    position: relative;
+    overflow: hidden;
+  }
+  #productsGrid > div::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 10;
+    border-radius: inherit;
+  }
+  #productsGrid > div:hover::before {
+    opacity: 1;
+  }
+</style>
+<!-- ========================================== -->
 </body>
   </html>
