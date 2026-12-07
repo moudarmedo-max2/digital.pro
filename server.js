@@ -136,8 +136,29 @@ app.get('/api/settings', async (req, res) => { const { adminPassword, ...s } = a
 
 app.post('/api/orders', async (req, res) => {
   const orders = await read('orders');
-  const order = { id: 'ORD' + Date.now(), ...req.body, status: 'pending', createdAt: new Date().toISOString() };
+  const { txid, paymentMethod } = req.body;
+
+  // 🛡️ حماية: منع استخدام نفس رقم المعاملة مرتين
+  if (txid && txid.trim() !== '') {
+    const isDuplicate = orders.some(o => o.txid === txid.trim());
+    if (isDuplicate) {
+      return res.status(400).json({ error: 'رقم المعاملة (TXID) هذا مستخدم مسبقاً في طلب آخر.' });
+    }
+  }
+
+  const order = { 
+    id: 'ORD' + Date.now(), 
+    ...req.body, 
+    txid: txid ? txid.trim() : null,
+    paymentMethod: paymentMethod || 'transfer',
+    status: paymentMethod === 'usdt' ? 'pending_verification' : 'pending', // حالة خاصة للـ USDT
+    createdAt: new Date().toISOString() 
+  };
+  
   orders.push(order);
+  await write('orders', orders);
+  
+  // ... (بقية الكود الخاص بإرسال إشعار التلجرام كما هو) ...
   await write('orders', orders);
   try {
     const products = await read('products');
