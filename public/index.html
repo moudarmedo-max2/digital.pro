@@ -628,9 +628,15 @@
     });
   });
 
-  // 7. الدوال العامة للإشعارات والتتبع
+  // 7. الدوال العامة للإشعارات والتتبع (تم إصلاح تكرار الإشعارات وإضافة زر الواتساب)
   window.addNotification = function(title, orderId) {
     let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
+    
+    // 👇 هذا هو السطر السحري الذي يمنع تكرار الإشعار لنفس الطلب 👇
+    if (notifs.some(n => n.orderId === orderId)) {
+        return; 
+    }
+    
     notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false });
     localStorage.setItem('userNotifications', JSON.stringify(notifs));
     window.updateNotifUI();
@@ -704,6 +710,13 @@
           default: statusText = data.status; statusColor = 'text-slate-500';
         }
 
+        // استخراج رابط الواتساب من الزر العائم (لكي يكون رقمك الحقيقي)
+        let waLink = "https://wa.me/963999999999"; 
+        const waBtn = document.getElementById('whatsappBtn');
+        if(waBtn && waBtn.href && waBtn.href.includes('wa.me/')) {
+            waLink = waBtn.href.split('?')[0];
+        }
+
         resultDiv.innerHTML = `
           <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
             <span class="text-xs text-slate-500 font-bold">الطلب:</span>
@@ -721,6 +734,11 @@
             <span class="text-xs text-slate-500 font-bold">الحالة:</span>
             <strong class="text-sm ${statusColor}">${statusText}</strong>
           </div>
+          
+          <!-- 👇 زر الواتساب الجديد لتتبع الطلب 👇 -->
+          <a href="${waLink}?text=${encodeURIComponent('مرحباً، أود تتبع حالة طلبي رقم: ' + data.id)}" target="_blank" class="mt-3 w-full bg-[#25D366] text-white font-bold text-xs py-2 rounded-md flex items-center justify-center gap-1 hover:bg-[#20ba59] transition-colors">
+            <i class="fa-brands fa-whatsapp text-base"></i> تواصل معنا عبر واتساب
+          </a>
         `;
         resultDiv.classList.remove('hidden');
       } else {
@@ -739,5 +757,7 @@
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
+
+
 </body>
-        </html>
+                                                                                             </html>
