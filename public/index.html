@@ -94,14 +94,11 @@
         <a href="#contact" class="hover:text-brand dark:hover:text-blue-400 transition-colors">تواصل معنا</a>
       </div>
       
-      <!-- 🔔 زر الإشعارات -->
       <div class="relative">
         <button id="notifToggleBtn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform relative">
           <i class="fa-solid fa-bell text-sm"></i>
           <span id="notifBadge" class="hidden absolute top-0 right-0 bg-red-500 w-3 h-3 rounded-full border-2 border-white dark:border-slate-800"></span>
         </button>
-        
-        <!-- نافذة الإشعارات المنسدلة -->
         <div id="notifDropdown" class="hidden absolute left-0 mt-2 w-72 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 z-[100] overflow-hidden">
           <div class="p-3 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
             <span class="text-xs font-bold text-royal dark:text-white">إشعاراتك</span>
@@ -384,6 +381,7 @@
 <script src="./js/main.js"></script>
 
 <script>
+  // 1. إخفاء شاشة التحميل
   window.addEventListener('load', function() {
     setTimeout(function() {
       const preloader = document.getElementById('legendPreloader');
@@ -394,6 +392,7 @@
     }, 2000); 
   });
 
+  // 2. اعتراض submitOrder للـ USDT
   window.addEventListener('load', function() {
     const originalSubmitOrder = window.submitOrder;
     window.submitOrder = function(event) {
@@ -438,6 +437,7 @@
     };
   });
 
+  // 3. دوال USDT
   function closeUsdtModal() {
     document.getElementById('usdtPaymentModal').classList.add('hidden');
     document.getElementById('usdtPaymentModal').classList.remove('flex');
@@ -476,6 +476,7 @@
     } catch (error) { alert('حدث خطأ في الاتصال.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; }
   }
 
+  // 4. إخفاء شاشة التحميل عند النجاح
   document.addEventListener('DOMContentLoaded', function() {
     const successModal = document.getElementById('successModal');
     const loadingOverlay = document.getElementById('royalLoadingOverlay');
@@ -492,6 +493,7 @@
     }
   });
 
+  // 5. حركات Scroll والـ 3D
   document.addEventListener('DOMContentLoaded', function() {
     function applyScrollAnimation() {
       const elements = document.querySelectorAll('#productsGrid > div, .swiper, h2, .category-pill');
@@ -533,260 +535,7 @@
     observer3D.observe(document.body, { childList: true, subtree: true });
   });
 
-  document.addEventListener('DOMContentLoaded', function() {
-    let audioCtx;
-    document.body.addEventListener('click', function(e) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
-      osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
-      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
-      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-      osc.connect(gainNode); gainNode.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
-    });
-
-    function closeRoyalWa() { document.getElementById('royalWhatsappModal').style.display = 'none'; }
-    window.addEventListener('load', function() {
-      if (!localStorage.getItem('hasSeenWaRoyal')) {
-        setTimeout(function() { document.getElementById('royalWhatsappModal').style.display = 'flex'; localStorage.setItem('hasSeenWaRoyal', 'true'); }, 1500); 
-      }
-    });
-
-    window.addEventListener('load', function() {
-      if (!localStorage.getItem('hideInstallBanner')) {
-        setTimeout(() => { document.getElementById('installBanner').style.display = 'flex'; }, 2500); 
-      }
-    });
-    document.getElementById('closeInstallBanner')?.addEventListener('click', function() {
-      document.getElementById('installBanner').style.display = 'none'; localStorage.setItem('hideInstallBanner', 'true');
-    });
-    let deferredPrompt; const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-    installBtn?.addEventListener('click', async () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; if (outcome === 'accepted') document.getElementById('installBanner').style.display = 'none'; deferredPrompt = null; } else { alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق".'); }
-    });
-
-    const orderForm = document.getElementById('orderForm'); let savedData = {};
-    if (orderForm) {
-      orderForm.addEventListener('submit', function() {
-        savedData = { name: document.getElementById('custName').value, phone: document.getElementById('custPhone').value, city: document.getElementById('custCity').value, down: document.getElementById('custDown').value, months: document.getElementById('custMonths').value, product: document.getElementById('modalTitle').innerText.replace('طلب ', '').trim() };
-      });
-    }
-    const successModal = document.getElementById('successModal');
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
-          const sound = document.getElementById('celebrationSound'); if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('Autoplay blocked')); }
-          confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#D4AF37', '#FFD700', '#ffffff'] });
-          setTimeout(() => {
-            document.getElementById('c_orderId').innerText = document.getElementById('successOrderId').innerText || '-';
-            document.getElementById('c_product').innerText = savedData.product || document.getElementById('successProduct').innerText || '-';
-            document.getElementById('c_monthly').innerText = document.getElementById('successMonthly').innerText || '-';
-            document.getElementById('c_name').innerText = savedData.name || '-'; document.getElementById('c_phone').innerText = savedData.phone || '-'; document.getElementById('c_city').innerText = savedData.city || '-'; document.getElementById('c_down').innerText = savedData.down ? '$' + savedData.down : '$0'; document.getElementById('c_months').innerText = savedData.months ? savedData.months + ' أشهر' : '-';
-            document.getElementById('c_date').innerText = new Date().toLocaleDateString('ar-SY');
-            document.getElementById('royalContractModal').style.display = 'flex';
-          }, 1000); 
-        }
-      });
-    });
-    observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
-
-    let lastSparkleTime = 0;
-    function createSparkle(x, y) {
-      const now = Date.now(); if (now - lastSparkleTime < 40) return; lastSparkleTime = now;
-      const sparkle = document.createElement('div'); sparkle.innerHTML = '✦';
-      sparkle.style.position = 'fixed'; sparkle.style.left = x + 'px'; sparkle.style.top = y + 'px'; sparkle.style.color = '#D4AF37'; sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
-      sparkle.style.pointerEvents = 'none'; sparkle.style.zIndex = '999999'; sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out'; sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`;
-      document.body.appendChild(sparkle);
-      requestAnimationFrame(() => { sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`; sparkle.style.opacity = '0'; });
-      setTimeout(() => { sparkle.remove(); }, 800);
-    }
-    document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
-    document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-
-    function addNotification(title, orderId) {
-      let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
-      notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false });
-      localStorage.setItem('userNotifications', JSON.stringify(notifs));
-      updateNotifUI();
-    }
-
-    function updateNotifUI() {
-      const notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
-      const list = document.getElementById('notifList');
-      const badge = document.getElementById('notifBadge');
-      
-      if (notifs.length === 0) {
-        list.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">لا توجد إشعارات جديدة</p>';
-        badge.classList.add('hidden');
-        return;
-      }
-
-      badge.classList.remove('hidden');
-      list.innerHTML = notifs.map((n, index) => `
-        <div class="bg-slate-50 dark:bg-slate-900/50 p-2 rounded-lg border border-slate-100 dark:border-slate-700">
-          <p class="text-xs font-bold text-royal dark:text-white">${n.title}</p>
-          <p class="text-[9px] text-slate-500 mt-1">${n.time}</p>
-          ${n.orderId ? `<button onclick="openTrackingFromNotif('${n.orderId}')" class="mt-2 w-full bg-blue-100 dark:bg-blue-900/50 text-brand dark:text-blue-400 text-[10px] font-bold py-1 rounded-md hover:bg-blue-200 transition-colors">🔍 اضغط لتتبع طلبك</button>` : ''}
-        </div>
-      `).join('');
-    }
-
-    function clearNotifications() {
-      localStorage.removeItem('userNotifications');
-      updateNotifUI();
-<script>
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      const preloader = document.getElementById('legendPreloader');
-      if (preloader) {
-        preloader.classList.add('fade-out');
-        setTimeout(() => { preloader.style.display = 'none'; }, 800);
-      }
-    }, 2000); 
-  });
-
-  window.addEventListener('load', function() {
-    const originalSubmitOrder = window.submitOrder;
-    window.submitOrder = function(event) {
-      if (event) event.preventDefault();
-      const paymentMethodElement = document.querySelector('input[name="paymentMethod"]:checked');
-      const paymentMethod = paymentMethodElement ? paymentMethodElement.value : 'transfer';
-      
-      if (paymentMethod === 'usdt') {
-        document.getElementById('modal').classList.add('hidden');
-        document.getElementById('modal').classList.remove('flex');
-        document.getElementById('usdtPaymentModal').classList.remove('hidden');
-        document.getElementById('usdtPaymentModal').classList.add('flex');
-        
-        const down = document.getElementById('custDown').value || 0;
-        const isDelivery = document.getElementById('custDelivery').checked;
-        const total = Number(down) + (isDelivery ? 2 : 0);
-        document.getElementById('usdtAmountDisplay').innerText = total + ' USDT';
-        
-        document.getElementById('qrcode').innerHTML = '';
-        new QRCode(document.getElementById("qrcode"), {
-          text: "TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV", width: 120, height: 120, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H
-        });
-
-        window.currentOrderData = {
-          productId: document.getElementById('orderProduct').value,
-          customerName: document.getElementById('custName').value,
-          phone: document.getElementById('custPhone').value,
-          city: document.getElementById('custCity').value,
-          delivery: isDelivery, downPayment: down,
-          months: document.getElementById('custMonths').value, paymentMethod: 'usdt'
-        };
-      } else {
-        const loadingOverlay = document.getElementById('royalLoadingOverlay');
-        if (loadingOverlay) {
-          loadingOverlay.style.display = 'flex';
-          setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
-        }
-        document.getElementById('modal').classList.add('hidden');
-        document.getElementById('modal').classList.remove('flex');
-        if (typeof originalSubmitOrder === 'function') originalSubmitOrder(event);
-      }
-    };
-  });
-
-  function closeUsdtModal() {
-    document.getElementById('usdtPaymentModal').classList.add('hidden');
-    document.getElementById('usdtPaymentModal').classList.remove('flex');
-    document.getElementById('modal').classList.remove('hidden');
-    document.getElementById('modal').classList.add('flex');
-  }
-  
-  function copyWalletAddress() {
-    const copyText = document.getElementById("walletAddressInput");
-    copyText.select(); copyText.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(copyText.value);
-    alert("تم نسخ عنوان المحفظة بنجاح!");
-  }
-  
-  async function submitUsdtOrder() {
-    const txid = document.getElementById('usdtTxidInput').value.trim();
-    if (!txid) { alert('يجب إدخال رقم المعاملة (TXID).'); return; }
-    const btn = document.getElementById('usdtSubmitBtn');
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...'; btn.disabled = true;
-    window.currentOrderData.txid = txid;
-    try {
-      const response = await fetch('/api/orders', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(window.currentOrderData)
-      });
-      const data = await response.json();
-      if (response.ok) {
-        closeUsdtModal();
-        document.getElementById('successOrderId').innerText = data.orderId;
-        document.getElementById('successProduct').innerText = "طلب دفع إلكتروني";
-        document.getElementById('successMonthly').innerText = "قيد التحقق من الدفع";
-        document.getElementById('successModal').classList.remove('hidden');
-        document.getElementById('successModal').classList.add('flex');
-        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false;
-        document.getElementById('usdtTxidInput').value = ''; document.getElementById('orderForm').reset();
-      } else {
-        alert(data.error || 'حدث خطأ.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false;
-      }
-    } catch (error) { alert('حدث خطأ في الاتصال.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; }
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    const successModal = document.getElementById('successModal');
-    const loadingOverlay = document.getElementById('royalLoadingOverlay');
-    if (successModal && loadingOverlay) {
-      const observer = new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => {
-          if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
-            loadingOverlay.classList.remove('active');
-            setTimeout(() => { loadingOverlay.style.display = 'none'; }, 400); 
-          }
-        });
-      });
-      observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
-    }
-  });
-
-  document.addEventListener('DOMContentLoaded', function() {
-    function applyScrollAnimation() {
-      const elements = document.querySelectorAll('#productsGrid > div, .swiper, h2, .category-pill');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); }
-        });
-      }, { threshold: 0, rootMargin: "0px 0px 50px 0px" });
-      elements.forEach(el => {
-        if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
-          el.classList.add('scroll-reveal'); observer.observe(el);
-        }
-      });
-    }
-    setTimeout(applyScrollAnimation, 2500); 
-    const mutationObserver = new MutationObserver(() => { applyScrollAnimation(); });
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-
-    function apply3DTilt() {
-      const cards = document.querySelectorAll('#productsGrid > div');
-      cards.forEach(card => {
-        if (card.dataset.tiltApplied) return;
-        card.dataset.tiltApplied = 'true';
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-          const centerX = rect.width / 2; const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10;
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-          card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`);
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
-          card.style.transition = 'transform 0.5s ease'; setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
-        });
-      });
-    }
-    setTimeout(apply3DTilt, 2500);
-    const observer3D = new MutationObserver(() => { apply3DTilt(); });
-    observer3D.observe(document.body, { childList: true, subtree: true });
-  });
-
+  // 6. الصوت، النجوم، التثبيت، الاحتفال، الإشعارات
   document.addEventListener('DOMContentLoaded', function() {
     let audioCtx;
     document.body.addEventListener('click', function(e) {
@@ -827,7 +576,6 @@
     }
     const successModal = document.getElementById('successModal');
     
-    // مراقبة ظهور نافذة النجاح
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
@@ -842,7 +590,6 @@
             document.getElementById('c_date').innerText = new Date().toLocaleDateString('ar-SY');
             document.getElementById('royalContractModal').style.display = 'flex';
             
-            // 🔔 إضافة الإشعار (مع تأخير بسيط لضمان قراءة رقم الطلب)
             const orderId = document.getElementById('successOrderId').innerText.trim();
             const product = document.getElementById('successProduct').innerText.trim();
             if (orderId && orderId !== '' && orderId !== '-') {
@@ -881,7 +628,7 @@
     });
   });
 
-  // جعل الدوال متاحة على مستوى النافذة لكي تعمل أزرار الإشعارات
+  // 7. الدوال العامة للإشعارات والتتبع
   window.addNotification = function(title, orderId) {
     let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
     notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false });
@@ -993,4 +740,4 @@
   }
 </script>
 </body>
-                                                                                                                                                                                                                              </html>
+        </html>
