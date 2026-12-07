@@ -64,12 +64,14 @@
   .legend-text { font-size: 26px; font-weight: 900; letter-spacing: 3px; color: #fff; text-transform: uppercase; background: linear-gradient(90deg, #888, #fff, #D4AF37, #fff, #888); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shineGold 3s linear infinite; margin-bottom: 15px; }
   @keyframes shineGold { to { background-position: 200% center; } }
   
+  /* النص الملكي الجديد */
   .royal-secure-text { display: flex; align-items: center; gap: 8px; color: #D4AF37; font-size: 14px; font-weight: bold; margin-bottom: 30px; background: rgba(212, 175, 55, 0.1); padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 0 15px rgba(212, 175, 55, 0.1); }
   .royal-secure-text i { font-size: 16px; }
   
-  .brand-icons { display: flex; gap: 20px; color: #475569; font-size: 22px; animation: fadeIn 2s ease; }
-  .brand-icons i { transition: color 0.3s; }
-  .brand-icons i:hover { color: #D4AF37; }
+  /* الأيقونات الجديدة للأجهزة */
+  .brand-icons { display: flex; gap: 25px; color: #475569; font-size: 24px; animation: fadeIn 2s ease; }
+  .brand-icons i { transition: all 0.3s ease; }
+  .brand-icons i:hover { color: #D4AF37; transform: translateY(-5px) scale(1.1); text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
   @keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
 </style>
 
@@ -77,11 +79,22 @@
   <div class="stars-bg"></div>
   <div class="royal-progress-container"><div class="royal-progress-bar"></div></div>
   <div class="legend-text">Digital Pro</div>
+  
+  <!-- النص الجديد الأكثر احترافية -->
   <div class="royal-secure-text">
     <i class="fa-solid fa-shield-halved"></i>
-    تسوق بأمان تام وأونلاين موثوق
+    تجربة تسوق استثنائية بأعلى معايير الأمان
   </div>
-  <div class="brand-icons"><i class="fa-brands fa-apple"></i><i class="fa-brands fa-android"></i><i class="fa-brands fa-playstation"></i><i class="fa-brands fa-windows"></i></div>
+  
+  <!-- الأيقونات الجديدة للأجهزة -->
+  <div class="brand-icons">
+    <i class="fa-solid fa-laptop" title="لابتوبات"></i>
+    <i class="fa-solid fa-desktop" title="كمبيوترات وشاشات"></i>
+    <i class="fa-solid fa-mobile-screen" title="هواتف وأجهزة لوحية"></i>
+    <i class="fa-solid fa-glasses" title="نظارات وأجهزة VR"></i>
+    <i class="fa-solid fa-headphones" title="سماعات وصوتيات"></i>
+    <i class="fa-solid fa-gamepad" title="أجهزة ألعاب"></i>
+  </div>
 </div>
 
 <div id="toastContainer" class="fixed top-2 left-1/2 -translate-x-1/2 z-[300] space-y-1 pointer-events-none flex flex-col items-center"></div>
@@ -421,9 +434,6 @@
         let size = this.closest('.swiper') || this.closest('.banner') ? 'w_800' : 'w_400';
         
         // إضافة أوامر Cloudinary للضغط الخارق:
-        // f_auto: أفضل صيغة (WebP/AVIF) وهي أخف بكثير
-        // q_auto:eco: ضغط اقتصادي للحفاظ على الباقة
-        // c_limit: الحفاظ على الأبعاد
         value = value.replace('/upload/', `/upload/${size},f_auto,q_auto:eco,c_limit/`);
       }
     }
@@ -445,14 +455,11 @@
   });
 
   function optimizeImg(img) {
-    // ضغط الرابط إذا لم يكن مضغوطاً
     if (img.src && img.src.includes('res.cloudinary.com') && !img.src.includes('f_auto') && img.src.includes('/upload/')) {
       let size = img.closest('.swiper') || img.closest('.banner') ? 'w_800' : 'w_400';
       img.src = img.src.replace('/upload/', `/upload/${size},f_auto,q_auto:eco,c_limit/`);
     }
-    // تفعيل التحميل المتأخر (لا تحمل الصورة إلا عند الحاجة)
     if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
-    // تسريع معالجة الصورة
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
@@ -835,4 +842,4 @@
   }
 </script>
 </body>
-        </html>
+  </html>
