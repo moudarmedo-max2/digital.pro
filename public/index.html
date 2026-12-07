@@ -598,105 +598,50 @@
     observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
   });
 </script>
-  <!-- 🌊 كود حركة ظهور المنتجات الانسيابية (Scroll Reveal) 🌊 -->
+<!-- 🌊 كود حركة ظهور المنتجات الانسيابية (Scroll Reveal) 🌊 -->
 <style>
-  .scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
-    will-change: opacity, transform;
-  }
-  .scroll-reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .scroll-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: opacity, transform; }
+  .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+  #productsGrid > div { transition: transform 0.1s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; position: relative; overflow: hidden; }
+  #productsGrid > div::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%); opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 10; border-radius: inherit; }
+  #productsGrid > div:hover::before { opacity: 1; }
 </style>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    function applyScrollAnimation() {
-      const elements = document.querySelectorAll('section, #productsGrid > div, .swiper, h2');
-      
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target); 
-          }
-        });
-      }, { 
-        threshold: 0.1, 
-        rootMargin: "0px 0px -50px 0px" 
-      });
+<!-- 💳 نافذة الدفع الإلكتروني USDT 💳 -->
+<div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
+  <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700 text-center">
+    <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
+    <p class="text-xs text-red-500 font-bold mb-3">يُرجى التحويل عبر شبكة TRC20 فقط</p>
+    <div class="bg-blue-50 dark:bg-slate-900 rounded-lg p-2 mb-3 border border-blue-200 dark:border-slate-700">
+      <span class="text-[10px] text-slate-500 block">المبلغ المطلوب (شامل التوصيل):</span>
+      <strong id="usdtAmountDisplay" class="text-xl font-extrabold text-brand dark:text-blue-400" dir="ltr">$0</strong>
+    </div>
+    <div class="flex justify-center mb-3">
+      <div id="qrcode" class="bg-white p-2 rounded-lg shadow-sm"></div>
+    </div>
+    <div class="mb-3">
+      <div class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-md p-2 border border-slate-200 dark:border-slate-600">
+        <input type="text" id="walletAddressInput" value="TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV" readonly class="w-full bg-transparent text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-none" dir="ltr">
+        <button type="button" onclick="copyWalletAddress()" class="text-brand dark:text-blue-400 ml-2"><i class="fa-solid fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="mb-4 text-right">
+      <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">رقم المعاملة (TXID) بعد التحويل:</label>
+      <input type="text" id="usdtTxidInput" placeholder="الصق رقم المعاملة هنا..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr">
+      <p class="text-[9px] text-slate-500 mt-1">يمكنك نسخه من تطبيق محفظتك بعد إتمام التحويل.</p>
+    </div>
+    <button onclick="submitUsdtOrder()" id="usdtSubmitBtn" class="w-full bg-green-600 text-white font-bold text-sm py-2 rounded-md shadow-sm hover:bg-green-700 transition-colors mb-2">لقد قمت بالتحويل - تأكيد الطلب</button>
+    <button onclick="closeUsdtModal()" class="w-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs py-1.5 rounded-md hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">إلغاء</button>
+  </div>
+</div>
 
-      elements.forEach(el => {
-        if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
-          el.classList.add('scroll-reveal');
-          observer.observe(el);
-        }
-      });
-    }
-
-    setTimeout(applyScrollAnimation, 2600); // ننتظر انتهاء شاشة التحميل
-
-    const mutationObserver = new MutationObserver(() => {
-      applyScrollAnimation();
-    });
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-  });
-</script>
-<!-- ========================================== -->
-  <!-- 💎 إصلاح وتفعيل حركات الـ 3D والـ Scroll 💎 -->
+<!-- ⏳ شاشة تحميل تأكيد الطلب الملكية ⏳ -->
 <style>
-  /* 1. تصميم حركة الظهور عند النزول (Scroll Reveal) */
-  .scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
-    will-change: opacity, transform;
-  }
-  .scroll-reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* 2. تصميم حركة الـ 3D للمنتجات */
-  #productsGrid > div {
-    transition: transform 0.1s ease-out, box-shadow 0.3s ease;
-    transform-style: preserve-3d;
-    will-change: transform;
-    position: relative;
-    overflow: hidden;
-  }
-  #productsGrid > div::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-    z-index: 10;
-    border-radius: inherit;
-  }
-  #productsGrid > div:hover::before {
-    opacity: 1;
-  }
-</style>
-<!-- ========================================== -->
-  <!-- ⏳ شاشة تحميل تأكيد الطلب الملكية ⏳ -->
-<style>
-  .royal-loading-overlay {
-    position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(15px); z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; font-family: 'Almarai', sans-serif; opacity: 0; transition: opacity 0.4s ease;
-  }
+  .royal-loading-overlay { position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(15px); z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; font-family: 'Almarai', sans-serif; opacity: 0; transition: opacity 0.4s ease; }
   .royal-loading-overlay.active { display: flex; opacity: 1; }
-  .royal-loader-ring {
-    width: 90px; height: 90px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.1); border-top: 3px solid #D4AF37; border-right: 3px solid #D4AF37; animation: spinLoader 1s linear infinite; box-shadow: 0 0 25px rgba(212, 175, 55, 0.3); margin-bottom: 25px;
-  }
+  .royal-loader-ring { width: 90px; height: 90px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.1); border-top: 3px solid #D4AF37; border-right: 3px solid #D4AF37; animation: spinLoader 1s linear infinite; box-shadow: 0 0 25px rgba(212, 175, 55, 0.3); margin-bottom: 25px; }
   @keyframes spinLoader { 100% { transform: rotate(360deg); } }
-  .royal-loading-text {
-    color: #D4AF37; font-size: 24px; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.6); animation: pulseText 1.5s infinite alternate;
-  }
+  .royal-loading-text { color: #D4AF37; font-size: 24px; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.6); animation: pulseText 1.5s infinite alternate; }
   @keyframes pulseText { 0% { opacity: 0.7; } 100% { opacity: 1; } }
   .royal-loading-subtext { color: #94a3b8; font-size: 13px; font-weight: bold; }
 </style>
@@ -707,15 +652,20 @@
   <div class="royal-loading-subtext">يتم الآن تجهيز العقد الملكي والتحقق من البيانات</div>
 </div>
 
+<!-- 💻 الأكواد البرمجية (Javascript) لتشغيل كل شيء -->
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const orderForm = document.getElementById('orderForm');
-    const loadingOverlay = document.getElementById('royalLoadingOverlay');
-    const modal = document.getElementById('modal');
-    const successModal = document.getElementById('successModal');
+  // 1. إخفاء شاشة التحميل الأولية
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      const preloader = document.getElementById('legendPreloader');
+      if (preloader) {
+        preloader.classList.add('fade-out');
+        setTimeout(() => { preloader.style.display = 'none'; }, 800);
+      }
+    }, 2000); 
+  });
 
-  <script>
-  // اعتراض دالة إرسال الطلب الخاصة بـ main.js للسيطرة عليها
+  // 2. السيطرة على زر تأكيد الطلب (حل مشكلة التداخل)
   window.addEventListener('load', function() {
     const originalSubmitOrder = window.submitOrder;
     
@@ -726,20 +676,17 @@
       const paymentMethod = paymentMethodElement ? paymentMethodElement.value : 'transfer';
       
       if (paymentMethod === 'usdt') {
-        // === مسار الدفع الإلكتروني USDT ===
-        // 1. إخفاء نموذج الطلب وإظهار نافذة الدفع
+        // مسار الدفع الإلكتروني USDT
         document.getElementById('modal').classList.add('hidden');
         document.getElementById('modal').classList.remove('flex');
         document.getElementById('usdtPaymentModal').classList.remove('hidden');
         document.getElementById('usdtPaymentModal').classList.add('flex');
         
-        // 2. حساب المبلغ
         const down = document.getElementById('custDown').value || 0;
         const isDelivery = document.getElementById('custDelivery').checked;
         const total = Number(down) + (isDelivery ? 2 : 0);
         document.getElementById('usdtAmountDisplay').innerText = total + ' USDT';
         
-        // 3. توليد QR
         document.getElementById('qrcode').innerHTML = '';
         new QRCode(document.getElementById("qrcode"), {
           text: "TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV",
@@ -750,7 +697,6 @@
           correctLevel : QRCode.CorrectLevel.H
         });
 
-        // 4. حفظ البيانات
         window.currentOrderData = {
           productId: document.getElementById('orderProduct').value,
           customerName: document.getElementById('custName').value,
@@ -761,21 +707,15 @@
           months: document.getElementById('custMonths').value,
           paymentMethod: 'usdt'
         };
-        
       } else {
-        // === مسار الحوالة العادي ===
-        // 1. إظهار شاشة التحميل الملكية
+        // مسار الحوالة العادي
         const loadingOverlay = document.getElementById('royalLoadingOverlay');
         if (loadingOverlay) {
           loadingOverlay.style.display = 'flex';
           setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
         }
-        
-        // 2. إخفاء نموذج الطلب
         document.getElementById('modal').classList.add('hidden');
         document.getElementById('modal').classList.remove('flex');
-        
-        // 3. استدعاء الدالة الأصلية في main.js لإرسال الطلب
         if (typeof originalSubmitOrder === 'function') {
           originalSubmitOrder(event);
         }
@@ -783,7 +723,7 @@
     };
   });
 
-  // دوال نافذة USDT
+  // 3. دوال نافذة USDT
   function closeUsdtModal() {
     document.getElementById('usdtPaymentModal').classList.add('hidden');
     document.getElementById('usdtPaymentModal').classList.remove('flex');
@@ -823,7 +763,6 @@
 
       if (response.ok) {
         closeUsdtModal();
-        
         document.getElementById('successOrderId').innerText = data.orderId;
         document.getElementById('successProduct').innerText = "طلب دفع إلكتروني";
         document.getElementById('successMonthly').innerText = "قيد التحقق من الدفع";
@@ -848,7 +787,7 @@
     }
   }
 
-  // إخفاء شاشة التحميل عند نجاح الطلب العادي
+  // 4. إخفاء شاشة التحميل عند النجاح
   document.addEventListener('DOMContentLoaded', function() {
     const successModal = document.getElementById('successModal');
     const loadingOverlay = document.getElementById('royalLoadingOverlay');
@@ -864,43 +803,56 @@
       observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
     }
   });
-</script>  
-<!-- ========================================== -->
-  <!-- 💳 نافذة الدفع الإلكتروني USDT 💳 -->
-<div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
-  <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700 text-center">
-    
-    <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
-    <p class="text-xs text-red-500 font-bold mb-3">يُرجى التحويل عبر شبكة TRC20 فقط</p>
 
-    <div class="bg-blue-50 dark:bg-slate-900 rounded-lg p-2 mb-3 border border-blue-200 dark:border-slate-700">
-      <span class="text-[10px] text-slate-500 block">المبلغ المطلوب (شامل التوصيل):</span>
-      <strong id="usdtAmountDisplay" class="text-xl font-extrabold text-brand dark:text-blue-400" dir="ltr">$0</strong>
-    </div>
+  // 5. حركات الـ Scroll والـ 3D
+  document.addEventListener('DOMContentLoaded', function() {
+    function applyScrollAnimation() {
+      const elements = document.querySelectorAll('section, #productsGrid > div, .swiper, h2');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target); 
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+      elements.forEach(el => {
+        if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
+          el.classList.add('scroll-reveal');
+          observer.observe(el);
+        }
+      });
+    }
+    setTimeout(applyScrollAnimation, 2500); 
+    const mutationObserver = new MutationObserver(() => { applyScrollAnimation(); });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
-    <!-- رمز الاستجابة السريعة -->
-    <div class="flex justify-center mb-3">
-      <div id="qrcode" class="bg-white p-2 rounded-lg shadow-sm"></div>
-    </div>
-
-    <!-- عنوان المحفظة -->
-    <div class="mb-3">
-      <div class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-md p-2 border border-slate-200 dark:border-slate-600">
-        <input type="text" id="walletAddressInput" value="TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV" readonly class="w-full bg-transparent text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-none" dir="ltr">
-        <button type="button" onclick="copyWalletAddress()" class="text-brand dark:text-blue-400 ml-2"><i class="fa-solid fa-copy"></i></button>
-      </div>
-    </div>
-
-    <!-- خانة TXID -->
-    <div class="mb-4 text-right">
-      <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">رقم المعاملة (TXID) بعد التحويل:</label>
-      <input type="text" id="usdtTxidInput" placeholder="الصق رقم المعاملة هنا..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr">
-      <p class="text-[9px] text-slate-500 mt-1">يمكنك نسخه من تطبيق محفظتك بعد إتمام التحويل.</p>
-    </div>
-
-    <button onclick="submitUsdtOrder()" id="usdtSubmitBtn" class="w-full bg-green-600 text-white font-bold text-sm py-2 rounded-md shadow-sm hover:bg-green-700 transition-colors mb-2">لقد قمت بالتحويل - تأكيد الطلب</button>
-    <button onclick="closeUsdtModal()" class="w-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs py-1.5 rounded-md hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">إلغاء</button>
-  </div>
-</div>
+    function apply3DTilt() {
+      const cards = document.querySelectorAll('#productsGrid > div');
+      cards.forEach(card => {
+        if (card.dataset.tiltApplied) return;
+        card.dataset.tiltApplied = 'true';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+          const centerX = rect.width / 2; const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+          card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`);
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+          card.style.transition = 'transform 0.5s ease'; 
+          setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
+        });
+      });
+    }
+    setTimeout(apply3DTilt, 2500);
+    const observer3D = new MutationObserver(() => { apply3DTilt(); });
+    observer3D.observe(document.body, { childList: true, subtree: true });
+  });
+</script>
 </body>
-  </html>
+</html>
+
+
