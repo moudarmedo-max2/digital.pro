@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
+<!-- 🚀 تسريع الاتصال بخوادم الصور مسبقاً -->
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="dns-prefetch" href="https://res.cloudinary.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -39,6 +42,10 @@
   .dark .category-pill:not(.active) { background: rgba(30, 41, 59, 0.7); color: #94A3B8; border-color: #334155; }
   .category-pill:not(.active):hover { background: #fff; color: #1D4ED8; }
   .dark .category-pill:not(.active):hover { background: #1E293B; color: #fff; }
+
+  /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
+  img { background-color: #e2e8f0; border-radius: 8px; transition: opacity 0.3s ease; }
+  .dark img { background-color: #1e293b; }
 </style>
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
@@ -57,7 +64,6 @@
   .legend-text { font-size: 26px; font-weight: 900; letter-spacing: 3px; color: #fff; text-transform: uppercase; background: linear-gradient(90deg, #888, #fff, #D4AF37, #fff, #888); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shineGold 3s linear infinite; margin-bottom: 15px; }
   @keyframes shineGold { to { background-position: 200% center; } }
   
-  /* النص الملكي الجديد للأمان */
   .royal-secure-text { display: flex; align-items: center; gap: 8px; color: #D4AF37; font-size: 14px; font-weight: bold; margin-bottom: 30px; background: rgba(212, 175, 55, 0.1); padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 0 15px rgba(212, 175, 55, 0.1); }
   .royal-secure-text i { font-size: 16px; }
   
@@ -71,13 +77,10 @@
   <div class="stars-bg"></div>
   <div class="royal-progress-container"><div class="royal-progress-bar"></div></div>
   <div class="legend-text">Digital Pro</div>
-  
-  <!-- النص الجديد -->
   <div class="royal-secure-text">
     <i class="fa-solid fa-shield-halved"></i>
     تسوق بأمان تام وأونلاين موثوق
   </div>
-  
   <div class="brand-icons"><i class="fa-brands fa-apple"></i><i class="fa-brands fa-android"></i><i class="fa-brands fa-playstation"></i><i class="fa-brands fa-windows"></i></div>
 </div>
 
@@ -407,7 +410,53 @@
     }
   }, 1600); // 1.6 ثانية فقط لكي لا يتأخر الموقع مهما كان النت ضعيف
 
-  // 2. اعتراض submitOrder للـ USDT
+  // 🚀 2. تسريع الصور الخارق (Ultra Fast Image Loading)
+  const originalSetAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function(name, value) {
+    if (name === 'src' && typeof value === 'string' && value.includes('res.cloudinary.com') && value.includes('/upload/')) {
+      
+      // إذا كانت الصورة لم يتم تحسينها مسبقاً
+      if (!value.includes('f_auto') && !value.includes('q_auto')) {
+        // تحديد الحجم: صغير جداً للمنتجات (400 بكسل) وكبير للبانرات (800 بكسل)
+        let size = this.closest('.swiper') || this.closest('.banner') ? 'w_800' : 'w_400';
+        
+        // إضافة أوامر Cloudinary للضغط الخارق:
+        // f_auto: أفضل صيغة (WebP/AVIF) وهي أخف بكثير
+        // q_auto:eco: ضغط اقتصادي للحفاظ على الباقة
+        // c_limit: الحفاظ على الأبعاد
+        value = value.replace('/upload/', `/upload/${size},f_auto,q_auto:eco,c_limit/`);
+      }
+    }
+    return originalSetAttribute.call(this, name, value);
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const imgObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.addedNodes) {
+          mutation.addedNodes.forEach((node) => {
+            if (node.tagName === 'IMG') { optimizeImg(node); }
+            else if (node.querySelectorAll) { node.querySelectorAll('img').forEach(optimizeImg); }
+          });
+        }
+      });
+    });
+    imgObserver.observe(document.body, { childList: true, subtree: true });
+  });
+
+  function optimizeImg(img) {
+    // ضغط الرابط إذا لم يكن مضغوطاً
+    if (img.src && img.src.includes('res.cloudinary.com') && !img.src.includes('f_auto') && img.src.includes('/upload/')) {
+      let size = img.closest('.swiper') || img.closest('.banner') ? 'w_800' : 'w_400';
+      img.src = img.src.replace('/upload/', `/upload/${size},f_auto,q_auto:eco,c_limit/`);
+    }
+    // تفعيل التحميل المتأخر (لا تحمل الصورة إلا عند الحاجة)
+    if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+    // تسريع معالجة الصورة
+    if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+  }
+
+  // 3. اعتراض submitOrder للـ USDT
   window.addEventListener('load', function() {
     const originalSubmitOrder = window.submitOrder;
     window.submitOrder = function(event) {
@@ -468,7 +517,7 @@
     };
   });
 
-  // 3. دوال USDT
+  // 4. دوال USDT
   function closeUsdtModal() {
     document.getElementById('usdtPaymentModal').classList.add('hidden');
     document.getElementById('usdtPaymentModal').classList.remove('flex');
@@ -507,7 +556,7 @@
     } catch (error) { alert('حدث خطأ في الاتصال.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; }
   }
 
-  // 4. إخفاء شاشة التحميل عند النجاح
+  // 5. إخفاء شاشة التحميل عند النجاح
   document.addEventListener('DOMContentLoaded', function() {
     const successModal = document.getElementById('successModal');
     const loadingOverlay = document.getElementById('royalLoadingOverlay');
@@ -524,7 +573,7 @@
     }
   });
 
-  // 5. حركات Scroll والـ 3D
+  // 6. حركات Scroll والـ 3D
   document.addEventListener('DOMContentLoaded', function() {
     function applyScrollAnimation() {
       const elements = document.querySelectorAll('#productsGrid > div, .swiper, h2, .category-pill');
@@ -566,7 +615,7 @@
     observer3D.observe(document.body, { childList: true, subtree: true });
   });
 
-  // 6. الصوت، النجوم، التثبيت، الاحتفال، الإشعارات
+  // 7. الصوت، النجوم، التثبيت، الاحتفال، الإشعارات
   document.addEventListener('DOMContentLoaded', function() {
     let audioCtx;
     document.body.addEventListener('click', function(e) {
@@ -659,7 +708,7 @@
     });
   });
 
-  // 7. الدوال العامة للإشعارات والتتبع
+  // 8. الدوال العامة للإشعارات والتتبع
   window.addNotification = function(title, orderId) {
     let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
     
@@ -786,4 +835,4 @@
   }
 </script>
 </body>
-                                                                                                                                                                </html>
+        </html>
