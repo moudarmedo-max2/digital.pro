@@ -6,7 +6,7 @@ const multer = require('multer');
 const cloudinary = require('cloudinary').v2;
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const mongoose = require('mongoose');
-const MongoStore = require('connect-mongo'); // تمت إضافة هذا السطر
+const MongoStore = require('connect-mongo');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -68,17 +68,17 @@ const storage = new CloudinaryStorage({
   params: { folder: 'digital_pro_uploads', allowed_formats: ['jpg', 'png', 'jpeg', 'webp'], resource_type: 'auto' },
 });
 const upload = multer({ storage: storage });
+
 app.use(compression());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.set('trust proxy', true);
 
-// هنا التعديل: استخدام قاعدة البيانات لحفظ الجلسات
 app.use(session({
   secret: 'change-this-secret-2024',
   resave: false,
   saveUninitialized: false,
-  store: MongoStore.create({ mongoUrl: MONGODB_URI }), // هذا السطر يمنع تسجيل الخروج التلقائي
+  store: MongoStore.create({ mongoUrl: MONGODB_URI }),
   cookie: { maxAge: 86400000 }
 }));
 
@@ -91,7 +91,7 @@ async function sendTelegramMessage(text) {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: text, parse_mode: 'Markdown' })
     });
-  } catch (err) {}
+  } catch (err) { console.error('فشل إرسال إشعار تلجرام:', err); }
 }
 
 app.get('/', async (req, res) => {
@@ -122,6 +122,32 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const admin = (req, res, next) => req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
 
+// 🔍 رابط تتبع الطلب
+app.get('/api/track/:id', async (req, res) => {
+  try {
+    const orders = await read('orders');
+    const order = orders.find(o => o.id === req.params.id);
+    if (!order) return res.status(404).json({ error: 'لم يتم العثور على طلب بهذا الرقم.' });
+    
+    const products = await read('products');
+    const product = products.find(p => p.id === order.productId);
+    
+    res.json({
+      id: order.id,
+      customerName: order.customerName,
+      city: order.city,
+      status: order.status,
+      paymentMethod: order.paymentMethod,
+      createdAt: order.createdAt,
+      productName: product ? product.name : 'منتج غير معروف',
+      months: order.months,
+      downPayment: order.downPayment
+    });
+  } catch (err) {
+    res.status(500).json({ error: 'حدث خطأ في الخادم' });
+  }
+});
+
 app.get('/api/products', async (req, res) => res.json(await read('products')));
 
 app.get('/api/banners', async (req, res) => {
@@ -138,7 +164,6 @@ app.post('/api/orders', async (req, res) => {
   const orders = await read('orders');
   const { txid, paymentMethod } = req.body;
 
-  // 🛡️ حماية: منع استخدام نفس رقم المعاملة مرتين
   if (txid && txid.trim() !== '') {
     const isDuplicate = orders.some(o => o.txid === txid.trim());
     if (isDuplicate) {
@@ -151,22 +176,20 @@ app.post('/api/orders', async (req, res) => {
     ...req.body, 
     txid: txid ? txid.trim() : null,
     paymentMethod: paymentMethod || 'transfer',
-    status: paymentMethod === 'usdt' ? 'pending_verification' : 'pending', // حالة خاصة للـ USDT
+    status: paymentMethod === 'usdt' ? 'pending_verification' : 'pending',
     createdAt: new Date().toISOString() 
   };
   
   orders.push(order);
   await write('orders', orders);
-  
-  // ... (بقية الكود الخاص بإرسال إشعار التلجرام كما هو) ...
-  await write('orders', orders);
+
   try {
     const products = await read('products');
     const product = products.find(p => p.id === order.productId);
     const pName = product ? product.name : 'غير معروف';
     const type = order.isBooking ? 'حجز' : 'طلب';
     let deliveryInfo = order.delivery ? `نعم (+$${order.deliveryFee})` : 'لا (استلام)';
-    const msg = `🚨 *${type} جديد!*\n\n📦 *المنتج:* ${pName}\n👤 *الاسم:* ${order.customerName}\n📱 *الهاتف:* ${order.phone}\n📍 *المدينة:* ${order.city}\n🚚 *التوصيل:* ${deliveryInfo}\n💰 *الدفعة الأولى:* $${Number(order.downPayment).toLocaleString()}\n📅 *الأشهر:* ${order.months}`;
+    const msg = `🚨 *${type} جديد!*\n\n📦 *المنتج:* ${pName}\n👤 *الاسم:* ${order.customerName}\n📱 *الهاتف:* ${order.phone}\n📍 *المدينة:* ${order.city}\n🚚 *التوصيل:* ${deliveryInfo}\n💰 *الدفعة الأولى:* $${Number(order.downPayment).toLocaleString()}\n📅 *الأشهر:* ${order.months}\n💳 *طريقة الدفع:* ${paymentMethod === 'usdt' ? 'USDT' : 'حوالة'}\n${txid ? `🔗 *TXID:* \`${txid}\`` : ''}`;
     sendTelegramMessage(msg);
   } catch (err) {}
   res.json({ ok: true, orderId: order.id });
