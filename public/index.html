@@ -714,43 +714,157 @@
     const modal = document.getElementById('modal');
     const successModal = document.getElementById('successModal');
 
-    // 1. إظهار شاشة التحميل عند ضغط الزبون على "تأكيد الطلب"
-if (orderForm) {
-  orderForm.addEventListener('submit', function(event) {
-    const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+  <script>
+  // اعتراض دالة إرسال الطلب الخاصة بـ main.js للسيطرة عليها
+  window.addEventListener('load', function() {
+    const originalSubmitOrder = window.submitOrder;
     
-    // إذا اختار USDT، لا تظهر شاشة التحميل (لأن نافذة الدفع الخاصة بالـ USDT ستظهر)
-    if (paymentMethod !== 'usdt') {
-      loadingOverlay.style.display = 'flex';
-      setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
+    window.submitOrder = function(event) {
+      if (event) event.preventDefault();
       
-      if(modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-  });
-  }
-    
+      const paymentMethodElement = document.querySelector('input[name="paymentMethod"]:checked');
+      const paymentMethod = paymentMethodElement ? paymentMethodElement.value : 'transfer';
+      
+      if (paymentMethod === 'usdt') {
+        // === مسار الدفع الإلكتروني USDT ===
+        // 1. إخفاء نموذج الطلب وإظهار نافذة الدفع
+        document.getElementById('modal').classList.add('hidden');
+        document.getElementById('modal').classList.remove('flex');
+        document.getElementById('usdtPaymentModal').classList.remove('hidden');
+        document.getElementById('usdtPaymentModal').classList.add('flex');
+        
+        // 2. حساب المبلغ
+        const down = document.getElementById('custDown').value || 0;
+        const isDelivery = document.getElementById('custDelivery').checked;
+        const total = Number(down) + (isDelivery ? 2 : 0);
+        document.getElementById('usdtAmountDisplay').innerText = total + ' USDT';
+        
+        // 3. توليد QR
+        document.getElementById('qrcode').innerHTML = '';
+        new QRCode(document.getElementById("qrcode"), {
+          text: "TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV",
+          width: 120,
+          height: 120,
+          colorDark : "#000000",
+          colorLight : "#ffffff",
+          correctLevel : QRCode.CorrectLevel.H
+        });
 
-    // 2. إخفاء شاشة التحميل بمجرد ظهور رسالة النجاح
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
-          // رسالة النجاح ظهرت! نخفي شاشة التحميل
-          loadingOverlay.classList.remove('active');
-          setTimeout(() => {
-            loadingOverlay.style.display = 'none';
-          }, 400); 
+        // 4. حفظ البيانات
+        window.currentOrderData = {
+          productId: document.getElementById('orderProduct').value,
+          customerName: document.getElementById('custName').value,
+          phone: document.getElementById('custPhone').value,
+          city: document.getElementById('custCity').value,
+          delivery: isDelivery,
+          downPayment: down,
+          months: document.getElementById('custMonths').value,
+          paymentMethod: 'usdt'
+        };
+        
+      } else {
+        // === مسار الحوالة العادي ===
+        // 1. إظهار شاشة التحميل الملكية
+        const loadingOverlay = document.getElementById('royalLoadingOverlay');
+        if (loadingOverlay) {
+          loadingOverlay.style.display = 'flex';
+          setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
         }
+        
+        // 2. إخفاء نموذج الطلب
+        document.getElementById('modal').classList.add('hidden');
+        document.getElementById('modal').classList.remove('flex');
+        
+        // 3. استدعاء الدالة الأصلية في main.js لإرسال الطلب
+        if (typeof originalSubmitOrder === 'function') {
+          originalSubmitOrder(event);
+        }
+      }
+    };
+  });
+
+  // دوال نافذة USDT
+  function closeUsdtModal() {
+    document.getElementById('usdtPaymentModal').classList.add('hidden');
+    document.getElementById('usdtPaymentModal').classList.remove('flex');
+    document.getElementById('modal').classList.remove('hidden');
+    document.getElementById('modal').classList.add('flex');
+  }
+
+  function copyWalletAddress() {
+    const copyText = document.getElementById("walletAddressInput");
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    alert("تم نسخ عنوان المحفظة بنجاح!");
+  }
+
+  async function submitUsdtOrder() {
+    const txid = document.getElementById('usdtTxidInput').value.trim();
+    if (!txid) {
+      alert('يجب إدخال رقم المعاملة (TXID) لإكمال الطلب.');
+      return;
+    }
+
+    const btn = document.getElementById('usdtSubmitBtn');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
+    btn.disabled = true;
+
+    window.currentOrderData.txid = txid;
+
+    try {
+      const response = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(window.currentOrderData)
       });
-    });
-    
-    if (successModal) {
+
+      const data = await response.json();
+
+      if (response.ok) {
+        closeUsdtModal();
+        
+        document.getElementById('successOrderId').innerText = data.orderId;
+        document.getElementById('successProduct').innerText = "طلب دفع إلكتروني";
+        document.getElementById('successMonthly').innerText = "قيد التحقق من الدفع";
+        
+        document.getElementById('successModal').classList.remove('hidden');
+        document.getElementById('successModal').classList.add('flex');
+        
+        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب';
+        btn.disabled = false;
+        document.getElementById('usdtTxidInput').value = '';
+        document.getElementById('orderForm').reset();
+      } else {
+        alert(data.error || 'حدث خطأ أثناء إرسال الطلب.');
+        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب';
+        btn.disabled = false;
+      }
+    } catch (error) {
+      console.error(error);
+      alert('حدث خطأ في الاتصال بالخادم.');
+      btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب';
+      btn.disabled = false;
+    }
+  }
+
+  // إخفاء شاشة التحميل عند نجاح الطلب العادي
+  document.addEventListener('DOMContentLoaded', function() {
+    const successModal = document.getElementById('successModal');
+    const loadingOverlay = document.getElementById('royalLoadingOverlay');
+    if (successModal && loadingOverlay) {
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
+            loadingOverlay.classList.remove('active');
+            setTimeout(() => { loadingOverlay.style.display = 'none'; }, 400); 
+          }
+        });
+      });
       observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
     }
   });
-</script>
+</script>  
 <!-- ========================================== -->
   <!-- 💳 نافذة الدفع الإلكتروني USDT 💳 -->
 <div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
