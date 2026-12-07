@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#1D4ED8">
@@ -43,7 +43,7 @@
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
-<!-- 🌌 شاشة التحميل الأسطورية 🌌 -->
+<!-- شاشة التحميل -->
 <style>
   #legendPreloader { position: fixed; inset: 0; background: #050505; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s; opacity: 1; visibility: visible; overflow: hidden; font-family: 'Almarai', sans-serif; }
   #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
@@ -191,14 +191,12 @@
   </div>
 </footer>
 
-<!-- 🔴 زر واتساب القناة (الأعلى) -->
+<!-- أزرار عائمة -->
 <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="fixed bottom-[120px] left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="قناة الواتساب"><i class="fa-brands fa-whatsapp"></i></a>
-<!-- 🔵 زر التلجرام (الوسط) -->
 <a href="https://t.me/DigitalProSupportSyria" target="_blank" class="fixed bottom-[68px] left-3 bg-[#0088cc] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="تواصل تلجرام"><i class="fa-brands fa-telegram"></i></a>
-<!-- 🟢 زر الواتساب الأساسي (الأسفل) -->
 <a id="whatsappBtn" href="#" target="_blank" class="fixed bottom-4 left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50"><i class="fa-brands fa-whatsapp"></i></a>
 
-<!-- نافذة تفاصيل المنتج -->
+<!-- المودالات -->
 <div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xl relative shadow-2xl border border-white dark:border-slate-700 max-h-[92vh] overflow-y-auto">
     <button onclick="closeDetail()" class="absolute top-2 left-2 z-10 bg-white/90 dark:bg-slate-700 text-slate-600 dark:text-white hover:bg-red-500 hover:text-white w-6 h-6 rounded-full flex items-center justify-center text-xs transition-colors shadow-sm"><i class="fa-solid fa-xmark"></i></button>
@@ -206,7 +204,6 @@
   </div>
 </div>
 
-<!-- نافذة نجاح الطلب -->
 <div id="successModal" onclick="if(event.target===this)closeSuccess()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xs relative shadow-2xl border border-white dark:border-slate-700 text-center p-3">
     <div class="w-10 h-10 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-2 text-xl"><i class="fa-solid fa-check"></i></div>
@@ -221,7 +218,6 @@
   </div>
 </div>
 
-<!-- نموذج طلب المنتج -->
 <div id="modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[100] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl p-3 w-full max-w-xs relative shadow-2xl border border-white dark:border-slate-700">
     <button onclick="closeModal()" class="absolute top-2 left-2 text-slate-400 hover:text-red-500 text-sm bg-slate-100 dark:bg-slate-700 w-5 h-5 rounded-full flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
@@ -232,6 +228,7 @@
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الاسم</label><input type="text" id="custName" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الهاتف</label><input type="tel" id="custPhone" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">المدينة</label><input type="text" id="custCity" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
+      
       <div class="flex items-start gap-2 bg-slate-50 dark:bg-slate-900 p-2 rounded-md border border-slate-200 dark:border-slate-600 mt-1">
         <input type="checkbox" id="custDelivery" onchange="updateModalCalc()" class="mt-0.5 w-4 h-4 text-brand bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded focus:ring-brand cursor-pointer accent-brand shrink-0">
         <label for="custDelivery" class="cursor-pointer select-none flex-1">
@@ -239,62 +236,49 @@
           <div class="text-[9px] text-red-500 dark:text-red-400 font-bold mt-0.5 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> يُدفع فوري، ولا يُضاف للقسط.</div>
         </label>
       </div>
+
       <div class="grid grid-cols-2 gap-2 mt-1">
         <div><label class="text-[9px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex justify-between"><span>الدفعة ($)</span><span class="text-brand dark:text-blue-400">50%</span></label><input type="number" id="custDown" readonly class="w-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-not-allowed"></div>
         <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الأشهر</label><select id="custMonths" onchange="updateModalCalc()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option></select></div>
       </div>
+
       <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-md p-2 my-1 flex flex-col gap-1">
         <div class="flex justify-between items-center"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">المتبقي للتقسيط:</span><strong id="modalRemaining" class="text-royal dark:text-white font-extrabold text-xs" dir="ltr">$0</strong></div>
         <div class="flex justify-between items-center border-t border-blue-200 dark:border-blue-800 pt-1 mt-0.5"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">القسط الشهري:</span><strong id="modalMonthly" class="text-brand dark:text-blue-400 font-extrabold text-sm" dir="ltr">$0</strong></div>
       </div>
+
       <div class="mb-3 bg-slate-50 dark:bg-slate-900 p-2 rounded-md border border-slate-200 dark:border-slate-600">
-  <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">طريقة الدفع</label>
-  <div class="flex flex-col gap-1">
-    <label class="flex items-center gap-2 cursor-pointer">
-      <input type="radio" name="paymentMethod" value="transfer" checked class="accent-brand">
-      <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400">الدفع نقدا عبر شركة حوالة</span>
-    </label>
-    <label class="flex items-center gap-2 cursor-pointer">
-      <input type="radio" name="paymentMethod" value="usdt" class="accent-brand">
-      <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400">الدفع الإلكتروني (USDT)</span>
-    </label>
-  </div>
+        <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">طريقة الدفع</label>
+        <div class="flex flex-col gap-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="paymentMethod" value="transfer" checked class="accent-brand">
+            <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400">الدفع نقدا عبر شركة حوالة</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="paymentMethod" value="usdt" class="accent-brand">
+            <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400">الدفع الإلكتروني (USDT)</span>
+          </label>
+        </div>
       </div>
+
       <button type="submit" id="submitBtn" class="w-full bg-brand text-white font-bold text-xs py-2 rounded-md mt-1 shadow-sm hover:bg-blue-700 transition-colors">تأكيد الطلب</button>
     </form>
   </div>
 </div>
 
-<!-- 👑 نافذة الانضمام لقناة الواتساب 👑 -->
-<style>
-  @keyframes royalShine { 0% { left: -100%; } 20% { left: 100%; } 100% { left: 100%; } }
-  @keyframes floatCrown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-  @keyframes popIn { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
-  .royal-wa-overlay { position: fixed; inset: 0; background: rgba(5, 10, 25, 0.85); backdrop-filter: blur(8px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 20px; }
-  .royal-wa-box { background: linear-gradient(135deg, #0a1128, #1e1b4b, #0a1128); border: 2px solid #d4af37; border-radius: 20px; padding: 30px 20px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), inset 0 0 20px rgba(212, 175, 55, 0.2); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; font-family: 'Almarai', sans-serif; }
-  .royal-wa-box::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent); transform: skewX(-25deg); animation: royalShine 3s infinite; }
-  .royal-crown-icon { font-size: 50px; color: #d4af37; margin-bottom: 15px; animation: floatCrown 3s ease-in-out infinite; text-shadow: 0 0 15px rgba(212, 175, 55, 0.8); }
-  .royal-wa-title { color: #d4af37; font-size: 24px; font-weight: 800; margin-bottom: 10px; text-shadow: 0 2px 10px rgba(212, 175, 55, 0.5); }
-  .royal-wa-text { color: #e2e8f0; font-size: 15px; margin-bottom: 25px; line-height: 1.7; }
-  .royal-wa-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px; border-radius: 12px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; text-decoration: none; font-weight: bold; font-size: 16px; position: relative; overflow: hidden; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); transition: transform 0.3s; }
-  .royal-wa-btn:hover { transform: scale(1.05); }
-  .royal-wa-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent); transform: skewX(-25deg); animation: royalShine 2s infinite; }
-  .royal-wa-close { position: absolute; top: 12px; left: 15px; color: #94a3b8; font-size: 26px; cursor: pointer; transition: color 0.3s; z-index: 10; }
-  .royal-wa-close:hover { color: #f87171; }
-</style>
-
-<div id="royalWhatsappModal" class="royal-wa-overlay">
-  <div class="royal-wa-box">
-    <span class="royal-wa-close" onclick="closeRoyalWa()">&times;</span>
-    <div class="royal-crown-icon">👑</div>
-    <h2 class="royal-wa-title">انضم إلى نخبة Digital Pro!</h2>
-    <p class="royal-wa-text">لا تفوّت الفرصة! 💎<br>انضم الآن إلى قناتنا الرسمية على واتساب لتصلك <b>العروض الملكية، التخفيضات الحصرية، وأحدث الأجهزة فور توفرها</b>. مكانك معنا!</p>
-    <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="royal-wa-btn"><i class="fa-brands fa-whatsapp text-2xl"></i> انضم لقناة الواتساب الآن</a>
+<!-- نافذة الواتساب -->
+<div id="royalWhatsappModal" class="royal-wa-overlay" style="position: fixed; inset: 0; background: rgba(5, 10, 25, 0.85); backdrop-filter: blur(8px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 20px;">
+  <div style="background: linear-gradient(135deg, #0a1128, #1e1b4b, #0a1128); border: 2px solid #d4af37; border-radius: 20px; padding: 30px 20px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);">
+    <span onclick="closeRoyalWa()" style="position: absolute; top: 12px; left: 15px; color: #94a3b8; font-size: 26px; cursor: pointer;">&times;</span>
+    <div style="font-size: 50px; color: #d4af37; margin-bottom: 15px;">👑</div>
+    <h2 style="color: #d4af37; font-size: 24px; font-weight: 800; margin-bottom: 10px;">انضم إلى نخبة Digital Pro!</h2>
+    <p style="color: #e2e8f0; font-size: 15px; margin-bottom: 25px; line-height: 1.7;">لا تفوّت الفرصة! 💎<br>انضم الآن إلى قناتنا الرسمية على واتساب لتصلك <b>العروض الملكية، التخفيضات الحصرية</b>. مكانك معنا!</p>
+    <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px; border-radius: 12px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; text-decoration: none; font-weight: bold; font-size: 16px;"><i class="fa-brands fa-whatsapp text-2xl"></i> انضم لقناة الواتساب الآن</a>
   </div>
 </div>
 
-<!-- 👑 شريط تثبيت التطبيق الملكي 👑 -->
-<div id="installBanner" style="display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 10000; background: linear-gradient(135deg, #1D4ED8, #0A192F); color: white; padding: 12px 20px; border-radius: 50px; box-shadow: 0 10px 25px rgba(29, 78, 216, 0.4); border: 2px solid #d4af37; width: 90%; max-width: 350px; align-items: center; justify-content: space-between; animation: popIn 0.5s ease-out;">
+<!-- تثبيت التطبيق -->
+<div id="installBanner" style="display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 10000; background: linear-gradient(135deg, #1D4ED8, #0A192F); color: white; padding: 12px 20px; border-radius: 50px; box-shadow: 0 10px 25px rgba(29, 78, 216, 0.4); border: 2px solid #d4af37; width: 90%; max-width: 350px; align-items: center; justify-content: space-between;">
   <div style="display: flex; align-items: center; gap: 10px;">
     <i class="fa-solid fa-download text-xl" style="color: #d4af37;"></i>
     <div>
@@ -308,66 +292,82 @@
   </div>
 </div>
 
-<!-- 👑 العقد الرسمي الملكي (النسخة الفاخرة - Black & Gold) 👑 -->
-<style>
-  .royal-contract-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); z-index: 100000; display: none; align-items: center; justify-content: center; padding: 20px; font-family: 'Almarai', sans-serif; }
-  .royal-contract-box { background: #0A192F; border: 1px solid #D4AF37; border-radius: 16px; width: 100%; max-width: 420px; padding: 30px 25px; position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.05); animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; color: #fff; }
-  .royal-contract-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, #D4AF37, transparent); border-radius: 16px 16px 0 0; }
-  .contract-header { text-align: center; margin-bottom: 25px; }
-  .contract-header h2 { color: #D4AF37; font-size: 26px; font-weight: 900; margin: 0; letter-spacing: 1px; }
-  .contract-header p { color: #94a3b8; font-size: 12px; margin: 5px 0 0 0; font-weight: bold; }
-  .contract-body { display: flex; flex-direction: column; gap: 12px; }
-  .contract-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px; }
-  .contract-row span:first-child { color: #94a3b8; font-size: 13px; font-weight: bold; }
-  .contract-row span:last-child { color: #fff; font-size: 15px; font-weight: 900; }
-  .contract-row .highlight { color: #D4AF37; font-size: 16px; }
-  .contract-footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: center; }
-  .royal-stamp { border: 2px solid #D4AF37; color: #D4AF37; padding: 8px 15px; border-radius: 8px; font-weight: 900; font-size: 12px; transform: rotate(-5deg); display: flex; flex-direction: column; align-items: center; line-height: 1.2; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
-  .btn-print-royal { background: transparent; color: #D4AF37; border: 1px solid #D4AF37; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; transition: all 0.3s; width: 100%; margin-top: 20px; }
-  .btn-print-royal:hover { background: #D4AF37; color: #0A192F; }
-  .btn-close-royal { background: transparent; color: #64748B; border: none; font-size: 13px; cursor: pointer; width: 100%; margin-top: 15px; text-decoration: underline; }
-  @media print {
-    body * { visibility: hidden; }
-    .royal-contract-overlay { position: absolute; left: 0; top: 0; background: transparent; display: flex !important; visibility: visible; }
-    .royal-contract-box { visibility: visible; border: 2px solid #000; box-shadow: none; background: #fff; color: #000; }
-    .royal-contract-box * { visibility: visible; }
-    .contract-row span:first-child { color: #555; }
-    .contract-row span:last-child { color: #000; }
-    .btn-print-royal, .btn-close-royal { display: none; }
-  }
-</style>
-
-<div id="royalContractModal" class="royal-contract-overlay">
-  <div class="royal-contract-box">
-    <div class="contract-header">
-      <h2>DIGITAL PRO</h2>
-      <p>عقد بيع بالتقسيط - نسخة إلكترونية</p>
+<!-- العقد -->
+<div id="royalContractModal" class="royal-contract-overlay" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); z-index: 100000; display: none; align-items: center; justify-content: center; padding: 20px; font-family: 'Almarai', sans-serif;">
+  <div style="background: #0A192F; border: 1px solid #D4AF37; border-radius: 16px; width: 100%; max-width: 420px; padding: 30px 25px; position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.15); color: #fff;">
+    <div style="text-align: center; margin-bottom: 25px;">
+      <h2 style="color: #D4AF37; font-size: 26px; font-weight: 900; margin: 0; letter-spacing: 1px;">DIGITAL PRO</h2>
+      <p style="color: #94a3b8; font-size: 12px; margin: 5px 0 0 0; font-weight: bold;">عقد بيع بالتقسيط - نسخة إلكترونية</p>
     </div>
-    <div class="contract-body">
-      <div class="contract-row"><span>رقم الطلب</span><span id="c_orderId">-</span></div>
-      <div class="contract-row"><span>التاريخ</span><span id="c_date">-</span></div>
-      <div class="contract-row"><span>اسم العميل</span><span id="c_name">-</span></div>
-      <div class="contract-row"><span>رقم الهاتف</span><span id="c_phone" dir="ltr">-</span></div>
-      <div class="contract-row"><span>المدينة</span><span id="c_city">-</span></div>
-      <div class="contract-row"><span>المنتج</span><span id="c_product">-</span></div>
-      <div class="contract-row"><span>الدفعة الأولى</span><span id="c_down" class="highlight">-</span></div>
-      <div class="contract-row"><span>فترة التقسيط</span><span id="c_months">-</span></div>
-      <div class="contract-row"><span>القسط الشهري</span><span id="c_monthly" class="highlight">-</span></div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">رقم الطلب</span><span id="c_orderId" style="color: #fff; font-size: 15px; font-weight: 900;">-</span></div>
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">التاريخ</span><span id="c_date" style="color: #fff; font-size: 15px; font-weight: 900;">-</span></div>
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">اسم العميل</span><span id="c_name" style="color: #fff; font-size: 15px; font-weight: 900;">-</span></div>
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">رقم الهاتف</span><span id="c_phone" style="color: #fff; font-size: 15px; font-weight: 900;" dir="ltr">-</span></div>
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">المدينة</span><span id="c_city" style="color: #fff; font-size: 15px; font-weight: 900;">-</span></div>
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">المنتج</span><span id="c_product" style="color: #fff; font-size: 15px; font-weight: 900;">-</span></div>
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">الدفعة الأولى</span><span id="c_down" style="color: #D4AF37; font-size: 16px; font-weight: 900;">-</span></div>
+      <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(212, 175, 55, 0.1); padding-bottom: 8px;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">فترة التقسيط</span><span id="c_months" style="color: #fff; font-size: 15px; font-weight: 900;">-</span></div>
+      <div style="display: flex; justify-content: space-between;"><span style="color: #94a3b8; font-size: 13px; font-weight: bold;">القسط الشهري</span><span id="c_monthly" style="color: #D4AF37; font-size: 16px; font-weight: 900;">-</span></div>
     </div>
-    <div class="contract-footer">
-      <div class="royal-stamp"><span>Digital Pro</span><span>✓ معتمد</span></div>
+    <div style="margin-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+      <div style="border: 2px solid #D4AF37; color: #D4AF37; padding: 8px 15px; border-radius: 8px; font-weight: 900; font-size: 12px; transform: rotate(-5deg); display: flex; flex-direction: column; align-items: center;"><span>Digital Pro</span><span>✓ معتمد</span></div>
     </div>
-    <button class="btn-print-royal" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-    <button class="btn-close-royal" onclick="document.getElementById('royalContractModal').style.display='none'">إغلاق النافذة</button>
+    <button onclick="window.print()" style="background: transparent; color: #D4AF37; border: 1px solid #D4AF37; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; width: 100%; margin-top: 20px;">🖨️ طباعة / حفظ PDF</button>
+    <button onclick="document.getElementById('royalContractModal').style.display='none'" style="background: transparent; color: #64748B; border: none; font-size: 13px; cursor: pointer; width: 100%; margin-top: 15px; text-decoration: underline;">إغلاق النافذة</button>
   </div>
 </div>
 
-<!-- مكتبة الاحتفال وصوت الأبواق -->
+<!-- USDT Modal -->
+<div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
+  <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700 text-center">
+    <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
+    <p class="text-xs text-red-500 font-bold mb-3">يُرجى التحويل عبر شبكة TRC20 فقط</p>
+    <div class="bg-blue-50 dark:bg-slate-900 rounded-lg p-2 mb-3 border border-blue-200 dark:border-slate-700">
+      <span class="text-[10px] text-slate-500 block">المبلغ المطلوب (شامل التوصيل):</span>
+      <strong id="usdtAmountDisplay" class="text-xl font-extrabold text-brand dark:text-blue-400" dir="ltr">$0</strong>
+    </div>
+    <div class="flex justify-center mb-3"><div id="qrcode" class="bg-white p-2 rounded-lg shadow-sm"></div></div>
+    <div class="mb-3">
+      <div class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-md p-2 border border-slate-200 dark:border-slate-600">
+        <input type="text" id="walletAddressInput" value="TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV" readonly class="w-full bg-transparent text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-none" dir="ltr">
+        <button type="button" onclick="copyWalletAddress()" class="text-brand dark:text-blue-400 ml-2"><i class="fa-solid fa-copy"></i></button>
+      </div>
+    </div>
+    <div class="mb-4 text-right">
+      <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">رقم المعاملة (TXID) بعد التحويل:</label>
+      <input type="text" id="usdtTxidInput" placeholder="الصق رقم المعاملة هنا..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr">
+    </div>
+    <button onclick="submitUsdtOrder()" id="usdtSubmitBtn" class="w-full bg-green-600 text-white font-bold text-sm py-2 rounded-md shadow-sm hover:bg-green-700 transition-colors mb-2">لقد قمت بالتحويل - تأكيد الطلب</button>
+    <button onclick="closeUsdtModal()" class="w-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs py-1.5 rounded-md hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">إلغاء</button>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="royalLoadingOverlay" class="royal-loading-overlay" style="position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(15px); z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; font-family: 'Almarai', sans-serif; opacity: 0; transition: opacity 0.4s ease;">
+  <div class="royal-loader-ring" style="width: 90px; height: 90px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.1); border-top: 3px solid #D4AF37; border-right: 3px solid #D4AF37; animation: spinLoader 1s linear infinite; margin-bottom: 25px;"></div>
+  <div class="royal-loading-text" style="color: #D4AF37; font-size: 24px; font-weight: 900; margin-bottom: 10px;">جارٍ تأكيد طلبك...</div>
+  <div class="royal-loading-subtext" style="color: #94a3b8; font-size: 13px; font-weight: bold;">يتم الآن تجهيز العقد الملكي والتحقق من البيانات</div>
+</div>
+<style>@keyframes spinLoader { 100% { transform: rotate(360deg); } } .royal-loading-overlay.active { display: flex !important; opacity: 1 !important; }</style>
+
+<!-- مكتبة الاحتفال -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <audio id="celebrationSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
 
-<!-- 💻 الأكواد البرمجية (Javascript) -->
+<!-- Scroll Reveal -->
+<style>
+  .scroll-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: opacity, transform; }
+  .scroll-reveal.active { opacity: 1; transform: translateY(0); }
+  #productsGrid > div { transition: transform 0.1s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; position: relative; overflow: hidden; }
+  #productsGrid > div::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%); opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 10; border-radius: inherit; }
+  #productsGrid > div:hover::before { opacity: 1; }
+</style>
+
+<!-- main.js -->
 <script src="./js/main.js"></script>
+
+<!-- السكربت الرئيسي الموحد -->
 <script>
   // 1. إخفاء شاشة التحميل
   window.addEventListener('load', function() {
@@ -380,303 +380,15 @@
     }, 2000); 
   });
 
-  // 2. صوت النقرات الملكي
-  document.addEventListener('DOMContentLoaded', function() {
-    let audioCtx;
-    document.body.addEventListener('click', function(e) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gainNode = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
-      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
-      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-      osc.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.2);
-    });
-  });
-
-  // 3. تسجيل Service Worker (PWA)
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', async () => {
-      try { await navigator.serviceWorker.register('/sw.js'); console.log('SW Registered'); } catch (e) { console.error('SW Error', e); }
-    });
-  }
-
-  // 4. نافذة الواتساب الملكية
-  function closeRoyalWa() { document.getElementById('royalWhatsappModal').style.display = 'none'; }
-  window.addEventListener('load', function() {
-    if (!localStorage.getItem('hasSeenWaRoyal')) {
-      setTimeout(function() {
-        document.getElementById('royalWhatsappModal').style.display = 'flex';
-        localStorage.setItem('hasSeenWaRoyal', 'true');
-      }, 1500); 
-    }
-  });
-
-  // 5. شريط تثبيت التطبيق
-  window.addEventListener('load', function() {
-    if (!localStorage.getItem('hideInstallBanner')) {
-      setTimeout(() => { document.getElementById('installBanner').style.display = 'flex'; }, 2500); 
-    }
-  });
-  document.getElementById('closeInstallBanner')?.addEventListener('click', function() {
-    document.getElementById('installBanner').style.display = 'none';
-    localStorage.setItem('hideInstallBanner', 'true');
-  });
-  let deferredPrompt;
-  const installBtn = document.getElementById('installBtn');
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-  installBtn?.addEventListener('click', async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') document.getElementById('installBanner').style.display = 'none';
-      deferredPrompt = null;
-    } else {
-      alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق".');
-    }
-  });
-
-  // 6. الكود الصاروخي لتسريع الصور
-  const originalSetAttribute = Element.prototype.setAttribute;
-  Element.prototype.setAttribute = function(name, value) {
-    if (name === 'src' && typeof value === 'string' && value.includes('res.cloudinary.com')) {
-      let size = this.closest('.swiper') || this.closest('.banner') ? 'w_800' : 'w_500';
-      if (!value.includes('f_auto') && value.includes('/upload/')) {
-        value = value.replace('/upload/', `/upload/${size},f_auto,q_auto,c_limit/`);
-      }
-    }
-    return originalSetAttribute.call(this, name, value);
-  };
-  document.addEventListener('DOMContentLoaded', () => {
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.addedNodes) {
-          mutation.addedNodes.forEach((node) => {
-            if (node.tagName === 'IMG') { optimizeImg(node); }
-            else if (node.querySelectorAll) { node.querySelectorAll('img').forEach(optimizeImg); }
-          });
-        }
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-  function optimizeImg(img) {
-    if (img.src && img.src.includes('res.cloudinary.com') && !img.src.includes('f_auto') && img.src.includes('/upload/')) {
-      let size = img.closest('.swiper') || img.closest('.banner') ? 'w_800' : 'w_500';
-      img.src = img.src.replace('/upload/', `/upload/${size},f_auto,q_auto,c_limit/`);
-    }
-    if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
-  }
-
-  // 7. كود السلاسة (Scroll Reveal)
-  document.addEventListener('DOMContentLoaded', function() {
-    function applyScrollAnimation() {
-      const elements = document.querySelectorAll('section, #productsGrid > div, .swiper, h2');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target); 
-          }
-        });
-      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-      elements.forEach(el => {
-        if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
-          el.classList.add('scroll-reveal');
-          observer.observe(el);
-        }
-      });
-    }
-    setTimeout(applyScrollAnimation, 2500); 
-    const mutationObserver = new MutationObserver(() => { applyScrollAnimation(); });
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-  });
-
-  // 8. كود التفاعل ثلاثي الأبعاد (3D Tilt)
-  document.addEventListener('DOMContentLoaded', function() {
-    function apply3DTilt() {
-      const cards = document.querySelectorAll('#productsGrid > div');
-      cards.forEach(card => {
-        if (card.dataset.tiltApplied) return;
-        card.dataset.tiltApplied = 'true';
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-          const centerX = rect.width / 2; const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10;
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-          card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`);
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
-          card.style.transition = 'transform 0.5s ease'; 
-          setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
-        });
-      });
-    }
-    setTimeout(apply3DTilt, 2500);
-    const observer = new MutationObserver(() => { apply3DTilt(); });
-    observer.observe(document.body, { childList: true, subtree: true });
-  });
-
-  // 9. كود النجوم الملكية (Sparkles)
-  let lastSparkleTime = 0;
-  function createSparkle(x, y) {
-    const now = Date.now();
-    if (now - lastSparkleTime < 40) return; 
-    lastSparkleTime = now;
-    const sparkle = document.createElement('div');
-    sparkle.innerHTML = '✦';
-    sparkle.style.position = 'fixed'; sparkle.style.left = x + 'px'; sparkle.style.top = y + 'px';
-    sparkle.style.color = '#D4AF37'; sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
-    sparkle.style.pointerEvents = 'none'; sparkle.style.zIndex = '999999';
-    sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; 
-    sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
-    sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`;
-    document.body.appendChild(sparkle);
-    requestAnimationFrame(() => {
-      sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`;
-      sparkle.style.opacity = '0';
-    });
-    setTimeout(() => { sparkle.remove(); }, 800);
-  }
-  document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
-  document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-
-  // 10. الاحتفال والعقد الرسمي (Confetti & Contract)
-  document.addEventListener('DOMContentLoaded', function() {
-    const orderForm = document.getElementById('orderForm');
-    let savedData = {};
-
-    // حفظ البيانات قبل أن تمسح
-    if (orderForm) {
-      orderForm.addEventListener('submit', function() {
-        savedData = {
-          name: document.getElementById('custName').value,
-          phone: document.getElementById('custPhone').value,
-          city: document.getElementById('custCity').value,
-          down: document.getElementById('custDown').value,
-          months: document.getElementById('custMonths').value,
-          product: document.getElementById('modalTitle').innerText.replace('طلب ', '').trim()
-        };
-      });
-    }
-
-    const successModal = document.getElementById('successModal');
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
-          
-          const sound = document.getElementById('celebrationSound');
-          if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('Autoplay blocked')); }
-          
-          confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#D4AF37', '#FFD700', '#ffffff'] });
-          
-          setTimeout(() => {
-            document.getElementById('c_orderId').innerText = document.getElementById('successOrderId').innerText || '-';
-            document.getElementById('c_product').innerText = savedData.product || document.getElementById('successProduct').innerText || '-';
-            document.getElementById('c_monthly').innerText = document.getElementById('successMonthly').innerText || '-';
-            
-            document.getElementById('c_name').innerText = savedData.name || '-';
-            document.getElementById('c_phone').innerText = savedData.phone || '-';
-            document.getElementById('c_city').innerText = savedData.city || '-';
-            document.getElementById('c_down').innerText = savedData.down ? '$' + savedData.down : '$0';
-            document.getElementById('c_months').innerText = savedData.months ? savedData.months + ' أشهر' : '-';
-            
-            document.getElementById('c_date').innerText = new Date().toLocaleDateString('ar-SY');
-
-            document.getElementById('royalContractModal').style.display = 'flex';
-          }, 1000); 
-        }
-      });
-    });
-    observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
-  });
-</script>
-<!-- 🌊 كود حركة ظهور المنتجات الانسيابية (Scroll Reveal) 🌊 -->
-<style>
-  .scroll-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: opacity, transform; }
-  .scroll-reveal.active { opacity: 1; transform: translateY(0); }
-  #productsGrid > div { transition: transform 0.1s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d; will-change: transform; position: relative; overflow: hidden; }
-  #productsGrid > div::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%); opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 10; border-radius: inherit; }
-  #productsGrid > div:hover::before { opacity: 1; }
-</style>
-
-<!-- 💳 نافذة الدفع الإلكتروني USDT 💳 -->
-<div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
-  <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700 text-center">
-    <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
-    <p class="text-xs text-red-500 font-bold mb-3">يُرجى التحويل عبر شبكة TRC20 فقط</p>
-    <div class="bg-blue-50 dark:bg-slate-900 rounded-lg p-2 mb-3 border border-blue-200 dark:border-slate-700">
-      <span class="text-[10px] text-slate-500 block">المبلغ المطلوب (شامل التوصيل):</span>
-      <strong id="usdtAmountDisplay" class="text-xl font-extrabold text-brand dark:text-blue-400" dir="ltr">$0</strong>
-    </div>
-    <div class="flex justify-center mb-3">
-      <div id="qrcode" class="bg-white p-2 rounded-lg shadow-sm"></div>
-    </div>
-    <div class="mb-3">
-      <div class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-md p-2 border border-slate-200 dark:border-slate-600">
-        <input type="text" id="walletAddressInput" value="TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV" readonly class="w-full bg-transparent text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-none" dir="ltr">
-        <button type="button" onclick="copyWalletAddress()" class="text-brand dark:text-blue-400 ml-2"><i class="fa-solid fa-copy"></i></button>
-      </div>
-    </div>
-    <div class="mb-4 text-right">
-      <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">رقم المعاملة (TXID) بعد التحويل:</label>
-      <input type="text" id="usdtTxidInput" placeholder="الصق رقم المعاملة هنا..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr">
-      <p class="text-[9px] text-slate-500 mt-1">يمكنك نسخه من تطبيق محفظتك بعد إتمام التحويل.</p>
-    </div>
-    <button onclick="submitUsdtOrder()" id="usdtSubmitBtn" class="w-full bg-green-600 text-white font-bold text-sm py-2 rounded-md shadow-sm hover:bg-green-700 transition-colors mb-2">لقد قمت بالتحويل - تأكيد الطلب</button>
-    <button onclick="closeUsdtModal()" class="w-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs py-1.5 rounded-md hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">إلغاء</button>
-  </div>
-</div>
-
-<!-- ⏳ شاشة تحميل تأكيد الطلب الملكية ⏳ -->
-<style>
-  .royal-loading-overlay { position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(15px); z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; font-family: 'Almarai', sans-serif; opacity: 0; transition: opacity 0.4s ease; }
-  .royal-loading-overlay.active { display: flex; opacity: 1; }
-  .royal-loader-ring { width: 90px; height: 90px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.1); border-top: 3px solid #D4AF37; border-right: 3px solid #D4AF37; animation: spinLoader 1s linear infinite; box-shadow: 0 0 25px rgba(212, 175, 55, 0.3); margin-bottom: 25px; }
-  @keyframes spinLoader { 100% { transform: rotate(360deg); } }
-  .royal-loading-text { color: #D4AF37; font-size: 24px; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.6); animation: pulseText 1.5s infinite alternate; }
-  @keyframes pulseText { 0% { opacity: 0.7; } 100% { opacity: 1; } }
-  .royal-loading-subtext { color: #94a3b8; font-size: 13px; font-weight: bold; }
-</style>
-
-<div id="royalLoadingOverlay" class="royal-loading-overlay">
-  <div class="royal-loader-ring"></div>
-  <div class="royal-loading-text">جارٍ تأكيد طلبك...</div>
-  <div class="royal-loading-subtext">يتم الآن تجهيز العقد الملكي والتحقق من البيانات</div>
-</div>
-
-<!-- 💻 الأكواد البرمجية (Javascript) لتشغيل كل شيء -->
-<script>
-  // 1. إخفاء شاشة التحميل الأولية
-  window.addEventListener('load', function() {
-    setTimeout(function() {
-      const preloader = document.getElementById('legendPreloader');
-      if (preloader) {
-        preloader.classList.add('fade-out');
-        setTimeout(() => { preloader.style.display = 'none'; }, 800);
-      }
-    }, 2000); 
-  });
-
-  // 2. السيطرة على زر تأكيد الطلب (حل مشكلة التداخل)
+  // 2. اعتراض submitOrder للـ USDT
   window.addEventListener('load', function() {
     const originalSubmitOrder = window.submitOrder;
-    
     window.submitOrder = function(event) {
       if (event) event.preventDefault();
-      
       const paymentMethodElement = document.querySelector('input[name="paymentMethod"]:checked');
       const paymentMethod = paymentMethodElement ? paymentMethodElement.value : 'transfer';
       
       if (paymentMethod === 'usdt') {
-        // مسار الدفع الإلكتروني USDT
         document.getElementById('modal').classList.add('hidden');
         document.getElementById('modal').classList.remove('flex');
         document.getElementById('usdtPaymentModal').classList.remove('hidden');
@@ -689,12 +401,7 @@
         
         document.getElementById('qrcode').innerHTML = '';
         new QRCode(document.getElementById("qrcode"), {
-          text: "TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV",
-          width: 120,
-          height: 120,
-          colorDark : "#000000",
-          colorLight : "#ffffff",
-          correctLevel : QRCode.CorrectLevel.H
+          text: "TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV", width: 120, height: 120, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H
         });
 
         window.currentOrderData = {
@@ -702,13 +409,10 @@
           customerName: document.getElementById('custName').value,
           phone: document.getElementById('custPhone').value,
           city: document.getElementById('custCity').value,
-          delivery: isDelivery,
-          downPayment: down,
-          months: document.getElementById('custMonths').value,
-          paymentMethod: 'usdt'
+          delivery: isDelivery, downPayment: down,
+          months: document.getElementById('custMonths').value, paymentMethod: 'usdt'
         };
       } else {
-        // مسار الحوالة العادي
         const loadingOverlay = document.getElementById('royalLoadingOverlay');
         if (loadingOverlay) {
           loadingOverlay.style.display = 'flex';
@@ -716,75 +420,48 @@
         }
         document.getElementById('modal').classList.add('hidden');
         document.getElementById('modal').classList.remove('flex');
-        if (typeof originalSubmitOrder === 'function') {
-          originalSubmitOrder(event);
-        }
+        if (typeof originalSubmitOrder === 'function') originalSubmitOrder(event);
       }
     };
   });
 
-  // 3. دوال نافذة USDT
+  // 3. دوال USDT
   function closeUsdtModal() {
     document.getElementById('usdtPaymentModal').classList.add('hidden');
     document.getElementById('usdtPaymentModal').classList.remove('flex');
     document.getElementById('modal').classList.remove('hidden');
     document.getElementById('modal').classList.add('flex');
   }
-
   function copyWalletAddress() {
     const copyText = document.getElementById("walletAddressInput");
-    copyText.select();
-    copyText.setSelectionRange(0, 99999);
+    copyText.select(); copyText.setSelectionRange(0, 99999);
     navigator.clipboard.writeText(copyText.value);
     alert("تم نسخ عنوان المحفظة بنجاح!");
   }
-
   async function submitUsdtOrder() {
     const txid = document.getElementById('usdtTxidInput').value.trim();
-    if (!txid) {
-      alert('يجب إدخال رقم المعاملة (TXID) لإكمال الطلب.');
-      return;
-    }
-
+    if (!txid) { alert('يجب إدخال رقم المعاملة (TXID).'); return; }
     const btn = document.getElementById('usdtSubmitBtn');
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
-    btn.disabled = true;
-
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...'; btn.disabled = true;
     window.currentOrderData.txid = txid;
-
     try {
       const response = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(window.currentOrderData)
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(window.currentOrderData)
       });
-
       const data = await response.json();
-
       if (response.ok) {
         closeUsdtModal();
         document.getElementById('successOrderId').innerText = data.orderId;
         document.getElementById('successProduct').innerText = "طلب دفع إلكتروني";
         document.getElementById('successMonthly').innerText = "قيد التحقق من الدفع";
-        
         document.getElementById('successModal').classList.remove('hidden');
         document.getElementById('successModal').classList.add('flex');
-        
-        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب';
-        btn.disabled = false;
-        document.getElementById('usdtTxidInput').value = '';
-        document.getElementById('orderForm').reset();
+        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false;
+        document.getElementById('usdtTxidInput').value = ''; document.getElementById('orderForm').reset();
       } else {
-        alert(data.error || 'حدث خطأ أثناء إرسال الطلب.');
-        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب';
-        btn.disabled = false;
+        alert(data.error || 'حدث خطأ.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false;
       }
-    } catch (error) {
-      console.error(error);
-      alert('حدث خطأ في الاتصال بالخادم.');
-      btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب';
-      btn.disabled = false;
-    }
+    } catch (error) { alert('حدث خطأ في الاتصال.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; }
   }
 
   // 4. إخفاء شاشة التحميل عند النجاح
@@ -804,22 +481,18 @@
     }
   });
 
-  // 5. حركات الـ Scroll والـ 3D
+  // 5. حركات Scroll والـ 3D
   document.addEventListener('DOMContentLoaded', function() {
     function applyScrollAnimation() {
-      const elements = document.querySelectorAll('section, #productsGrid > div, .swiper, h2');
+      const elements = document.querySelectorAll('#productsGrid > div, .swiper, h2, .category-pill');
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target); 
-          }
+          if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); }
         });
-      }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+      }, { threshold: 0, rootMargin: "0px 0px 50px 0px" });
       elements.forEach(el => {
         if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
-          el.classList.add('scroll-reveal');
-          observer.observe(el);
+          el.classList.add('scroll-reveal'); observer.observe(el);
         }
       });
     }
@@ -833,8 +506,7 @@
         if (card.dataset.tiltApplied) return;
         card.dataset.tiltApplied = 'true';
         card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+          const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
           const centerX = rect.width / 2; const centerY = rect.height / 2;
           const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10;
           card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
@@ -842,8 +514,7 @@
         });
         card.addEventListener('mouseleave', () => {
           card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
-          card.style.transition = 'transform 0.5s ease'; 
-          setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
+          card.style.transition = 'transform 0.5s ease'; setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
         });
       });
     }
@@ -851,8 +522,84 @@
     const observer3D = new MutationObserver(() => { apply3DTilt(); });
     observer3D.observe(document.body, { childList: true, subtree: true });
   });
+
+  // 6. صوت النقرات والنجوم والواتساب والتثبيت والاحتفال
+  document.addEventListener('DOMContentLoaded', function() {
+    let audioCtx;
+    document.body.addEventListener('click', function(e) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
+      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+      osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+    });
+
+    function closeRoyalWa() { document.getElementById('royalWhatsappModal').style.display = 'none'; }
+    window.addEventListener('load', function() {
+      if (!localStorage.getItem('hasSeenWaRoyal')) {
+        setTimeout(function() { document.getElementById('royalWhatsappModal').style.display = 'flex'; localStorage.setItem('hasSeenWaRoyal', 'true'); }, 1500); 
+      }
+    });
+
+    window.addEventListener('load', function() {
+      if (!localStorage.getItem('hideInstallBanner')) {
+        setTimeout(() => { document.getElementById('installBanner').style.display = 'flex'; }, 2500); 
+      }
+    });
+    document.getElementById('closeInstallBanner')?.addEventListener('click', function() {
+      document.getElementById('installBanner').style.display = 'none'; localStorage.setItem('hideInstallBanner', 'true');
+    });
+    let deferredPrompt; const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+    installBtn?.addEventListener('click', async () => {
+      if (deferredPrompt) { deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; if (outcome === 'accepted') document.getElementById('installBanner').style.display = 'none'; deferredPrompt = null; } else { alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق".'); }
+    });
+
+    const orderForm = document.getElementById('orderForm'); let savedData = {};
+    if (orderForm) {
+      orderForm.addEventListener('submit', function() {
+        savedData = { name: document.getElementById('custName').value, phone: document.getElementById('custPhone').value, city: document.getElementById('custCity').value, down: document.getElementById('custDown').value, months: document.getElementById('custMonths').value, product: document.getElementById('modalTitle').innerText.replace('طلب ', '').trim() };
+      });
+    }
+    const successModal = document.getElementById('successModal');
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
+          const sound = document.getElementById('celebrationSound'); if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('Autoplay blocked')); }
+          confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#D4AF37', '#FFD700', '#ffffff'] });
+          setTimeout(() => {
+            document.getElementById('c_orderId').innerText = document.getElementById('successOrderId').innerText || '-';
+            document.getElementById('c_product').innerText = savedData.product || document.getElementById('successProduct').innerText || '-';
+            document.getElementById('c_monthly').innerText = document.getElementById('successMonthly').innerText || '-';
+            document.getElementById('c_name').innerText = savedData.name || '-'; document.getElementById('c_phone').innerText = savedData.phone || '-'; document.getElementById('c_city').innerText = savedData.city || '-'; document.getElementById('c_down').innerText = savedData.down ? '$' + savedData.down : '$0'; document.getElementById('c_months').innerText = savedData.months ? savedData.months + ' أشهر' : '-';
+            document.getElementById('c_date').innerText = new Date().toLocaleDateString('ar-SY');
+            document.getElementById('royalContractModal').style.display = 'flex';
+          }, 1000); 
+        }
+      });
+    });
+    observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
+
+    let lastSparkleTime = 0;
+    function createSparkle(x, y) {
+      const now = Date.now(); if (now - lastSparkleTime < 40) return; lastSparkleTime = now;
+      const sparkle = document.createElement('div'); sparkle.innerHTML = '✦';
+      sparkle.style.position = 'fixed'; sparkle.style.left = x + 'px'; sparkle.style.top = y + 'px'; sparkle.style.color = '#D4AF37'; sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
+      sparkle.style.pointerEvents = 'none'; sparkle.style.zIndex = '999999'; sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out'; sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(sparkle);
+      requestAnimationFrame(() => { sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`; sparkle.style.opacity = '0'; });
+      setTimeout(() => { sparkle.remove(); }, 800);
+    }
+    document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
+    document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  });
+
+  // تفعيل PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
+  }
 </script>
 </body>
-</html>
-
-
+      </html>
