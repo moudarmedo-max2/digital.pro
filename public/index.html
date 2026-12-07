@@ -43,7 +43,6 @@
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
-<!-- شاشة التحميل -->
 <style>
   #legendPreloader { position: fixed; inset: 0; background: #050505; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.8s ease, visibility 0.8s; opacity: 1; visibility: visible; overflow: hidden; font-family: 'Almarai', sans-serif; }
   #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
@@ -94,6 +93,26 @@
         <a href="#calc" class="hover:text-brand dark:hover:text-blue-400 transition-colors">حاسبة الأقساط</a>
         <a href="#contact" class="hover:text-brand dark:hover:text-blue-400 transition-colors">تواصل معنا</a>
       </div>
+      
+      <!-- 🔔 زر الإشعارات -->
+      <div class="relative">
+        <button id="notifToggleBtn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform relative">
+          <i class="fa-solid fa-bell text-sm"></i>
+          <span id="notifBadge" class="hidden absolute top-0 right-0 bg-red-500 w-3 h-3 rounded-full border-2 border-white dark:border-slate-800"></span>
+        </button>
+        
+        <!-- نافذة الإشعارات المنسدلة -->
+        <div id="notifDropdown" class="hidden absolute left-0 mt-2 w-72 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 z-[100] overflow-hidden">
+          <div class="p-3 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+            <span class="text-xs font-bold text-royal dark:text-white">إشعاراتك</span>
+            <button onclick="clearNotifications()" class="text-[10px] text-red-500 hover:underline">مسح الكل</button>
+          </div>
+          <div id="notifList" class="max-h-60 overflow-y-auto p-2 space-y-2">
+            <p class="text-xs text-slate-500 text-center py-4">لا توجد إشعارات جديدة</p>
+          </div>
+        </div>
+      </div>
+
       <button id="theme-toggle" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
         <i class="fa-solid fa-moon dark:hidden text-sm"></i>
         <i class="fa-solid fa-sun hidden dark:inline text-sm"></i>
@@ -191,12 +210,10 @@
   </div>
 </footer>
 
-<!-- أزرار عائمة -->
 <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="fixed bottom-[120px] left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="قناة الواتساب"><i class="fa-brands fa-whatsapp"></i></a>
 <a href="https://t.me/DigitalProSupportSyria" target="_blank" class="fixed bottom-[68px] left-3 bg-[#0088cc] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="تواصل تلجرام"><i class="fa-brands fa-telegram"></i></a>
 <a id="whatsappBtn" href="#" target="_blank" class="fixed bottom-4 left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50"><i class="fa-brands fa-whatsapp"></i></a>
 
-<!-- المودالات -->
 <div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xl relative shadow-2xl border border-white dark:border-slate-700 max-h-[92vh] overflow-y-auto">
     <button onclick="closeDetail()" class="absolute top-2 left-2 z-10 bg-white/90 dark:bg-slate-700 text-slate-600 dark:text-white hover:bg-red-500 hover:text-white w-6 h-6 rounded-full flex items-center justify-center text-xs transition-colors shadow-sm"><i class="fa-solid fa-xmark"></i></button>
@@ -228,7 +245,6 @@
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الاسم</label><input type="text" id="custName" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الهاتف</label><input type="tel" id="custPhone" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">المدينة</label><input type="text" id="custCity" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
-      
       <div class="flex items-start gap-2 bg-slate-50 dark:bg-slate-900 p-2 rounded-md border border-slate-200 dark:border-slate-600 mt-1">
         <input type="checkbox" id="custDelivery" onchange="updateModalCalc()" class="mt-0.5 w-4 h-4 text-brand bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded focus:ring-brand cursor-pointer accent-brand shrink-0">
         <label for="custDelivery" class="cursor-pointer select-none flex-1">
@@ -236,17 +252,14 @@
           <div class="text-[9px] text-red-500 dark:text-red-400 font-bold mt-0.5 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> يُدفع فوري، ولا يُضاف للقسط.</div>
         </label>
       </div>
-
       <div class="grid grid-cols-2 gap-2 mt-1">
         <div><label class="text-[9px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 flex justify-between"><span>الدفعة ($)</span><span class="text-brand dark:text-blue-400">50%</span></label><input type="number" id="custDown" readonly class="w-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-md px-2 py-1.5 text-xs text-slate-600 dark:text-slate-400 cursor-not-allowed"></div>
         <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الأشهر</label><select id="custMonths" onchange="updateModalCalc()" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"><option>3</option><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option></select></div>
       </div>
-
       <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-md p-2 my-1 flex flex-col gap-1">
         <div class="flex justify-between items-center"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">المتبقي للتقسيط:</span><strong id="modalRemaining" class="text-royal dark:text-white font-extrabold text-xs" dir="ltr">$0</strong></div>
         <div class="flex justify-between items-center border-t border-blue-200 dark:border-blue-800 pt-1 mt-0.5"><span class="text-slate-600 dark:text-slate-400 font-bold text-[10px]">القسط الشهري:</span><strong id="modalMonthly" class="text-brand dark:text-blue-400 font-extrabold text-sm" dir="ltr">$0</strong></div>
       </div>
-
       <div class="mb-3 bg-slate-50 dark:bg-slate-900 p-2 rounded-md border border-slate-200 dark:border-slate-600">
         <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">طريقة الدفع</label>
         <div class="flex flex-col gap-1">
@@ -260,13 +273,11 @@
           </label>
         </div>
       </div>
-
       <button type="submit" id="submitBtn" class="w-full bg-brand text-white font-bold text-xs py-2 rounded-md mt-1 shadow-sm hover:bg-blue-700 transition-colors">تأكيد الطلب</button>
     </form>
   </div>
 </div>
 
-<!-- نافذة الواتساب -->
 <div id="royalWhatsappModal" class="royal-wa-overlay" style="position: fixed; inset: 0; background: rgba(5, 10, 25, 0.85); backdrop-filter: blur(8px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 20px;">
   <div style="background: linear-gradient(135deg, #0a1128, #1e1b4b, #0a1128); border: 2px solid #d4af37; border-radius: 20px; padding: 30px 20px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);">
     <span onclick="closeRoyalWa()" style="position: absolute; top: 12px; left: 15px; color: #94a3b8; font-size: 26px; cursor: pointer;">&times;</span>
@@ -277,7 +288,6 @@
   </div>
 </div>
 
-<!-- تثبيت التطبيق -->
 <div id="installBanner" style="display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); z-index: 10000; background: linear-gradient(135deg, #1D4ED8, #0A192F); color: white; padding: 12px 20px; border-radius: 50px; box-shadow: 0 10px 25px rgba(29, 78, 216, 0.4); border: 2px solid #d4af37; width: 90%; max-width: 350px; align-items: center; justify-content: space-between;">
   <div style="display: flex; align-items: center; gap: 10px;">
     <i class="fa-solid fa-download text-xl" style="color: #d4af37;"></i>
@@ -292,7 +302,6 @@
   </div>
 </div>
 
-<!-- العقد -->
 <div id="royalContractModal" class="royal-contract-overlay" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); z-index: 100000; display: none; align-items: center; justify-content: center; padding: 20px; font-family: 'Almarai', sans-serif;">
   <div style="background: #0A192F; border: 1px solid #D4AF37; border-radius: 16px; width: 100%; max-width: 420px; padding: 30px 25px; position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.15); color: #fff;">
     <div style="text-align: center; margin-bottom: 25px;">
@@ -318,7 +327,6 @@
   </div>
 </div>
 
-<!-- USDT Modal -->
 <div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700 text-center">
     <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
@@ -343,7 +351,18 @@
   </div>
 </div>
 
-<!-- Loading Overlay -->
+<div id="trackingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md hidden items-center justify-center z-[300] p-2">
+  <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700">
+    <button onclick="closeTrackingModal()" class="absolute top-2 left-2 text-slate-400 hover:text-red-500 text-sm"><i class="fa-solid fa-xmark"></i></button>
+    <h3 class="text-base font-extrabold text-royal dark:text-white mb-4 text-center">تتبع حالة الطلب</h3>
+    <div class="flex gap-2 mb-4">
+      <input type="text" id="trackOrderIdInput" placeholder="أدخل رقم الطلب (مثال: ORD169...)" class="flex-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr">
+      <button onclick="trackOrder()" id="trackBtn" class="bg-brand text-white font-bold text-xs px-3 py-1.5 rounded-md hover:bg-blue-700 transition-colors">بحث</button>
+    </div>
+    <div id="trackingResult" class="hidden bg-slate-50 dark:bg-slate-900 rounded-lg p-3 border border-slate-200 dark:border-slate-700 text-right space-y-2"></div>
+  </div>
+</div>
+
 <div id="royalLoadingOverlay" class="royal-loading-overlay" style="position: fixed; inset: 0; background: rgba(5, 10, 25, 0.95); backdrop-filter: blur(15px); z-index: 999999; display: none; flex-direction: column; align-items: center; justify-content: center; font-family: 'Almarai', sans-serif; opacity: 0; transition: opacity 0.4s ease;">
   <div class="royal-loader-ring" style="width: 90px; height: 90px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.1); border-top: 3px solid #D4AF37; border-right: 3px solid #D4AF37; animation: spinLoader 1s linear infinite; margin-bottom: 25px;"></div>
   <div class="royal-loading-text" style="color: #D4AF37; font-size: 24px; font-weight: 900; margin-bottom: 10px;">جارٍ تأكيد طلبك...</div>
@@ -351,11 +370,9 @@
 </div>
 <style>@keyframes spinLoader { 100% { transform: rotate(360deg); } } .royal-loading-overlay.active { display: flex !important; opacity: 1 !important; }</style>
 
-<!-- مكتبة الاحتفال -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <audio id="celebrationSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" preload="auto"></audio>
 
-<!-- Scroll Reveal -->
 <style>
   .scroll-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1); will-change: opacity, transform; }
   .scroll-reveal.active { opacity: 1; transform: translateY(0); }
@@ -364,12 +381,9 @@
   #productsGrid > div:hover::before { opacity: 1; }
 </style>
 
-<!-- main.js -->
 <script src="./js/main.js"></script>
 
-<!-- السكربت الرئيسي الموحد -->
 <script>
-  // 1. إخفاء شاشة التحميل
   window.addEventListener('load', function() {
     setTimeout(function() {
       const preloader = document.getElementById('legendPreloader');
@@ -380,7 +394,6 @@
     }, 2000); 
   });
 
-  // 2. اعتراض submitOrder للـ USDT
   window.addEventListener('load', function() {
     const originalSubmitOrder = window.submitOrder;
     window.submitOrder = function(event) {
@@ -425,7 +438,6 @@
     };
   });
 
-  // 3. دوال USDT
   function closeUsdtModal() {
     document.getElementById('usdtPaymentModal').classList.add('hidden');
     document.getElementById('usdtPaymentModal').classList.remove('flex');
@@ -464,7 +476,6 @@
     } catch (error) { alert('حدث خطأ في الاتصال.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; }
   }
 
-  // 4. إخفاء شاشة التحميل عند النجاح
   document.addEventListener('DOMContentLoaded', function() {
     const successModal = document.getElementById('successModal');
     const loadingOverlay = document.getElementById('royalLoadingOverlay');
@@ -481,7 +492,6 @@
     }
   });
 
-  // 5. حركات Scroll والـ 3D
   document.addEventListener('DOMContentLoaded', function() {
     function applyScrollAnimation() {
       const elements = document.querySelectorAll('#productsGrid > div, .swiper, h2, .category-pill');
@@ -523,7 +533,6 @@
     observer3D.observe(document.body, { childList: true, subtree: true });
   });
 
-  // 6. صوت النقرات والنجوم والواتساب والتثبيت والاحتفال
   document.addEventListener('DOMContentLoaded', function() {
     let audioCtx;
     document.body.addEventListener('click', function(e) {
@@ -594,12 +603,145 @@
     }
     document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
     document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+
+    function addNotification(title, orderId) {
+      let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
+      notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false });
+      localStorage.setItem('userNotifications', JSON.stringify(notifs));
+      updateNotifUI();
+    }
+
+    function updateNotifUI() {
+      const notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
+      const list = document.getElementById('notifList');
+      const badge = document.getElementById('notifBadge');
+      
+      if (notifs.length === 0) {
+        list.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">لا توجد إشعارات جديدة</p>';
+        badge.classList.add('hidden');
+        return;
+      }
+
+      badge.classList.remove('hidden');
+      list.innerHTML = notifs.map((n, index) => `
+        <div class="bg-slate-50 dark:bg-slate-900/50 p-2 rounded-lg border border-slate-100 dark:border-slate-700">
+          <p class="text-xs font-bold text-royal dark:text-white">${n.title}</p>
+          <p class="text-[9px] text-slate-500 mt-1">${n.time}</p>
+          ${n.orderId ? `<button onclick="openTrackingFromNotif('${n.orderId}')" class="mt-2 w-full bg-blue-100 dark:bg-blue-900/50 text-brand dark:text-blue-400 text-[10px] font-bold py-1 rounded-md hover:bg-blue-200 transition-colors">🔍 اضغط لتتبع طلبك</button>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function clearNotifications() {
+      localStorage.removeItem('userNotifications');
+      updateNotifUI();
+    }
+
+    document.getElementById('notifToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('notifDropdown').classList.toggle('hidden');
+      updateNotifUI();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('notifDropdown').contains(e.target) && !document.getElementById('notifToggleBtn').contains(e.target)) {
+        document.getElementById('notifDropdown').classList.add('hidden');
+      }
+    });
+
+    function openTrackingFromNotif(orderId) {
+      document.getElementById('notifDropdown').classList.add('hidden');
+      document.getElementById('trackingModal').classList.remove('hidden');
+      document.getElementById('trackingModal').classList.add('flex');
+      document.getElementById('trackOrderIdInput').value = orderId;
+      trackOrder();
+    }
+
+    function closeTrackingModal() {
+      document.getElementById('trackingModal').classList.add('hidden');
+      document.getElementById('trackingModal').classList.remove('flex');
+      document.getElementById('trackingResult').classList.add('hidden');
+    }
+
+    async function trackOrder() {
+      const id = document.getElementById('trackOrderIdInput').value.trim();
+      const resultDiv = document.getElementById('trackingResult');
+      const btn = document.getElementById('trackBtn');
+
+      if (!id) return alert('يرجى إدخال رقم الطلب');
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`/api/track/${id}`);
+        const data = await res.json();
+
+        if (res.ok) {
+          let statusText = '';
+          let statusColor = '';
+          
+          switch(data.status) {
+            case 'pending': statusText = 'قيد المعالجة (حوالة)'; statusColor = 'text-yellow-500'; break;
+            case 'pending_verification': statusText = 'قيد التحقق (USDT)'; statusColor = 'text-orange-500'; break;
+            case 'confirmed': statusText = 'تم التأكيد'; statusColor = 'text-green-500'; break;
+            case 'shipped': statusText = 'قيد التوصيل'; statusColor = 'text-blue-500'; break;
+            default: statusText = data.status; statusColor = 'text-slate-500';
+          }
+
+          resultDiv.innerHTML = `
+            <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
+              <span class="text-xs text-slate-500 font-bold">الطلب:</span>
+              <strong class="text-sm text-royal dark:text-white" dir="ltr">${data.id}</strong>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
+              <span class="text-xs text-slate-500 font-bold">المنتج:</span>
+              <strong class="text-xs text-royal dark:text-white">${data.productName}</strong>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
+              <span class="text-xs text-slate-500 font-bold">الاسم:</span>
+              <strong class="text-xs text-royal dark:text-white">${data.customerName}</strong>
+            </div>
+            <div class="flex justify-between items-center bg-white dark:bg-slate-800 p-2 rounded-md mt-2 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs text-slate-500 font-bold">الحالة:</span>
+              <strong class="text-sm ${statusColor}">${statusText}</strong>
+            </div>
+          `;
+          resultDiv.classList.remove('hidden');
+        } else {
+          alert(data.error || 'لم يتم العثور على الطلب');
+          resultDiv.classList.add('hidden');
+        }
+      } catch (e) {
+        alert('خطأ في الاتصال بالخادم');
+      } finally {
+        btn.innerHTML = 'بحث';
+        btn.disabled = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      updateNotifUI(); 
+      
+      const successModal = document.getElementById('successModal');
+      const notifObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
+            const orderId = document.getElementById('successOrderId').innerText;
+            const product = document.getElementById('successProduct').innerText;
+            if (orderId) {
+              addNotification(`تم استلام طلبك لـ (${product}) بنجاح`, orderId);
+            }
+          }
+        });
+      });
+      if(successModal) notifObserver.observe(successModal, { attributes: true, attributeFilter: ['class'] });
+    });
   });
 
-  // تفعيل PWA
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
 </body>
-      </html>
+                                                                                                                                                                                                                              </html>
