@@ -876,6 +876,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
+    <script>
 <script>
   // مراقبة الأزرار وإجبارها على أخذ اللون الصحيح (الأول أزرق، والباقي أبيض)
   const forceCategoryColors = () => {
