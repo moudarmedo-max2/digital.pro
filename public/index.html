@@ -37,11 +37,11 @@
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
   
-  /* تصميم الأزرار */
-  .category-pill { 
-    padding: 6px 16px !important; 
+  /* 🛑 تصميم الأزرار الجديدة الثابتة (Custom Pills) */
+  .custom-pill { 
+    padding: 8px 20px !important; 
     border-radius: 9999px !important; 
-    font-size: 0.75rem !important; 
+    font-size: 0.85rem !important; 
     font-weight: 700 !important; 
     cursor: pointer !important; 
     transition: all 0.3s ease !important; 
@@ -49,21 +49,21 @@
     border: 1px solid #E2E8F0 !important; 
     background-color: #ffffff !important; 
     color: #64748B !important; 
-    box-shadow: none !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 5px !important;
+    gap: 8px !important;
   }
-  .dark .category-pill { 
+  .dark .custom-pill { 
     border: 1px solid #334155 !important; 
     background-color: #1E293B !important; 
     color: #94A3B8 !important; 
   }
-  .category-pill.active { 
+  .custom-pill.active { 
     background-color: #1D4ED8 !important; 
     color: #ffffff !important; 
     border-color: #1D4ED8 !important; 
-    box-shadow: 0 4px 10px rgba(29,78,216,0.3) !important; 
+    box-shadow: 0 4px 15px rgba(29,78,216,0.4) !important; 
   }
 
   /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
@@ -193,8 +193,11 @@
       <div class="h-0.5 w-10 bg-brand mx-auto rounded-full shadow-sm"></div>
     </div>
     
-    <!-- حاوية الأزرار التي سيتم فرضها -->
-    <div id="categoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2"></div>
+    <!-- الحاوية الأصلية التي سيتم إخفاؤها -->
+    <div id="originalCategoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2" style="display:none !important;"></div>
+    
+    <!-- حاويتنا الجديدة المخصصة للأزرار الثابتة -->
+    <div id="customCategoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2"></div>
     
     <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
       <div class="relative flex-1">
@@ -468,7 +471,7 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 🛑 3. الكود القسري لإظهار كل الأزرار وتلوينها بشكل صحيح
+  // 🛑 3. الأزرار الثابتة (حل نهائي بدون وميض)
   const REQUIRED_CATEGORIES = [
     { id: 'all', text: 'الكل', icon: 'fa-solid fa-border-all' },
     { id: 'phones', text: 'هواتف', icon: 'fa-solid fa-mobile-screen' },
@@ -479,39 +482,56 @@
     { id: 'dresses', text: 'فساتين أعراس', icon: 'fa-solid fa-person-dress' }
   ];
 
-  function forceCategories() {
-    const container = document.getElementById('categoriesContainer');
-    if (!container) return;
+  function setupCustomCategories() {
+    const customContainer = document.getElementById('customCategoriesContainer');
+    if (!customContainer) return;
+    
+    // مسح الحاوية مرة واحدة فقط قبل البناء
+    customContainer.innerHTML = '';
 
-    // مسح أي أزرار قديمة أنشأها main.js
-    container.innerHTML = '';
-
-    // بناء الأزرار الخاصة بنا
     REQUIRED_CATEGORIES.forEach((cat, index) => {
       const btn = document.createElement('button');
-      btn.className = `category-pill ${index === 0 ? 'active' : ''}`;
-      btn.setAttribute('data-category', cat.id);
+      btn.className = `custom-pill ${index === 0 ? 'active' : ''}`;
       btn.innerHTML = `<i class="${cat.icon}"></i> ${cat.text}`;
       
-      // إضافة حدث الضغط
-      btn.addEventListener('click', function() {
-        // إزالة التفعيل من الجميع
-        container.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
-        // تفعيل الزر الحالي
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        // تغيير اللون
+        customContainer.querySelectorAll('.custom-pill').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         
-        // محاولة إرسال الحدث لملف main.js لكي يفلتر المنتجات
-        const event = new CustomEvent('categoryChanged', { detail: cat.id });
-        document.dispatchEvent(event);
+        // محاولة فلترة المنتجات بضغط الزر المخفي في main.js
+        const originalContainer = document.getElementById('originalCategoriesContainer');
+        if (originalContainer) {
+          const hiddenBtns = originalContainer.querySelectorAll('.category-pill');
+          let found = false;
+          hiddenBtns.forEach(hb => {
+            if (hb.innerText.includes(cat.text) || (cat.id === 'all' && hb.innerText.includes('الكل'))) {
+              hb.click();
+              found = true;
+            }
+          });
+          
+          // إذا لم نجد الزر المخفي (يعني لا يوجد منتجات في هذا القسم)
+          if (!found && cat.id !== 'all') {
+             document.getElementById('productsGrid').innerHTML = `<div class="col-span-full text-center py-10"><p class="text-slate-500 font-bold text-lg">لا توجد منتجات في قسم (${cat.text}) حالياً.</p></div>`;
+          }
+        }
       });
 
-      container.appendChild(btn);
+      customContainer.appendChild(btn);
     });
   }
 
-  // تشغيل الكود فوراً وبشكل مستمر لمنع main.js من مسحه
-  setTimeout(forceCategories, 500);
-  setInterval(forceCategories, 2000); // يعيد بناء الأزرار كل ثانيتين خوفاً من تدخل main.js
+  // تنفيذ بناء الأزرار المخصصة بعد تحميل الصفحة
+  document.addEventListener('DOMContentLoaded', () => {
+    // إخفاء حاوية main.js الأصلية
+    const originalContainer = document.getElementById('originalCategoriesContainer');
+    if (originalContainer) originalContainer.style.display = 'none';
+
+    // بناء أزرارنا
+    setupCustomCategories();
+  });
 
   // 4. اعتراض submitOrder للـ USDT
   window.addEventListener('load', function() {
@@ -892,4 +912,4 @@
   }
 </script>
 </body>
-                                                  </html>
+  </html>
