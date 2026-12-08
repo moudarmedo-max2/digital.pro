@@ -37,9 +37,9 @@
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
   
-  /* 🛑 تصميم الأزرار الجديدة الثابتة (Custom Pills) */
+  /* 🛑 تصميم الأزرار الجديدة (تم جعلها تملأ المساحة بالكامل) */
   .custom-pill { 
-    padding: 8px 20px !important; 
+    padding: 10px 10px !important; 
     border-radius: 9999px !important; 
     font-size: 0.85rem !important; 
     font-weight: 700 !important; 
@@ -50,9 +50,11 @@
     background-color: #ffffff !important; 
     color: #64748B !important; 
     box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
-    display: inline-flex !important;
+    display: flex !important;
     align-items: center !important;
-    gap: 8px !important;
+    justify-content: center !important; /* توسيط النص */
+    gap: 6px !important;
+    width: 100% !important; /* تملأ الخلية بالكامل */
   }
   .dark .custom-pill { 
     border: 1px solid #334155 !important; 
@@ -196,8 +198,8 @@
     <!-- الحاوية الأصلية التي سيتم إخفاؤها -->
     <div id="originalCategoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2" style="display:none !important;"></div>
     
-    <!-- حاويتنا الجديدة المخصصة للأزرار الثابتة -->
-    <div id="customCategoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2"></div>
+    <!-- حاويتنا الجديدة المخصصة للأزرار الثابتة والمرتبة (شبكة) -->
+    <div id="customCategoriesContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 py-2 mb-4 w-full max-w-4xl mx-auto"></div>
     
     <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
       <div class="relative flex-1">
@@ -471,7 +473,7 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 🛑 3. الأزرار الثابتة (حل نهائي بدون وميض)
+  // 🛑 3. الأزرار الثابتة والمرتبة (حل نهائي)
   const REQUIRED_CATEGORIES = [
     { id: 'all', text: 'الكل', icon: 'fa-solid fa-border-all' },
     { id: 'phones', text: 'هواتف', icon: 'fa-solid fa-mobile-screen' },
@@ -486,7 +488,6 @@
     const customContainer = document.getElementById('customCategoriesContainer');
     if (!customContainer) return;
     
-    // مسح الحاوية مرة واحدة فقط قبل البناء
     customContainer.innerHTML = '';
 
     REQUIRED_CATEGORIES.forEach((cat, index) => {
@@ -496,11 +497,9 @@
       
       btn.addEventListener('click', function(e) {
         e.preventDefault();
-        // تغيير اللون
         customContainer.querySelectorAll('.custom-pill').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         
-        // محاولة فلترة المنتجات بضغط الزر المخفي في main.js
         const originalContainer = document.getElementById('originalCategoriesContainer');
         if (originalContainer) {
           const hiddenBtns = originalContainer.querySelectorAll('.category-pill');
@@ -512,7 +511,6 @@
             }
           });
           
-          // إذا لم نجد الزر المخفي (يعني لا يوجد منتجات في هذا القسم)
           if (!found && cat.id !== 'all') {
              document.getElementById('productsGrid').innerHTML = `<div class="col-span-full text-center py-10"><p class="text-slate-500 font-bold text-lg">لا توجد منتجات في قسم (${cat.text}) حالياً.</p></div>`;
           }
@@ -523,13 +521,9 @@
     });
   }
 
-  // تنفيذ بناء الأزرار المخصصة بعد تحميل الصفحة
   document.addEventListener('DOMContentLoaded', () => {
-    // إخفاء حاوية main.js الأصلية
     const originalContainer = document.getElementById('originalCategoriesContainer');
     if (originalContainer) originalContainer.style.display = 'none';
-
-    // بناء أزرارنا
     setupCustomCategories();
   });
 
@@ -912,4 +906,4 @@
   }
 </script>
 </body>
-  </html>
+          </html>
