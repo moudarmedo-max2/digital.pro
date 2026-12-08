@@ -37,11 +37,11 @@
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
   
-  /* 🛑 تصميم الأزرار الجديدة (تم جعلها تملأ المساحة بالكامل) */
+  /* 🛑 تصميم الأزرار الجديدة الثابتة (Custom Pills) */
   .custom-pill { 
-    padding: 10px 10px !important; 
+    padding: 8px 12px !important; 
     border-radius: 9999px !important; 
-    font-size: 0.85rem !important; 
+    font-size: 0.8rem !important; 
     font-weight: 700 !important; 
     cursor: pointer !important; 
     transition: all 0.3s ease !important; 
@@ -52,9 +52,9 @@
     box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
     display: flex !important;
     align-items: center !important;
-    justify-content: center !important; /* توسيط النص */
-    gap: 6px !important;
-    width: 100% !important; /* تملأ الخلية بالكامل */
+    justify-content: center !important;
+    gap: 4px !important; /* تقليل المسافة بين الأيقونة والنص */
+    width: 100% !important;
   }
   .dark .custom-pill { 
     border: 1px solid #334155 !important; 
@@ -66,6 +66,11 @@
     color: #ffffff !important; 
     border-color: #1D4ED8 !important; 
     box-shadow: 0 4px 15px rgba(29,78,216,0.4) !important; 
+  }
+
+  /* 🛑 تصغير الأيقونات داخل الأزرار */
+  .custom-pill i {
+    font-size: 0.9rem !important; /* حجم الأيقونة */
   }
 
   /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
@@ -906,4 +911,4 @@
   }
 </script>
 </body>
-          </html>
+  </html>
