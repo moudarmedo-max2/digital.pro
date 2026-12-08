@@ -37,11 +37,11 @@
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
   
-  /* 🛑 تصميم الأزرار الجديدة الثابتة (Custom Pills) */
+  /* 🛑 تصميم الأزرار الجديدة (تم تصغيرها لتبدو متناسقة) */
   .custom-pill { 
-    padding: 8px 12px !important; 
+    padding: 6px 14px !important; 
     border-radius: 9999px !important; 
-    font-size: 0.8rem !important; 
+    font-size: 0.75rem !important; 
     font-weight: 700 !important; 
     cursor: pointer !important; 
     transition: all 0.3s ease !important; 
@@ -50,11 +50,11 @@
     background-color: #ffffff !important; 
     color: #64748B !important; 
     box-shadow: 0 2px 5px rgba(0,0,0,0.05) !important;
-    display: flex !important;
+    display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 4px !important; /* تقليل المسافة بين الأيقونة والنص */
-    width: 100% !important;
+    gap: 6px !important;
+    width: max-content !important; /* حجم طبيعي وليس ملء الشاشة */
   }
   .dark .custom-pill { 
     border: 1px solid #334155 !important; 
@@ -68,9 +68,8 @@
     box-shadow: 0 4px 15px rgba(29,78,216,0.4) !important; 
   }
 
-  /* 🛑 تصغير الأيقونات داخل الأزرار */
   .custom-pill i {
-    font-size: 0.9rem !important; /* حجم الأيقونة */
+    font-size: 0.85rem !important; 
   }
 
   /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
@@ -203,8 +202,8 @@
     <!-- الحاوية الأصلية التي سيتم إخفاؤها -->
     <div id="originalCategoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2" style="display:none !important;"></div>
     
-    <!-- حاويتنا الجديدة المخصصة للأزرار الثابتة والمرتبة (شبكة) -->
-    <div id="customCategoriesContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 py-2 mb-4 w-full max-w-4xl mx-auto"></div>
+    <!-- حاويتنا الجديدة المخصصة للأزرار الثابتة والمرتبة -->
+    <div id="customCategoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-4 w-full max-w-4xl mx-auto"></div>
     
     <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
       <div class="relative flex-1">
@@ -431,6 +430,27 @@
   #productsGrid > div:hover::before { opacity: 1; }
 </style>
 
+<!-- 🛠️ كود اعتراض الاتصال للخادم (يمنع رسالة الخطأ ويحاول مجدداً) -->
+<script>
+  const originalFetch = window.fetch;
+  window.fetch = async function(...args) {
+      try {
+          const response = await originalFetch(...args);
+          // إذا كان هناك خطأ في الخادم (500) أو لم يتم العثور (404)، نعتبره فشلاً ونحاول مجدداً
+          if (!response.ok && !window.location.href.includes('track')) {
+            console.warn('Fetch failed, retrying in 2s...', response.status);
+            await new Promise(r => setTimeout(r, 2000));
+            return await originalFetch(...args);
+          }
+          return response;
+      } catch (error) {
+          console.warn('Network error, retrying in 2s...', error);
+          await new Promise(r => setTimeout(r, 2000));
+          return await originalFetch(...args);
+      }
+  };
+</script>
+
 <script src="./js/main.js"></script>
 
 <script>
@@ -478,7 +498,7 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 🛑 3. الأزرار الثابتة والمرتبة (حل نهائي)
+  // 🛑 3. الأزرار الثابتة والمرتبة
   const REQUIRED_CATEGORIES = [
     { id: 'all', text: 'الكل', icon: 'fa-solid fa-border-all' },
     { id: 'phones', text: 'هواتف', icon: 'fa-solid fa-mobile-screen' },
@@ -911,4 +931,4 @@
   }
 </script>
 </body>
-  </html>
+      </html>
