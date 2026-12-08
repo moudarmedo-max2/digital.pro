@@ -884,5 +884,28 @@
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
+  <script>
+  // كود قسري لضمان بقاء زر واحد فقط أزرق وإزالة اللون عن الباقي
+  setInterval(() => {
+    const buttons = document.querySelectorAll('.category-pill');
+    if (buttons.length > 1) {
+      let activeCount = 0;
+      buttons.forEach(btn => {
+        if (btn.classList.contains('active')) activeCount++;
+      });
+
+      // إذا وجدنا أكثر من زر واحد أزرق، نجعل الأول فقط أزرق
+      if (activeCount > 1) {
+        buttons.forEach((btn, index) => {
+          if (index === 0) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+      }
+    }
+  }, 1000); // يقوم بفحص الأزرار كل ثانية
+  </script>
 </body>
           </html>
