@@ -37,7 +37,7 @@
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
   
-  /* 🛑 سيطرة قسرية على أزرار التصنيفات لمنع main.js من التلوين العشوائي */
+  /* تصميم الأزرار */
   .category-pill { 
     padding: 6px 16px !important; 
     border-radius: 9999px !important; 
@@ -50,6 +50,9 @@
     background-color: #ffffff !important; 
     color: #64748B !important; 
     box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
   }
   .dark .category-pill { 
     border: 1px solid #334155 !important; 
@@ -190,6 +193,7 @@
       <div class="h-0.5 w-10 bg-brand mx-auto rounded-full shadow-sm"></div>
     </div>
     
+    <!-- حاوية الأزرار التي سيتم فرضها -->
     <div id="categoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2"></div>
     
     <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
@@ -464,40 +468,50 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 🛠️ 3. الحل الجذري لمشكلة تلوين أزرار التصنيفات (تحديث مستمر وقسري)
-  setInterval(() => {
+  // 🛑 3. الكود القسري لإظهار كل الأزرار وتلوينها بشكل صحيح
+  const REQUIRED_CATEGORIES = [
+    { id: 'all', text: 'الكل', icon: 'fa-solid fa-border-all' },
+    { id: 'phones', text: 'هواتف', icon: 'fa-solid fa-mobile-screen' },
+    { id: 'screens', text: 'شاشات', icon: 'fa-solid fa-desktop' },
+    { id: 'tablets', text: 'تابلت', icon: 'fa-solid fa-tablet-screen-button' },
+    { id: 'laptops', text: 'لابتوبات', icon: 'fa-solid fa-laptop' },
+    { id: 'computers', text: 'كمبيوترات', icon: 'fa-solid fa-computer' },
+    { id: 'dresses', text: 'فساتين أعراس', icon: 'fa-solid fa-person-dress' }
+  ];
+
+  function forceCategories() {
     const container = document.getElementById('categoriesContainer');
     if (!container) return;
-    const buttons = container.querySelectorAll('.category-pill');
-    if (buttons.length === 0) return;
 
-    // التأكد من أن زر "الكل" لا يحمل لوناً من main.js إذا لم يكن هو المختار
-    let activeCount = 0;
-    buttons.forEach(b => { if (b.classList.contains('active')) activeCount++; });
+    // مسح أي أزرار قديمة أنشأها main.js
+    container.innerHTML = '';
 
-    if (activeCount !== 1) {
-      if (!window.currentActiveBtn) {
-         let allBtn = Array.from(buttons).find(b => b.innerText.includes('الكل'));
-         window.currentActiveBtn = allBtn || buttons[0];
-      }
-      buttons.forEach(b => b.classList.remove('active'));
-      if (window.currentActiveBtn && container.contains(window.currentActiveBtn)) {
-        window.currentActiveBtn.classList.add('active');
-      } else if (buttons.length > 0) {
-        buttons[0].classList.add('active');
-        window.currentActiveBtn = buttons[0];
-      }
-    }
-  }, 100); 
+    // بناء الأزرار الخاصة بنا
+    REQUIRED_CATEGORIES.forEach((cat, index) => {
+      const btn = document.createElement('button');
+      btn.className = `category-pill ${index === 0 ? 'active' : ''}`;
+      btn.setAttribute('data-category', cat.id);
+      btn.innerHTML = `<i class="${cat.icon}"></i> ${cat.text}`;
+      
+      // إضافة حدث الضغط
+      btn.addEventListener('click', function() {
+        // إزالة التفعيل من الجميع
+        container.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
+        // تفعيل الزر الحالي
+        this.classList.add('active');
+        
+        // محاولة إرسال الحدث لملف main.js لكي يفلتر المنتجات
+        const event = new CustomEvent('categoryChanged', { detail: cat.id });
+        document.dispatchEvent(event);
+      });
 
-  document.body.addEventListener('click', function(e) {
-    const pill = e.target.closest('.category-pill');
-    if (pill) {
-      window.currentActiveBtn = pill;
-      document.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
-      pill.classList.add('active');
-    }
-  });
+      container.appendChild(btn);
+    });
+  }
+
+  // تشغيل الكود فوراً وبشكل مستمر لمنع main.js من مسحه
+  setTimeout(forceCategories, 500);
+  setInterval(forceCategories, 2000); // يعيد بناء الأزرار كل ثانيتين خوفاً من تدخل main.js
 
   // 4. اعتراض submitOrder للـ USDT
   window.addEventListener('load', function() {
@@ -878,4 +892,4 @@
   }
 </script>
 </body>
-        </html>
+                                                  </html>
