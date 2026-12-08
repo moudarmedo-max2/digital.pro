@@ -36,12 +36,14 @@
   .swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
+  
+  /* ألوان الأزرار */
   .category-pill { padding: 6px 16px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; border: 1px solid transparent; }
-  .category-pill.active { background: #1D4ED8; color: #fff; box-shadow: 0 4px 10px rgba(29,78,216,0.3); }
-  .category-pill:not(.active) { background: rgba(255,255,255,0.7); color: #64748B; border-color: #E2E8F0; }
-  .dark .category-pill:not(.active) { background: rgba(30, 41, 59, 0.7); color: #94A3B8; border-color: #334155; }
-  .category-pill:not(.active):hover { background: #fff; color: #1D4ED8; }
-  .dark .category-pill:not(.active):hover { background: #1E293B; color: #fff; }
+  .category-pill.active { background: #1D4ED8 !important; color: #fff !important; box-shadow: 0 4px 10px rgba(29,78,216,0.3) !important; }
+  .category-pill:not(.active) { background: rgba(255,255,255,0.7) !important; color: #64748B !important; border-color: #E2E8F0 !important; }
+  .dark .category-pill:not(.active) { background: rgba(30, 41, 59, 0.7) !important; color: #94A3B8 !important; border-color: #334155 !important; }
+  .category-pill:not(.active):hover { background: #fff !important; color: #1D4ED8 !important; }
+  .dark .category-pill:not(.active):hover { background: #1E293B !important; color: #fff !important; }
 
   /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
   img { background-color: #e2e8f0; border-radius: 8px; transition: opacity 0.3s ease; }
@@ -50,7 +52,7 @@
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
-<!-- 🌌 شاشة التحميل الملكية (شريط تقدم ونص أمان) 🌌 -->
+<!-- 🌌 شاشة التحميل الملكية 🌌 -->
 <style>
   #legendPreloader { position: fixed; inset: 0; background: #050505; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s; opacity: 1; visibility: visible; overflow: hidden; font-family: 'Almarai', sans-serif; }
   #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
@@ -77,19 +79,9 @@
   <div class="stars-bg"></div>
   <div class="royal-progress-container"><div class="royal-progress-bar"></div></div>
   <div class="legend-text">Digital Pro</div>
-  
-  <div class="royal-secure-text">
-    <i class="fa-solid fa-shield-halved"></i>
-    تجربة تسوق استثنائية بأعلى معايير الأمان
-  </div>
-  
+  <div class="royal-secure-text"><i class="fa-solid fa-shield-halved"></i> تجربة تسوق استثنائية بأعلى معايير الأمان</div>
   <div class="brand-icons">
-    <i class="fa-solid fa-laptop" title="لابتوبات"></i>
-    <i class="fa-solid fa-desktop" title="كمبيوترات وشاشات"></i>
-    <i class="fa-solid fa-mobile-screen" title="هواتف وأجهزة لوحية"></i>
-    <i class="fa-solid fa-glasses" title="نظارات وأجهزة VR"></i>
-    <i class="fa-solid fa-headphones" title="سماعات وصوتيات"></i>
-    <i class="fa-solid fa-gamepad" title="أجهزة ألعاب"></i>
+    <i class="fa-solid fa-laptop" title="لابتوبات"></i><i class="fa-solid fa-desktop" title="شاشات"></i><i class="fa-solid fa-mobile-screen" title="هواتف"></i><i class="fa-solid fa-glasses" title="نظارات"></i><i class="fa-solid fa-headphones" title="سماعات"></i><i class="fa-solid fa-gamepad" title="ألعاب"></i>
   </div>
 </div>
 
@@ -179,7 +171,8 @@
       <h2 class="text-xl font-extrabold text-royal dark:text-white mb-1">أحدث الأجهزة</h2>
       <div class="h-0.5 w-10 bg-brand mx-auto rounded-full shadow-sm"></div>
     </div>
-    <!-- شريط التصنيفات -->
+    
+    <!-- شريط التصنيفات (تم جعله ديناميكياً) -->
     <div id="categoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2"></div>
     
     <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
@@ -454,14 +447,41 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 🛠️ 3. تصحيح لون أزرار التصنيفات (لضمان بقاء زر واحد فقط نشط)
-  document.addEventListener('click', function(e) {
-    const categoryBtn = e.target.closest('.category-pill');
-    if (categoryBtn) {
-      // إزالة اللون الأزرق من جميع الأزرار
-      document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active'));
-      // إضافة اللون الأزرق للزر الذي تم النقر عليه فقط
-      categoryBtn.classList.add('active');
+  // 🛠️ 3. الحل الجذري لمشكلة تلوين أزرار التصنيفات (تحديث مستمر)
+  setInterval(() => {
+    const container = document.getElementById('categoriesContainer');
+    if (!container) return;
+    const buttons = container.querySelectorAll('.category-pill');
+    if (buttons.length === 0) return;
+
+    let activeCount = 0;
+    buttons.forEach(b => { if (b.classList.contains('active')) activeCount++; });
+
+    // إذا وجدنا أكثر من زر نشط (أزرق)، أو لا يوجد أي زر نشط
+    if (activeCount !== 1) {
+      // إذا لم يكن هناك زر محدد مسبقاً، نختار زر "الكل" أو الأول
+      if (!window.currentActiveBtn) {
+         let allBtn = Array.from(buttons).find(b => b.innerText.includes('الكل'));
+         window.currentActiveBtn = allBtn || buttons[0];
+      }
+      
+      buttons.forEach(b => b.classList.remove('active'));
+      if (window.currentActiveBtn && container.contains(window.currentActiveBtn)) {
+        window.currentActiveBtn.classList.add('active');
+      } else {
+        buttons[0].classList.add('active');
+        window.currentActiveBtn = buttons[0];
+      }
+    }
+  }, 100); // يتحقق 10 مرات في الثانية لضمان عدم تداخل main.js
+
+  // تتبع الضغطات لتحديد الزر النشط
+  document.body.addEventListener('click', function(e) {
+    const pill = e.target.closest('.category-pill');
+    if (pill) {
+      window.currentActiveBtn = pill;
+      document.querySelectorAll('.category-pill').forEach(b => b.classList.remove('active'));
+      pill.classList.add('active');
     }
   });
 
@@ -843,58 +863,5 @@
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
-  <!-- 🛠️ إصلاح إجباري لألوان أزرار التصنيفات (لضمان بقاء زر واحد فقط نشط) -->
-<style>
-  /* إجبار جميع الأزرار على أن تكون رمادية/شفافة */
-  .category-pill { 
-    background: rgba(255, 255, 255, 0.7) !important; 
-    color: #64748B !important; 
-    box-shadow: none !important; 
-    border-color: #E2E8F0 !important; 
-  }
-  .dark .category-pill { 
-    background: rgba(30, 41, 59, 0.7) !important; 
-    color: #94A3B8 !important; 
-    border-color: #334155 !important; 
-  }
-  
-  /* إجبار الزر النشط فقط على أن يكون أزرق */
-  .category-pill.active { 
-    background: #1D4ED8 !important; 
-    color: #fff !important; 
-    box-shadow: 0 4px 10px rgba(29,78,216,0.3) !important; 
-    border-color: transparent !important; 
-  }
-</style>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // 1. إزالة اللون الأزرق من جميع الأزرار عند تحميل الصفحة
-    setTimeout(() => {
-      const pills = document.querySelectorAll('.category-pill');
-      pills.forEach(p => p.classList.remove('active'));
-      // تلوين زر "الكل" فقط بشكل افتراضي
-      if (pills.length > 0) {
-        // البحث عن زر "الكل"
-        let allBtn = Array.from(pills).find(p => p.innerText.includes('الكل'));
-        if (allBtn) {
-          allBtn.classList.add('active');
-        } else {
-          pills[0].classList.add('active');
-        }
-      }
-    }, 1000); // ننتظر ثانية لكي ينتهي main.js من التحميل
-
-    // 2. عند الضغط على أي زر، نزيل اللون من الجميع ونضعه على الزر المضغوط فقط
-    document.body.addEventListener('click', function(e) {
-      const pill = e.target.closest('.category-pill');
-      if (pill) {
-        document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-      }
-    });
-  });
-</script>
-<!-- ========================================== -->
 </body>
-          </html>
+  </html>
