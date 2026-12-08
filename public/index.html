@@ -843,5 +843,58 @@
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
+  <!-- 🛠️ إصلاح إجباري لألوان أزرار التصنيفات (لضمان بقاء زر واحد فقط نشط) -->
+<style>
+  /* إجبار جميع الأزرار على أن تكون رمادية/شفافة */
+  .category-pill { 
+    background: rgba(255, 255, 255, 0.7) !important; 
+    color: #64748B !important; 
+    box-shadow: none !important; 
+    border-color: #E2E8F0 !important; 
+  }
+  .dark .category-pill { 
+    background: rgba(30, 41, 59, 0.7) !important; 
+    color: #94A3B8 !important; 
+    border-color: #334155 !important; 
+  }
+  
+  /* إجبار الزر النشط فقط على أن يكون أزرق */
+  .category-pill.active { 
+    background: #1D4ED8 !important; 
+    color: #fff !important; 
+    box-shadow: 0 4px 10px rgba(29,78,216,0.3) !important; 
+    border-color: transparent !important; 
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. إزالة اللون الأزرق من جميع الأزرار عند تحميل الصفحة
+    setTimeout(() => {
+      const pills = document.querySelectorAll('.category-pill');
+      pills.forEach(p => p.classList.remove('active'));
+      // تلوين زر "الكل" فقط بشكل افتراضي
+      if (pills.length > 0) {
+        // البحث عن زر "الكل"
+        let allBtn = Array.from(pills).find(p => p.innerText.includes('الكل'));
+        if (allBtn) {
+          allBtn.classList.add('active');
+        } else {
+          pills[0].classList.add('active');
+        }
+      }
+    }, 1000); // ننتظر ثانية لكي ينتهي main.js من التحميل
+
+    // 2. عند الضغط على أي زر، نزيل اللون من الجميع ونضعه على الزر المضغوط فقط
+    document.body.addEventListener('click', function(e) {
+      const pill = e.target.closest('.category-pill');
+      if (pill) {
+        document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+      }
+    });
+  });
+</script>
+<!-- ========================================== -->
 </body>
           </html>
