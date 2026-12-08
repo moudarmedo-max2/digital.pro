@@ -36,39 +36,13 @@
   .swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .swiper-button-next, .swiper-button-prev { color: #fff !important; background: rgba(29, 78, 216, 0.7); padding: 15px; border-radius: 50%; width: 30px !important; height: 30px !important; }
   .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px !important; font-weight: bold; }
-  
-  /* 🛑 تصميم الأزرار: صغيرة، بيضاء، وزر واحد فقط أزرق */
-  .category-pill { 
-    padding: 4px 12px !important; 
-    border-radius: 9999px !important;
-    font-size: 11px !important; 
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    transition: all 0.2s ease !important;
-    white-space: nowrap !important;
-    border: 1px solid #cbd5e1 !important;
-    background-color: #ffffff !important;
-    color: #64748B !important;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-  }
-  .dark .category-pill { 
-    border: 1px solid #334155 !important; 
-    background-color: #1e293b !important; 
-    color: #94A3B8 !important; 
-  }
-  .category-pill.active { 
-    background-color: #1D4ED8 !important; 
-    color: #ffffff !important; 
-    border-color: #1D4ED8 !important; 
-    box-shadow: 0 2px 4px rgba(29,78,216,0.3) !important;
-  }
-  .category-pill i {
-    font-size: 10px !important;
-  }
-  
+  .category-pill { padding: 6px 16px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; border: 1px solid transparent; }
+  .category-pill.active { background: #1D4ED8; color: #fff; box-shadow: 0 4px 10px rgba(29,78,216,0.3); }
+  .category-pill:not(.active) { background: rgba(255,255,255,0.7); color: #64748B; border-color: #E2E8F0; }
+  .dark .category-pill:not(.active) { background: rgba(30, 41, 59, 0.7); color: #94A3B8; border-color: #334155; }
+  .category-pill:not(.active):hover { background: #fff; color: #1D4ED8; }
+  .dark .category-pill:not(.active):hover { background: #1E293B; color: #fff; }
+
   /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
   img { background-color: #e2e8f0; border-radius: 8px; transition: opacity 0.3s ease; }
   .dark img { background-color: #1e293b; }
@@ -76,19 +50,23 @@
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
-<!-- 🌌 شاشة التحميل الملكية 🌌 -->
+<!-- 🌌 شاشة التحميل الملكية (شريط تقدم ونص أمان) 🌌 -->
 <style>
   #legendPreloader { position: fixed; inset: 0; background: #050505; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s; opacity: 1; visibility: visible; overflow: hidden; font-family: 'Almarai', sans-serif; }
   #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
   .stars-bg { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(2px 2px at 90px 40px, #D4AF37, rgba(0,0,0,0)), radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 160px 120px, #fff, rgba(0,0,0,0)); background-size: 200px 200px; animation: twinkleStars 4s infinite linear; opacity: 0.3; }
   @keyframes twinkleStars { 0% { background-position: 0 0; } 100% { background-position: 200px 200px; } }
+  
   .royal-progress-container { width: 260px; height: 6px; background: rgba(212, 175, 55, 0.15); border-radius: 10px; margin-bottom: 25px; position: relative; overflow: hidden; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); border: 1px solid rgba(212, 175, 55, 0.3); }
   .royal-progress-bar { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: linear-gradient(90deg, #D4AF37, #FFDF00, #D4AF37); border-radius: 10px; animation: loadProgress 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; box-shadow: 0 0 10px #D4AF37; }
   @keyframes loadProgress { 0% { width: 0%; } 50% { width: 70%; } 100% { width: 100%; } }
+
   .legend-text { font-size: 26px; font-weight: 900; letter-spacing: 3px; color: #fff; text-transform: uppercase; background: linear-gradient(90deg, #888, #fff, #D4AF37, #fff, #888); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shineGold 3s linear infinite; margin-bottom: 15px; }
   @keyframes shineGold { to { background-position: 200% center; } }
+  
   .royal-secure-text { display: flex; align-items: center; gap: 8px; color: #D4AF37; font-size: 14px; font-weight: bold; margin-bottom: 30px; background: rgba(212, 175, 55, 0.1); padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 0 15px rgba(212, 175, 55, 0.1); }
   .royal-secure-text i { font-size: 16px; }
+  
   .brand-icons { display: flex; gap: 25px; color: #475569; font-size: 24px; animation: fadeIn 2s ease; }
   .brand-icons i { transition: all 0.3s ease; }
   .brand-icons i:hover { color: #D4AF37; transform: translateY(-5px) scale(1.1); text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
@@ -99,11 +77,19 @@
   <div class="stars-bg"></div>
   <div class="royal-progress-container"><div class="royal-progress-bar"></div></div>
   <div class="legend-text">Digital Pro</div>
+  
   <div class="royal-secure-text">
-    <i class="fa-solid fa-shield-halved"></i> تجربة تسوق استثنائية بأعلى معايير الأمان
+    <i class="fa-solid fa-shield-halved"></i>
+    تجربة تسوق استثنائية بأعلى معايير الأمان
   </div>
+  
   <div class="brand-icons">
-    <i class="fa-solid fa-laptop" title="لابتوبات"></i><i class="fa-solid fa-desktop" title="كمبيوترات وشاشات"></i><i class="fa-solid fa-mobile-screen" title="هواتف وأجهزة لوحية"></i><i class="fa-solid fa-glasses" title="نظارات وأجهزة VR"></i><i class="fa-solid fa-headphones" title="سماعات وصوتيات"></i><i class="fa-solid fa-gamepad" title="أجهزة ألعاب"></i>
+    <i class="fa-solid fa-laptop" title="لابتوبات"></i>
+    <i class="fa-solid fa-desktop" title="كمبيوترات وشاشات"></i>
+    <i class="fa-solid fa-mobile-screen" title="هواتف وأجهزة لوحية"></i>
+    <i class="fa-solid fa-glasses" title="نظارات وأجهزة VR"></i>
+    <i class="fa-solid fa-headphones" title="سماعات وصوتيات"></i>
+    <i class="fa-solid fa-gamepad" title="أجهزة ألعاب"></i>
   </div>
 </div>
 
@@ -128,6 +114,7 @@
         <a href="#calc" class="hover:text-brand dark:hover:text-blue-400 transition-colors">حاسبة الأقساط</a>
         <a href="#contact" class="hover:text-brand dark:hover:text-blue-400 transition-colors">تواصل معنا</a>
       </div>
+      
       <div class="relative">
         <button id="notifToggleBtn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform relative">
           <i class="fa-solid fa-bell text-sm"></i>
@@ -143,6 +130,7 @@
           </div>
         </div>
       </div>
+
       <button id="theme-toggle" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform">
         <i class="fa-solid fa-moon dark:hidden text-sm"></i>
         <i class="fa-solid fa-sun hidden dark:inline text-sm"></i>
@@ -364,21 +352,26 @@
     <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
     <p class="text-xs font-bold text-brand mb-2" id="usdtProductName">اسم المنتج</p>
     <p class="text-xs text-red-500 font-bold mb-3">يُرجى التحويل عبر شبكة TRC20 فقط</p>
+    
     <div class="bg-blue-50 dark:bg-slate-900 rounded-lg p-2 mb-3 border border-blue-200 dark:border-slate-700">
       <span id="usdtAmountLabel" class="text-[10px] text-slate-500 block">المبلغ المطلوب:</span>
       <strong id="usdtAmountDisplay" class="text-xl font-extrabold text-brand dark:text-blue-400" dir="ltr">$0</strong>
     </div>
+    
     <div class="flex justify-center mb-3"><div id="qrcode" class="bg-white p-2 rounded-lg shadow-sm"></div></div>
+    
     <div class="mb-3">
       <div class="flex items-center bg-slate-100 dark:bg-slate-900 rounded-md p-2 border border-slate-200 dark:border-slate-600">
         <input type="text" id="walletAddressInput" value="TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV" readonly class="w-full bg-transparent text-xs text-slate-800 dark:text-slate-200 font-mono focus:outline-none" dir="ltr">
         <button type="button" onclick="copyWalletAddress()" class="text-brand dark:text-blue-400 ml-2"><i class="fa-solid fa-copy"></i></button>
       </div>
     </div>
+    
     <div class="mb-4 text-right">
       <label class="text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1 block">رقم المعاملة (TXID) بعد التحويل:</label>
       <input type="text" id="usdtTxidInput" placeholder="الصق رقم المعاملة هنا..." class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr">
     </div>
+    
     <button onclick="submitUsdtOrder()" id="usdtSubmitBtn" class="w-full bg-green-600 text-white font-bold text-sm py-2 rounded-md shadow-sm hover:bg-green-700 transition-colors mb-2">لقد قمت بالتحويل - تأكيد الطلب</button>
     <button onclick="closeUsdtModal()" class="w-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs py-1.5 rounded-md hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">إلغاء</button>
   </div>
@@ -426,7 +419,18 @@
     }
   }, 1600); 
 
-  // 2. تحسين الصور
+  // 🚀 2. تسريع الصور الخارق
+  const originalSetAttribute = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function(name, value) {
+    if (name === 'src' && typeof value === 'string' && value.includes('res.cloudinary.com') && value.includes('/upload/')) {
+      if (!value.includes('f_auto') && !value.includes('q_auto')) {
+        let size = this.closest('.swiper') || this.closest('.banner') ? 'w_800' : 'w_400';
+        value = value.replace('/upload/', `/upload/${size},f_auto,q_auto:eco,c_limit/`);
+      }
+    }
+    return originalSetAttribute.call(this, name, value);
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     const imgObserver = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
@@ -450,36 +454,15 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 3. إصلاح ألوان الأزرار (زر واحد فقط أزرق والباقي أبيض)
-  const forceCategoryColors = () => {
-    const buttons = document.querySelectorAll('.category-pill');
-    if (buttons.length > 0) {
-      let activeCount = 0;
-      buttons.forEach(btn => {
-        if (btn.classList.contains('active')) activeCount++;
-      });
-
-      if (activeCount > 1 || activeCount === 0) {
-        buttons.forEach((btn, index) => {
-          if (index === 0) {
-            btn.classList.add('active');
-          } else {
-            btn.classList.remove('active');
-          }
-        });
-      }
+  // 🛠️ 3. تصحيح لون أزرار التصنيفات (لضمان بقاء زر واحد فقط نشط)
+  document.addEventListener('click', function(e) {
+    const categoryBtn = e.target.closest('.category-pill');
+    if (categoryBtn) {
+      // إزالة اللون الأزرق من جميع الأزرار
+      document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active'));
+      // إضافة اللون الأزرق للزر الذي تم النقر عليه فقط
+      categoryBtn.classList.add('active');
     }
-  };
-
-  document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(forceCategoryColors, 500);
-    setTimeout(forceCategoryColors, 1500);
-    setTimeout(forceCategoryColors, 3000);
-
-    const observer = new MutationObserver(() => {
-      forceCategoryColors();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
   });
 
   // 4. اعتراض submitOrder للـ USDT
@@ -492,10 +475,12 @@
       
       if (paymentMethod === 'usdt') {
         const down = document.getElementById('custDown').value || 0;
+        
         if (Number(down) <= 0) {
             alert('عذراً، سعر المنتج غير محدد. يرجى التواصل مع الإدارة.');
             return;
         }
+
         document.getElementById('modal').classList.add('hidden');
         document.getElementById('modal').classList.remove('flex');
         document.getElementById('usdtPaymentModal').classList.remove('hidden');
@@ -503,8 +488,10 @@
         
         const isDelivery = document.getElementById('custDelivery').checked;
         const total = Number(down) + (isDelivery ? 2 : 0);
+        
         const productName = document.getElementById('modalTitle').innerText.replace('طلب ', '').trim();
         document.getElementById('usdtProductName').innerText = productName;
+
         document.getElementById('usdtAmountDisplay').innerText = total + ' USDT';
         
         if (isDelivery) {
@@ -637,8 +624,19 @@
     observer3D.observe(document.body, { childList: true, subtree: true });
   });
 
-  // 8. الإشعارات والتثبيت
+  // 8. الصوت، النجوم، التثبيت، الاحتفال، الإشعارات
   document.addEventListener('DOMContentLoaded', function() {
+    let audioCtx;
+    document.body.addEventListener('click', function(e) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
+      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+      osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+    });
+
     window.addEventListener('load', function() {
       if (!localStorage.getItem('hasSeenWaRoyal')) {
         setTimeout(function() { document.getElementById('royalWhatsappModal').style.display = 'flex'; localStorage.setItem('hasSeenWaRoyal', 'true'); }, 1500); 
@@ -692,6 +690,19 @@
     });
     if(successModal) observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
 
+    let lastSparkleTime = 0;
+    function createSparkle(x, y) {
+      const now = Date.now(); if (now - lastSparkleTime < 40) return; lastSparkleTime = now;
+      const sparkle = document.createElement('div'); sparkle.innerHTML = '✦';
+      sparkle.style.position = 'fixed'; sparkle.style.left = x + 'px'; sparkle.style.top = y + 'px'; sparkle.style.color = '#D4AF37'; sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
+      sparkle.style.pointerEvents = 'none'; sparkle.style.zIndex = '999999'; sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out'; sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`;
+      document.body.appendChild(sparkle);
+      requestAnimationFrame(() => { sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`; sparkle.style.opacity = '0'; });
+      setTimeout(() => { sparkle.remove(); }, 800);
+    }
+    document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
+    document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+
     window.updateNotifUI(); 
     document.getElementById('notifToggleBtn').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -709,7 +720,11 @@
   // 9. الدوال العامة للإشعارات والتتبع
   window.addNotification = function(title, orderId) {
     let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
-    if (notifs.some(n => n.orderId === orderId)) return; 
+    
+    if (notifs.some(n => n.orderId === orderId)) {
+        return; 
+    }
+    
     notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false });
     localStorage.setItem('userNotifications', JSON.stringify(notifs));
     window.updateNotifUI();
@@ -719,11 +734,13 @@
     const notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
     const list = document.getElementById('notifList');
     const badge = document.getElementById('notifBadge');
+    
     if (notifs.length === 0) {
       if(list) list.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">لا توجد إشعارات جديدة</p>';
       if(badge) badge.classList.add('hidden');
       return;
     }
+
     if(badge) badge.classList.remove('hidden');
     if(list) {
       list.innerHTML = notifs.map((n, index) => `
@@ -759,15 +776,20 @@
     const id = document.getElementById('trackOrderIdInput').value.trim();
     const resultDiv = document.getElementById('trackingResult');
     const btn = document.getElementById('trackBtn');
+
     if (!id) return alert('يرجى إدخال رقم الطلب');
+
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
     btn.disabled = true;
+
     try {
       const res = await fetch(`/api/track/${id}`);
       const data = await res.json();
+
       if (res.ok) {
         let statusText = '';
         let statusColor = '';
+        
         switch(data.status) {
           case 'pending': statusText = 'قيد المعالجة (حوالة)'; statusColor = 'text-yellow-500'; break;
           case 'pending_verification': statusText = 'قيد التحقق (USDT)'; statusColor = 'text-orange-500'; break;
@@ -775,9 +797,12 @@
           case 'shipped': statusText = 'قيد التوصيل'; statusColor = 'text-blue-500'; break;
           default: statusText = data.status; statusColor = 'text-slate-500';
         }
+
         let waLink = "https://wa.me/963999999999"; 
         const waBtn = document.getElementById('whatsappBtn');
-        if(waBtn && waBtn.href && waBtn.href.includes('wa.me/')) { waLink = waBtn.href.split('?')[0]; }
+        if(waBtn && waBtn.href && waBtn.href.includes('wa.me/')) {
+            waLink = waBtn.href.split('?')[0];
+        }
 
         resultDiv.innerHTML = `
           <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
@@ -796,6 +821,7 @@
             <span class="text-xs text-slate-500 font-bold">الحالة:</span>
             <strong class="text-sm ${statusColor}">${statusText}</strong>
           </div>
+          
           <a href="${waLink}?text=${encodeURIComponent('مرحباً، أود تتبع حالة طلبي رقم: ' + data.id)}" target="_blank" class="mt-3 w-full bg-[#25D366] text-white font-bold text-xs py-2 rounded-md flex items-center justify-center gap-1 hover:bg-[#20ba59] transition-colors">
             <i class="fa-brands fa-whatsapp text-base"></i> تواصل معنا عبر واتساب
           </a>
