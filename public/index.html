@@ -46,11 +46,18 @@
   /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
   img { background-color: #e2e8f0; border-radius: 8px; transition: opacity 0.3s ease; }
   .dark img { background-color: #1e293b; }
+
+  /* توهج زر الدعم */
+  @keyframes pulse-glow {
+    0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 0 0 20px rgba(29, 78, 216, 0.2); }
+    50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(29, 78, 216, 0.5); }
+    100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 0 0 20px rgba(29, 78, 216, 0.2); }
+  }
 </style>
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
 
-<!-- 🌌 شاشة التحميل الملكية (شريط تقدم ونص أمان) 🌌 -->
+<!-- 🌌 شاشة التحميل الملكية 🌌 -->
 <style>
   #legendPreloader { position: fixed; inset: 0; background: #050505; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease, visibility 0.5s; opacity: 1; visibility: visible; overflow: hidden; font-family: 'Almarai', sans-serif; }
   #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
@@ -230,9 +237,25 @@
   </div>
 </footer>
 
-<a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="fixed bottom-[120px] left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="قناة الواتساب"><i class="fa-brands fa-whatsapp"></i></a>
-<a href="https://t.me/DigitalProSupportSyria" target="_blank" class="fixed bottom-[68px] left-3 bg-[#0088cc] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50" title="تواصل تلجرام"><i class="fa-brands fa-telegram"></i></a>
-<a id="whatsappBtn" href="#" target="_blank" class="fixed bottom-4 left-3 bg-[#25D366] text-white w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-lg hover:scale-110 transition-transform z-50"><i class="fa-brands fa-whatsapp"></i></a>
+<!-- 🟢 الأزرار العائمة اليسرى (واتساب وتلجرام مرتبة فوق بعضها) -->
+<div class="fixed bottom-6 left-4 flex flex-col gap-3 z-50">
+  <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="bg-[#25D366] text-white w-11 h-11 rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-transform" title="قناة الواتساب">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <a href="https://t.me/DigitalProSupportSyria" target="_blank" class="bg-[#0088cc] text-white w-11 h-11 rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-transform" title="تواصل تلجرام">
+    <i class="fa-brands fa-telegram"></i>
+  </a>
+  <a id="whatsappBtn" href="#" target="_blank" class="bg-[#25D366] text-white w-11 h-11 rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-transform" title="واتساب الدعم">
+    <i class="fa-solid fa-headset"></i>
+  </a>
+</div>
+
+<!-- 🔵 أيقونة الدعم الفني (يمين - توهج) -->
+<div class="fixed bottom-6 right-4 z-50">
+  <a href="/support.html" class="glowing-support-btn" title="مركز الدعم الفني" style="position: relative; width: 55px; height: 55px; background: linear-gradient(135deg, #0A192F, #1D4ED8); border: 2px solid #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 24px; cursor: pointer; box-shadow: 0 0 15px rgba(212, 175, 55, 0.4), 0 0 30px rgba(29, 78, 216, 0.3); text-decoration: none; animation: pulse-glow 2s infinite;">
+    <i class="fa-solid fa-headset"></i>
+  </a>
+</div>
 
 <div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xl relative shadow-2xl border border-white dark:border-slate-700 max-h-[92vh] overflow-y-auto">
@@ -454,13 +477,11 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 🛠️ 3. تصحيح لون أزرار التصنيفات (لضمان بقاء زر واحد فقط نشط)
+  // 🛠️ 3. تصحيح لون أزرار التصنيفات
   document.addEventListener('click', function(e) {
     const categoryBtn = e.target.closest('.category-pill');
     if (categoryBtn) {
-      // إزالة اللون الأزرق من جميع الأزرار
       document.querySelectorAll('.category-pill').forEach(btn => btn.classList.remove('active'));
-      // إضافة اللون الأزرق للزر الذي تم النقر عليه فقط
       categoryBtn.classList.add('active');
     }
   });
@@ -843,315 +864,5 @@
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
-<!-- 💎 نظام المحادثة الاحترافي (المستوى العالمي) 💎 -->
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-  /* زر فتح المحادثة */
-  .lux-chat-btn {
-    position: fixed; bottom: 20px; right: 20px; width: 52px; height: 52px;
-    background: #1D4ED8; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 22px; cursor: pointer; z-index: 99999;
-    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3); transition: transform 0.3s ease;
-  }
-  .lux-chat-btn:hover { transform: scale(1.05); }
-
-  /* النافذة (احترافية ومصغرة) */
-  .lux-chat-window {
-    position: fixed; bottom: 85px; right: 20px; width: 340px; height: 520px;
-    background: #ffffff; border-radius: 12px; z-index: 99999; display: none;
-    flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-    font-family: 'Cairo', sans-serif; overflow: hidden; border: 1px solid #E2E8F0;
-    /* هذا الكود يمنع لوحة المفاتيح من تغطية الشاشة */
-    max-height: calc(100dvh - 100px);
-    transition: height 0.2s ease;
-  }
-
-  /* تعديل النافذة على الهاتف لتصبح درج سفلي أنيق */
-  @media (max-width: 500px) {
-    .lux-chat-window {
-      width: 100%; right: 0; bottom: 0; height: 80dvh; /* ارتفاع ديناميكي */
-      border-radius: 20px 20px 0 0; border-bottom: none;
-    }
-    .lux-chat-btn { bottom: 15px; right: 15px; }
-  }
-
-  /* رأس النافذة */
-  .lux-header {
-    background: #0F172A; padding: 16px; display: flex; justify-content: space-between; align-items: center;
-  }
-  .lux-header h3 { color: #fff; margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .lux-header .status { color: #10B981; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
-  .lux-header .status::before { content: ''; width: 6px; height: 6px; background: #10B981; border-radius: 50%; animation: blink 2s infinite; }
-  @keyframes blink { 50% { opacity: 0.3; } }
-  .lux-close { color: #94A3B8; cursor: pointer; font-size: 20px; transition: color 0.2s; }
-  .lux-close:hover { color: #fff; }
-
-  /* منطقة المحادثة */
-  .lux-body { flex: 1; padding: 15px; overflow-y: auto; background: #F8FAFC; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
-  .lux-body::-webkit-scrollbar { width: 4px; }
-  .lux-body::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
-
-  /* قائمة الخيارات (احترافية جداً ومقسمة) */
-  .lux-menu-title { color: #94A3B8; font-size: 12px; font-weight: 700; margin: 10px 0 5px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .lux-menu-list { display: flex; flex-direction: column; background: #fff; border-radius: 12px; border: 1px solid #E2E8F0; overflow: hidden; }
-  .lux-menu-item {
-    display: flex; align-items: center; padding: 14px 16px; gap: 12px; cursor: pointer;
-    border-bottom: 1px solid #F1F5F9; transition: background 0.2s;
-  }
-  .lux-menu-item:last-child { border-bottom: none; }
-  .lux-menu-item:hover { background: #F8FAFC; }
-  .lux-menu-icon { width: 32px; height: 32px; border-radius: 8px; background: #F0F4F8; color: #1D4ED8; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
-  .lux-menu-text { flex: 1; color: #1E293B; font-size: 14px; font-weight: 600; }
-  .lux-menu-arrow { color: #CBD5E1; font-size: 12px; }
-
-  /* فقاعات الرسائل */
-  .lux-msg-row { display: flex; width: 100%; animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-  .lux-msg-user { justify-content: flex-end; }
-  .lux-msg-admin { justify-content: flex-start; }
-  .lux-msg-bubble {
-    max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6;
-    font-weight: 600; position: relative; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
-  }
-  .lux-msg-user .lux-msg-bubble { background: #1D4ED8; color: #fff; border-bottom-right-radius: 2px; }
-  .lux-msg-admin .lux-msg-bubble { background: #fff; color: #1E293B; border: 1px solid #E2E8F0; border-bottom-left-radius: 2px; }
-  .lux-msg-time { font-size: 9px; font-weight: 600; margin-top: 4px; display: block; }
-  .lux-msg-user .lux-msg-time { color: #BFDBFE; text-align: left; }
-  .lux-msg-admin .lux-msg-time { color: #94A3B8; text-align: right; }
-
-  /* منطقة الإدخال */
-  .lux-footer { padding: 12px; background: #fff; border-top: 1px solid #E2E8F0; display: flex; gap: 8px; align-items: center; }
-  .lux-footer input {
-    flex: 1; background: #F1F5F9; border: 1px solid transparent; color: #1E293B;
-    padding: 12px 16px; border-radius: 24px; outline: none; font-size: 13px; font-family: 'Cairo', sans-serif;
-    font-weight: 600; transition: all 0.2s;
-  }
-  .lux-footer input:focus { border-color: #1D4ED8; background: #fff; }
-  .lux-footer button {
-    background: #1D4ED8; color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: transform 0.2s; flex-shrink: 0;
-  }
-  .lux-footer button:hover { transform: scale(1.05); }
-</style>
-
-<div class="lux-chat-btn" onclick="toggleLuxChat()">
-  <i class="fa-solid fa-comment-dots"></i>
-</div>
-
-<div id="luxChatWindow" class="lux-chat-window">
-  <div class="lux-header">
-    <div>
-      <h3>الدعم الفني</h3>
-      <div class="status">متصل الآن</div>
-    </div>
-    <i class="fa-solid fa-xmark lux-close" onclick="toggleLuxChat()"></i>
-  </div>
-
-  <div class="lux-body" id="luxChatBody">
-    <!-- شاشة البداية -->
-    <div id="luxStartScreen">
-      <div style="text-align: center; padding: 20px 0;">
-        <div style="width: 56px; height: 56px; background: #F0F4F8; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; color: #1D4ED8; font-size: 24px;">
-          <i class="fa-solid fa-headset"></i>
-        </div>
-        <h2 style="color: #0F172A; font-size: 18px; font-weight: 800; margin: 0 0 5px;">أهلاً بك في Digital Pro</h2>
-        <p style="color: #64748B; font-size: 13px; font-weight: 600; margin: 0;">اختر الخدمة التي تناسبك للبدء</p>
-      </div>
-
-      <div class="lux-menu-title">الألعاب والحسابات</div>
-      <div class="lux-menu-list">
-        <div class="lux-menu-item" onclick="startLuxChat('أريد شراء حساب لعبة')">
-          <div class="lux-menu-icon"><i class="fa-solid fa-cart-shopping"></i></div>
-          <div class="lux-menu-text">شراء حساب لعبة</div>
-          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
-        </div>
-        <div class="lux-menu-item" onclick="startLuxChat('أريد بيع حساب لعبة')">
-          <div class="lux-menu-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
-          <div class="lux-menu-text">بيع حساب لعبة</div>
-          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
-        </div>
-        <div class="lux-menu-item" onclick="startLuxChat('أريد شحن ألعاب')">
-          <div class="lux-menu-icon"><i class="fa-solid fa-gamepad"></i></div>
-          <div class="lux-menu-text">شحن ألعاب</div>
-          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
-        </div>
-      </div>
-
-      <div class="lux-menu-title">الخدمات الرقمية</div>
-      <div class="lux-menu-list">
-        <div class="lux-menu-item" onclick="startLuxChat('أريد برمجة موقع VIP')">
-          <div class="lux-menu-icon"><i class="fa-solid fa-code"></i></div>
-          <div class="lux-menu-text">برمجة موقع VIP</div>
-          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
-        </div>
-        <div class="lux-menu-item" onclick="startLuxChat('أبحث عن جهاز غير متوفر')">
-          <div class="lux-menu-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-          <div class="lux-menu-text">طلب جهاز غير متوفر</div>
-          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
-        </div>
-      </div>
-      
-      <div class="lux-menu-title">أخرى</div>
-      <div class="lux-menu-list" style="margin-bottom: 20px;">
-        <div class="lux-menu-item" onclick="startLuxChat('استفسار آخر')">
-          <div class="lux-menu-icon"><i class="fa-solid fa-circle-question"></i></div>
-          <div class="lux-menu-text">استفسار عام</div>
-          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="lux-footer" id="luxChatFooter" style="display: none;">
-    <input type="text" id="luxChatInput" placeholder="اكتب رسالتك هنا..." onkeypress="handleLuxEnter(event)">
-    <button onclick="sendLuxMessage()"><i class="fa-solid fa-paper-plane"></i></button>
-  </div>
-</div>
-
-<script>
-  // --- الأصوات الاحترافية ---
-  function playLuxSound(type) {
-    try {
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
-      osc.connect(gainNode); gainNode.connect(audioCtx.destination);
-      if (type === 'send') { osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1); } 
-      else { osc.type = 'triangle'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(500, audioCtx.currentTime + 0.15); }
-      gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
-    } catch(e) {}
-  }
-
-  // --- إدارة المحادثة ---
-  let luxChatId = localStorage.getItem('luxChatId') || null;
-  let isLuxSending = false;
-  let lastLuxMsgCount = 0;
-
-  // 🛠️ كود حل مشكلة لوحة المفاتيح في الهواتف
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-      const win = document.getElementById('luxChatWindow');
-      if (win.style.display === 'flex' && window.innerWidth <= 500) {
-        // تقليص ارتفاع النافذة لتناسب لوحة المفاتيح المفتوحة
-        win.style.height = `${window.visualViewport.height - 10}px`; 
-      }
-    });
-  }
-
-  function toggleLuxChat() {
-    const win = document.getElementById('luxChatWindow');
-    const isHidden = win.style.display === 'none' || win.style.display === '';
-    win.style.display = isHidden ? 'flex' : 'none';
-    
-    // إعادة ضبط الارتفاع عند الإغلاق
-    if (!isHidden && window.innerWidth <= 500) {
-      win.style.height = '80dvh';
-    }
-
-    if (isHidden) {
-      if (!luxChatId) {
-        document.getElementById('luxStartScreen').style.display = 'block';
-        document.getElementById('luxChatFooter').style.display = 'none';
-        document.getElementById('luxChatBody').innerHTML = '';
-        document.getElementById('luxChatBody').appendChild(document.getElementById('luxStartScreen'));
-      } else {
-        document.getElementById('luxStartScreen').style.display = 'none';
-        document.getElementById('luxChatFooter').style.display = 'flex';
-        document.getElementById('luxChatBody').innerHTML = ''; 
-        lastLuxMsgCount = 0;
-        fetchLuxMessages();
-      }
-    }
-  }
-
-  function startLuxChat(topic) {
-    luxChatId = 'CHAT-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
-    localStorage.setItem('luxChatId', luxChatId);
-    document.getElementById('luxStartScreen').style.display = 'none';
-    document.getElementById('luxChatFooter').style.display = 'flex';
-    document.getElementById('luxChatBody').innerHTML = '';
-    lastLuxMsgCount = 0;
-    
-    appendLuxMessage(topic, 'user');
-    sendLuxMessageToServer(topic, true);
-  }
-
-  function handleLuxEnter(e) { if (e.key === 'Enter') sendLuxMessage(); }
-
-  async function sendLuxMessage() {
-    const input = document.getElementById('luxChatInput'); 
-    const text = input.value.trim();
-    if (!text || !luxChatId || isLuxSending) return;
-    
-    isLuxSending = true;
-    input.value = ''; 
-    playLuxSound('send');
-    
-    appendLuxMessage(text, 'user');
-    await sendLuxMessageToServer(text, false);
-    
-    setTimeout(() => { isLuxSending = false; }, 1500);
-  }
-
-  async function sendLuxMessageToServer(text, isFirst) {
-    try {
-      await fetch('/api/chat/send', { 
-        method: 'POST', 
-        headers: { 'Content-Type': 'application/json' }, 
-        body: JSON.stringify({ chatId: luxChatId, text, sender: 'user' }) 
-      });
-      if (isFirst) setTimeout(fetchLuxMessages, 500);
-    } catch (e) {}
-  }
-
-  function appendLuxMessage(text, sender, timeString) {
-    const body = document.getElementById('luxChatBody');
-    const row = document.createElement('div');
-    row.className = `lux-msg-row ${sender === 'user' ? 'lux-msg-user' : 'lux-msg-admin'}`;
-    
-    const bubble = document.createElement('div');
-    bubble.className = 'lux-msg-bubble';
-    
-    const time = timeString || new Date().toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'});
-    bubble.innerHTML = `${text} <span class="lux-msg-time">${time}</span>`;
-    
-    row.appendChild(bubble);
-    body.appendChild(row);
-    body.scrollTop = body.scrollHeight;
-  }
-
-  async function fetchLuxMessages() {
-    if (!luxChatId || isLuxSending) return;
-    try {
-      const res = await fetch(`/api/chat/messages/${luxChatId}`);
-      const messages = await res.json();
-      
-      if (messages.length > lastLuxMsgCount) {
-        if (lastLuxMsgCount === 0 && messages.length > 0) {
-          document.getElementById('luxChatBody').innerHTML = '';
-        }
-
-        for (let i = lastLuxMsgCount; i < messages.length; i++) {
-          const msg = messages[i];
-          if (msg.sender === 'user' && isLuxSending) continue;
-          appendLuxMessage(msg.text, msg.sender, new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'}));
-        }
-        
-        if (lastLuxMsgCount > 0 && messages[messages.length - 1].sender === 'admin') {
-            playLuxSound('receive');
-        }
-        lastLuxMsgCount = messages.length;
-      }
-    } catch (e) {}
-  }
-  
-  setInterval(() => { 
-    if (luxChatId && document.getElementById('luxChatWindow').style.display === 'flex') fetchLuxMessages(); 
-  }, 3000);
-</script>
-</script>
-  <a href="/support.html" class="glowing-support-btn" title="مركز الدعم الفني" style="position: fixed; bottom: 25px; right: 25px; width: 55px; height: 55px; background: linear-gradient(135deg, #0A192F, #1D4ED8); border: 2px solid #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 24px; cursor: pointer; z-index: 99999; box-shadow: 0 0 15px rgba(212, 175, 55, 0.4), 0 0 30px rgba(29, 78, 216, 0.3); text-decoration: none;">
-  <i class="fa-solid fa-headset"></i>
-  </a>
 </body>
-  </html>
+                                                                                                                </html>
