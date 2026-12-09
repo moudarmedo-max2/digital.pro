@@ -2,16 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لوحة الإدارة | Digital pro</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>
-  tailwind.config = {
-    theme: { extend: { colors: { royal: '#0A192F', brand: '#1D4ED8' }, fontFamily: { almarai: ['Almarai', 'sans-serif'] } } }
-  }
-</script>
+<script> tailwind.config = { theme: { extend: { colors: { royal: '#0A192F', brand: '#1D4ED8' }, fontFamily: { almarai: ['Almarai', 'sans-serif'] } } } } </script>
 <style> body { font-family: 'Almarai', sans-serif; background-color: #F8FAFC; overflow-x: hidden; } </style>
 </head>
 <body>
@@ -55,24 +51,6 @@
     </header>
 
     <div class="p-3 md:p-5 h-full">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden group">
-          <div class="absolute right-0 top-0 w-1 h-full bg-brand"></div>
-          <div class="w-10 h-10 bg-blue-50 text-brand text-sm rounded-lg flex items-center justify-center"><i class="fa-solid fa-box-open"></i></div>
-          <div><p class="text-slate-400 font-bold text-[10px]">المنتجات</p><h3 id="statProducts" class="text-lg font-extrabold text-royal">0</h3></div>
-        </div>
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden group">
-          <div class="absolute right-0 top-0 w-1 h-full bg-cyan-500"></div>
-          <div class="w-10 h-10 bg-cyan-50 text-cyan-500 text-sm rounded-lg flex items-center justify-center"><i class="fa-solid fa-clipboard-check"></i></div>
-          <div><p class="text-slate-400 font-bold text-[10px]">الطلبات</p><h3 id="statOrders" class="text-lg font-extrabold text-royal">0</h3></div>
-        </div>
-        <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden group">
-          <div class="absolute right-0 top-0 w-1 h-full bg-orange-500"></div>
-          <div class="w-10 h-10 bg-orange-50 text-orange-500 text-sm rounded-lg flex items-center justify-center"><i class="fa-solid fa-clock"></i></div>
-          <div><p class="text-slate-400 font-bold text-[10px]">انتظار</p><h3 id="statPending" class="text-lg font-extrabold text-royal">0</h3></div>
-        </div>
-      </div>
-
       <!-- المنتجات -->
       <div id="tab-products" class="tab-content block">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
@@ -116,18 +94,30 @@
       <div id="tab-orders" class="tab-content hidden"><div id="ordersList" class="space-y-3"></div></div>
 
       <!-- 👑 المحادثات الحية 👑 -->
-      <div id="tab-chats" class="tab-content hidden h-[calc(100vh-200px)] flex flex-col md:flex-row gap-3">
+      <div id="tab-chats" class="tab-content hidden h-[calc(100vh-120px)] flex flex-col md:flex-row gap-3">
         <!-- قائمة المحادثات -->
         <div class="w-full md:w-1/3 bg-white rounded-xl shadow-sm border border-slate-200 overflow-y-auto h-full flex flex-col">
           <div class="p-3 border-b border-slate-200 font-bold text-royal text-sm bg-slate-50 sticky top-0 z-10 flex items-center gap-2"><i class="fa-solid fa-crown text-gold"></i> قائمة الزبائن</div>
           <div id="chatsList" class="p-2 space-y-2 flex-1"></div>
         </div>
+        
         <!-- صندوق المحادثة -->
         <div class="w-full md:w-2/3 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-full relative">
-          <div id="chatHeader" class="p-3 border-b border-slate-200 font-bold text-royal text-sm bg-slate-50 text-center hidden">جاري التحدث مع: <span id="activeChatId" class="text-xs text-brand font-mono" dir="ltr"></span></div>
+          <!-- رأس المحادثة مع زر الإنهاء -->
+          <div id="chatHeader" class="p-3 border-b border-slate-200 font-bold text-royal text-sm bg-slate-50 hidden items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-user-circle text-slate-400"></i>
+              <span id="activeChatId" class="text-xs font-mono" dir="ltr"></span>
+            </div>
+            <button id="endChatBtn" onclick="endCurrentChat()" class="bg-red-50 text-red-600 hover:bg-red-500 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-colors flex items-center gap-1">
+              <i class="fa-solid fa-xmark"></i> إنهاء المحادثة
+            </button>
+          </div>
+          
           <div id="adminChatBody" class="flex-1 p-4 overflow-y-auto flex flex-col gap-3 bg-slate-50">
             <div class="text-center text-slate-500 mt-20 text-sm"><i class="fa-solid fa-comments text-4xl text-slate-300 mb-3 block"></i>اختر محادثة من القائمة للبدء بالرد</div>
           </div>
+          
           <div id="adminChatFooter" class="p-3 border-t border-slate-200 bg-white hidden gap-2">
             <input type="text" id="adminInput" placeholder="اكتب ردك هنا..." class="flex-1 bg-slate-50 border border-slate-200 text-royal rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-brand" onkeypress="if(event.key==='Enter') sendAdminMessage()">
             <button onclick="sendAdminMessage()" class="bg-brand text-white font-bold px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">إرسال</button>
@@ -153,33 +143,13 @@
   </main>
 </div>
 
-<div id="editModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-[200] p-4">
-  <div class="bg-white rounded-2xl p-5 w-full max-w-sm relative shadow-2xl border border-slate-200">
-    <button onclick="closeEditModal()" class="absolute top-3 left-3 text-slate-400 hover:text-red-500 text-lg bg-slate-100 w-7 h-7 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-    <h3 class="text-lg font-extrabold text-royal mb-4 pl-6">تعديل المنتج</h3>
-    <div class="space-y-3">
-      <input type="hidden" id="editId">
-      <div><label class="text-xs font-bold text-slate-500 mb-1 block">اسم المنتج</label><input type="text" id="editName" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></div>
-      <div><label class="text-xs font-bold text-slate-500 mb-1 block">السعر بالدولار ($)</label><input type="number" id="editPriceUSD" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" dir="ltr"></div>
-      <div>
-        <label class="text-xs font-bold text-slate-500 mb-1 block">الفئة</label>
-        <select id="editCategory" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand">
-          <option value="phones">هواتف</option><option value="screens">شاشات</option><option value="tablets">تابلت</option><option value="laptops">لابتوبات</option><option value="computers">كمبيوترات</option><option value="dresses">فساتين أعراس</option>
-        </select>
-      </div>
-      <div><label class="text-xs font-bold text-slate-500 mb-1 block">الوصف</label><textarea id="editDesc" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></textarea></div>
-      <button onclick="saveEdit()" class="w-full bg-brand text-white font-bold text-sm py-2.5 rounded-lg mt-2 hover:bg-blue-700 transition-colors">حفظ التعديلات</button>
-    </div>
-  </div>
-</div>
-
 <script>
 let products = [], settings = {}, orders = [], banners = [];
 
-// --- دوال المحادثة المحدثة ---
+// --- دوال المحادثة ---
 let currentChatId = null;
 let lastMsgCount = 0;
-let adminIsSending = false; // متغير جديد لمنع اختفاء الرسائل أثناء الإرسال
+let adminIsSending = false;
 
 async function loadChats() {
   try {
@@ -203,16 +173,16 @@ async function openChat(id) {
   currentChatId = id;
   document.getElementById('activeChatId').innerText = id;
   document.getElementById('chatHeader').classList.remove('hidden');
+  document.getElementById('chatHeader').classList.add('flex');
   document.getElementById('adminChatFooter').classList.remove('hidden');
   document.getElementById('adminChatFooter').classList.add('flex');
   lastMsgCount = 0;
-  loadChats(); // Re-render list for highlight
+  loadChats();
   await fetchAdminMessages();
 }
 
 async function fetchAdminMessages() {
-  if(!currentChatId || adminIsSending) return; // إيقاف التحديث إذا كان المدير يرسل حالياً
-  
+  if(!currentChatId || adminIsSending) return;
   try {
     const res = await fetch(`/api/chat/messages/${currentChatId}`);
     const messages = await res.json();
@@ -220,9 +190,11 @@ async function fetchAdminMessages() {
       const body = document.getElementById('adminChatBody');
       body.innerHTML = '';
       messages.forEach(msg => {
+        if (msg.text === '[END]') return; // إخفاء كلمة الإنهاء
         const isUser = msg.sender === 'user';
         const div = document.createElement('div');
-        div.className = `max-w-[80%] p-3 rounded-xl text-sm ${isUser ? 'self-start bg-white border border-slate-200 text-royal' : 'self-end bg-brand text-white'}`;
+        // تصميم الفقاعات في لوحة الإدارة
+        div.className = `max-w-[80%] p-3 rounded-xl text-sm shadow-sm ${isUser ? 'self-start bg-white border border-slate-200 text-royal' : 'self-end bg-brand text-white'}`;
         div.innerHTML = `${msg.text}<span class="block text-[10px] ${isUser ? 'text-slate-400' : 'text-blue-200'} mt-1">${new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'})}</span>`;
         body.appendChild(div);
       });
@@ -236,17 +208,35 @@ async function sendAdminMessage() {
   const input = document.getElementById('adminInput');
   const text = input.value.trim();
   if(!text || !currentChatId || adminIsSending) return;
-  
-  adminIsSending = true; // تفعيل قفل الإرسال
+  adminIsSending = true;
   input.value = '';
-  
   try {
     await fetch('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId: currentChatId, text, sender: 'admin' }) });
     await fetchAdminMessages();
   } catch(e){}
-  
-  // فك القفل بعد 1.5 ثانية لضمان حفظ الرسالة في السيرفر
   setTimeout(() => { adminIsSending = false; }, 1500);
+}
+
+// زر إنهاء المحادثة من الإدارة
+async function endCurrentChat() {
+  if(!currentChatId) return;
+  if(!confirm('هل أنت متأكد من إنهاء هذه المحادثة؟')) return;
+  
+  try {
+    await fetch('/api/chat/send', { 
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/json' }, 
+        body: JSON.stringify({ chatId: currentChatId, text: '[END]', sender: 'admin' }) 
+    });
+    alert('تم إنهاء المحادثة بنجاح.');
+    currentChatId = null;
+    document.getElementById('chatHeader').classList.add('hidden');
+    document.getElementById('chatHeader').classList.remove('flex');
+    document.getElementById('adminChatFooter').classList.add('hidden');
+    document.getElementById('adminChatFooter').classList.remove('flex');
+    document.getElementById('adminChatBody').innerHTML = '<div class="text-center text-slate-500 mt-20 text-sm"><i class="fa-solid fa-comments text-4xl text-slate-300 mb-3 block"></i>اختر محادثة من القائمة للبدء بالرد</div>';
+    loadChats();
+  } catch(e) { alert('حدث خطأ'); }
 }
 // ----------------------
 
@@ -276,7 +266,6 @@ function showTab(name, btn) {
   document.querySelectorAll('nav button').forEach(b => { b.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm'; });
   btn.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-brand/20 text-white font-bold text-sm border-r-2 border-brand transition-all';
   if(window.innerWidth < 768) toggleMenu();
-  
   if(name === 'chats') { loadChats(); }
 }
 
@@ -285,179 +274,31 @@ async function loadAll() {
     fetch('/api/products').then(r=>r.json()), fetch('/api/settings').then(r=>r.json()), fetch('/api/orders').then(r=>r.json()), fetch('/api/banners').then(r=>r.json())
   ]);
   renderProducts(); renderOrders(); fillSettings(); renderBanners();
-  document.getElementById('statProducts').textContent = products.length;
-  document.getElementById('statOrders').textContent = orders.length;
-  document.getElementById('statPending').textContent = orders.filter(o => o.status === 'pending').length;
 }
 
-function renderBanners() {
-  document.getElementById('bannersList').innerHTML = banners.map(b => `
-    <div class="relative rounded-lg overflow-hidden border border-slate-200 h-24">
-      <img src="${b.url}" class="w-full h-full object-cover">
-      <button onclick="delBanner('${b.id}')" class="absolute top-1 right-1 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs shadow-sm"><i class="fa-solid fa-trash"></i></button>
-    </div>
-  `).join('') || '<div class="col-span-full text-center text-slate-400 text-xs p-2">لا توجد صور مضافة.</div>';
-}
-
-async function addBanner() {
-  const fileInput = document.getElementById('bImage');
-  if (fileInput.files.length === 0) return alert('الرجاء اختيار صورة');
-  const formData = new FormData();
-  formData.append('image', fileInput.files[0]);
-  try {
-    const upRes = await fetch('/api/upload', { method: 'POST', body: formData });
-    const upData = await upRes.json();
-    if (upData.ok) {
-      await fetch('/api/banners', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ url: upData.url }) });
-      fileInput.value = ''; loadAll();
-    } else { alert('فشل رفع الصورة'); }
-  } catch (e) { alert('حدث خطأ'); }
-}
-
+// دوال المنتجات والصور والطلبات (نفس الكود السابق)
+function renderBanners() { document.getElementById('bannersList').innerHTML = banners.map(b => `<div class="relative rounded-lg overflow-hidden border border-slate-200 h-24"><img src="${b.url}" class="w-full h-full object-cover"><button onclick="delBanner('${b.id}')" class="absolute top-1 right-1 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs shadow-sm"><i class="fa-solid fa-trash"></i></button></div>`).join('') || '<div class="col-span-full text-center text-slate-400 text-xs p-2">لا توجد صور مضافة.</div>'; }
+async function addBanner() { const fileInput = document.getElementById('bImage'); if (fileInput.files.length === 0) return alert('الرجاء اختيار صورة'); const formData = new FormData(); formData.append('image', fileInput.files[0]); try { const upRes = await fetch('/api/upload', { method: 'POST', body: formData }); const upData = await upRes.json(); if (upData.ok) { await fetch('/api/banners', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ url: upData.url }) }); fileInput.value = ''; loadAll(); } else { alert('فشل رفع الصورة'); } } catch (e) { alert('حدث خطأ'); } }
 async function delBanner(id) { if (confirm('تأكيد حذف الصورة؟')) { await fetch('/api/banners/'+id, {method:'DELETE'}); loadAll(); } }
-
-function renderProducts() {
-  const container = document.getElementById('productsList');
-  if (!products.length) {
-    container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد منتجات مضافة</div>';
-    return;
-  }
-  container.innerHTML = products.map(p => {
-    return `
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex gap-3 items-center">
-      <img src="${p.image || 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=150&auto=format&fit=crop'}" class="w-14 h-14 rounded-lg object-contain bg-slate-50 border border-slate-100 shrink-0 p-1">
-      <div class="flex-1 min-w-0">
-        <h4 class="font-extrabold text-royal text-sm truncate">${p.name}</h4>
-        <div class="flex items-center mt-1 flex-wrap gap-2">
-          <span class="text-sm font-extrabold text-green-600" dir="ltr">$${p.priceUSD || '0'}</span>
-          <span class="text-[9px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full font-bold">${p.category || 'غير محدد'}</span>
-        </div>
-      </div>
-      <div class="flex flex-col gap-1 shrink-0">
-        <button onclick="editProduct('${p.id}')" class="bg-blue-50 text-brand px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-brand hover:text-white transition-all shadow-sm"><i class="fa-solid fa-pen ml-1"></i> تعديل</button>
-        <button onclick="delProduct('${p.id}')" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-red-600 hover:text-white transition-all shadow-sm"><i class="fa-solid fa-trash"></i></button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function renderOrders() {
-  const container = document.getElementById('ordersList');
-  if (!orders.length) { container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد طلبات</div>'; return; }
-  container.innerHTML = orders.map(o => {
-    const p = products.find(x => x.id === o.productId);
-    let statusColor = o.status === 'pending' ? 'bg-orange-100 text-orange-600' : o.status === 'approved' ? 'bg-green-100 text-green-600' : o.status === 'rejected' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600';
-    return `
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex flex-col gap-2">
-      <div class="flex justify-between items-start">
-        <div>
-          <h4 class="font-extrabold text-royal text-sm">${o.customerName}</h4>
-          <p class="text-slate-500 text-xs font-bold" dir="ltr">${o.phone}</p>
-          <p class="text-slate-400 text-[10px] mt-1">${p ? p.name : '-'}</p>
-        </div>
-        <select onchange="updateStatus('${o.id}',this.value)" class="px-2 py-1 rounded-lg font-bold text-[10px] border-0 focus:ring-1 focus:ring-brand ${statusColor}">
-          <option value="pending" ${o.status==='pending'?'selected':''}>⏳ انتظار</option>
-          <option value="approved" ${o.status==='approved'?'selected':''}>✅ موافق</option>
-          <option value="rejected" ${o.status==='rejected'?'selected':''}>❌ مرفوض</option>
-          <option value="completed" ${o.status==='completed'?'selected':''}>✔️ مكتمل</option>
-        </select>
-      </div>
-      <div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg text-xs font-bold text-slate-600 mt-1 border border-slate-100">
-        <span>الدفعة: $${Number(o.downPayment).toLocaleString()}</span>
-        <span>الأشهر: ${o.months}</span>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-async function addProduct() {
-  const name = document.getElementById('pName').value.trim();
-  let priceUSD = +document.getElementById('pPriceUSD').value || 0;
-  const category = document.getElementById('pCategory').value;
-  const description = document.getElementById('pDesc').value.trim();
-  const fileInput = document.getElementById('pImage');
-
-  if (!name) return alert('الرجاء إدخال اسم المنتج');
-  if (priceUSD <= 0) return alert('الرجاء إدخال السعر بالدولار');
-
-  let imageUrl = '';
-  if (fileInput.files.length > 0) {
-    const formData = new FormData();
-    formData.append('image', fileInput.files[0]);
-    try {
-      const upRes = await fetch('/api/upload', { method: 'POST', body: formData });
-      const upData = await upRes.json();
-      if (upData.ok) imageUrl = upData.url;
-      else return alert('فشل رفع الصورة');
-    } catch (e) { return alert('حدث خطأ أثناء رفع الصورة'); }
-  }
-
-  await fetch('/api/products', {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name, price: 0, priceUSD, image: imageUrl, description, category})
-  });
-  
-  ['pName','pPriceUSD','pImage','pDesc'].forEach(id => document.getElementById(id).value='');
-  loadAll();
-}
-
+function renderProducts() { const container = document.getElementById('productsList'); if (!products.length) { container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد منتجات مضافة</div>'; return; } container.innerHTML = products.map(p => `<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex gap-3 items-center"><img src="${p.image || 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=150&auto=format&fit=crop'}" class="w-14 h-14 rounded-lg object-contain bg-slate-50 border border-slate-100 shrink-0 p-1"><div class="flex-1 min-w-0"><h4 class="font-extrabold text-royal text-sm truncate">${p.name}</h4><div class="flex items-center mt-1 flex-wrap gap-2"><span class="text-sm font-extrabold text-green-600" dir="ltr">$${p.priceUSD || '0'}</span><span class="text-[9px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full font-bold">${p.category || 'غير محدد'}</span></div></div><div class="flex flex-col gap-1 shrink-0"><button onclick="editProduct('${p.id}')" class="bg-blue-50 text-brand px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-brand hover:text-white transition-all shadow-sm"><i class="fa-solid fa-pen ml-1"></i> تعديل</button><button onclick="delProduct('${p.id}')" class="bg-red-50 text-red-600 px-3 py-1.5 rounded-lg text-[10px] font-bold hover:bg-red-600 hover:text-white transition-all shadow-sm"><i class="fa-solid fa-trash"></i></button></div></div>`).join(''); }
+function renderOrders() { const container = document.getElementById('ordersList'); if (!orders.length) { container.innerHTML = '<div class="text-center text-slate-400 text-xs p-4 bg-white rounded-xl border border-slate-200">لا توجد طلبات</div>'; return; } container.innerHTML = orders.map(o => { const p = products.find(x => x.id === o.productId); let statusColor = o.status === 'pending' ? 'bg-orange-100 text-orange-600' : o.status === 'approved' ? 'bg-green-100 text-green-600' : o.status === 'rejected' ? 'bg-red-100 text-red-600' : 'bg-blue-100 text-blue-600'; return `<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 flex flex-col gap-2"><div class="flex justify-between items-start"><div><h4 class="font-extrabold text-royal text-sm">${o.customerName}</h4><p class="text-slate-500 text-xs font-bold" dir="ltr">${o.phone}</p><p class="text-slate-400 text-[10px] mt-1">${p ? p.name : '-'}</p></div><select onchange="updateStatus('${o.id}',this.value)" class="px-2 py-1 rounded-lg font-bold text-[10px] border-0 focus:ring-1 focus:ring-brand ${statusColor}"><option value="pending" ${o.status==='pending'?'selected':''}>⏳ انتظار</option><option value="approved" ${o.status==='approved'?'selected':''}>✅ موافق</option><option value="rejected" ${o.status==='rejected'?'selected':''}>❌ مرفوض</option><option value="completed" ${o.status==='completed'?'selected':''}>✔️ مكتمل</option></select></div><div class="flex justify-between items-center bg-slate-50 p-2 rounded-lg text-xs font-bold text-slate-600 mt-1 border border-slate-100"><span>الدفعة: $${Number(o.downPayment).toLocaleString()}</span><span>الأشهر: ${o.months}</span></div></div>`; }).join(''); }
+async function addProduct() { const name = document.getElementById('pName').value.trim(); let priceUSD = +document.getElementById('pPriceUSD').value || 0; const category = document.getElementById('pCategory').value; const description = document.getElementById('pDesc').value.trim(); const fileInput = document.getElementById('pImage'); if (!name) return alert('الرجاء إدخال اسم المنتج'); if (priceUSD <= 0) return alert('الرجاء إدخال السعر بالدولار'); let imageUrl = ''; if (fileInput.files.length > 0) { const formData = new FormData(); formData.append('image', fileInput.files[0]); try { const upRes = await fetch('/api/upload', { method: 'POST', body: formData }); const upData = await upRes.json(); if (upData.ok) imageUrl = upData.url; else return alert('فشل رفع الصورة'); } catch (e) { return alert('حدث خطأ أثناء رفع الصورة'); } } await fetch('/api/products', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name, price: 0, priceUSD, image: imageUrl, description, category}) }); ['pName','pPriceUSD','pImage','pDesc'].forEach(id => document.getElementById(id).value=''); loadAll(); }
 async function delProduct(id) { if (confirm('تأكيد الحذف؟')) { await fetch('/api/products/'+id, {method:'DELETE'}); loadAll(); } }
-
-function editProduct(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  document.getElementById('editId').value = p.id;
-  document.getElementById('editName').value = p.name;
-  document.getElementById('editPriceUSD').value = p.priceUSD || '';
-  document.getElementById('editCategory').value = p.category || 'phones';
-  document.getElementById('editDesc').value = p.description || '';
-  const modal = document.getElementById('editModal');
-  modal.classList.remove('hidden'); modal.classList.add('flex');
-}
-
+function editProduct(id) { const p = products.find(x => x.id === id); if (!p) return; document.getElementById('editId').value = p.id; document.getElementById('editName').value = p.name; document.getElementById('editPriceUSD').value = p.priceUSD || ''; document.getElementById('editCategory').value = p.category || 'phones'; document.getElementById('editDesc').value = p.description || ''; const modal = document.getElementById('editModal'); modal.classList.remove('hidden'); modal.classList.add('flex'); }
 function closeEditModal() { const modal = document.getElementById('editModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
-
-async function saveEdit() {
-  const id = document.getElementById('editId').value;
-  const name = document.getElementById('editName').value.trim();
-  let priceUSD = +document.getElementById('editPriceUSD').value || 0;
-  const category = document.getElementById('editCategory').value;
-  const description = document.getElementById('editDesc').value.trim();
-  if (!name) return alert('الرجاء إدخال اسم المنتج');
-  if (priceUSD <= 0) return alert('الرجاء إدخال السعر بالدولار');
-  
-  await fetch('/api/products/' + id, {
-    method: 'PUT', headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({name, price: 0, priceUSD, description, category})
-  });
-  closeEditModal(); loadAll();
-}
-
+async function saveEdit() { const id = document.getElementById('editId').value; const name = document.getElementById('editName').value.trim(); let priceUSD = +document.getElementById('editPriceUSD').value || 0; const category = document.getElementById('editCategory').value; const description = document.getElementById('editDesc').value.trim(); if (!name) return alert('الرجاء إدخال اسم المنتج'); if (priceUSD <= 0) return alert('الرجاء إدخال السعر بالدولار'); await fetch('/api/products/' + id, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({name, price: 0, priceUSD, description, category}) }); closeEditModal(); loadAll(); }
 async function updateStatus(id, status) { await fetch('/api/orders/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})}); loadAll(); }
-
-function fillSettings() {
-  document.getElementById('sSiteName').value = settings.siteName || '';
-  document.getElementById('sPhone').value = settings.phone || '';
-  document.getElementById('sWhatsapp').value = settings.whatsapp || '';
-  document.getElementById('sAddress').value = settings.address || '';
-}
-async function saveSettings() {
-  const body = { siteName: document.getElementById('sSiteName').value, phone: document.getElementById('sPhone').value, whatsapp: document.getElementById('sWhatsapp').value, address: document.getElementById('sAddress').value };
-  const pw = document.getElementById('sPassword').value;
-  if (pw) body.adminPassword = pw;
-  await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  alert('تم الحفظ بنجاح ✅'); loadAll();
-}
+function fillSettings() { document.getElementById('sSiteName').value = settings.siteName || ''; document.getElementById('sPhone').value = settings.phone || ''; document.getElementById('sWhatsapp').value = settings.whatsapp || ''; document.getElementById('sAddress').value = settings.address || ''; }
+async function saveSettings() { const body = { siteName: document.getElementById('sSiteName').value, phone: document.getElementById('sPhone').value, whatsapp: document.getElementById('sWhatsapp').value, address: document.getElementById('sAddress').value }; const pw = document.getElementById('sPassword').value; if (pw) body.adminPassword = pw; await fetch('/api/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); alert('تم الحفظ بنجاح ✅'); loadAll(); }
 
 checkAuth();
 
-// تحديث دوري للمحادثات إذا كانت الصفحة مفتوحة على قسم المحادثات
 setInterval(() => { 
-  if(document.getElementById('tab-chats').classList.contains('hidden') === false) {
+  if(document.getElementById('tab-chats') && document.getElementById('tab-chats').classList.contains('hidden') === false) {
     loadChats(); 
     if(currentChatId) fetchAdminMessages(); 
   }
-}, 3000);
+}, 2000);
 </script>
 </body>
-                                                       </html>
+</html>
