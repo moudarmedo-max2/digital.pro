@@ -1297,6 +1297,35 @@
     if (typeof openModal === 'function') { openModal(royalRecommendedProduct.id, royalRecommendedProduct.name); } else if (typeof openDetail === 'function') { openDetail(royalRecommendedProduct.id); } else { alert('جاري تجهيز طلبك للجهاز: ' + royalRecommendedProduct.name); }
   }
 </script>
+<!-- 🔴 النبض الحي للمتجر (Live Social Proof) 🔴 -->
+<div id="live-proof-container" class="fixed bottom-24 md:bottom-6 right-4 z-[400] transform translate-x-[150%] transition-transform duration-700 ease-out">
+  <div class="bg-[#0B1120]/90 backdrop-blur-xl border border-[#D4AF37]/40 rounded-2xl p-3 shadow-[0_0_20px_rgba(212,175,55,0.15)] flex items-center gap-3 w-[280px] md:w-[320px] relative overflow-hidden group">
+    
+    <!-- توهج خلفي -->
+    <div class="absolute -right-4 -top-4 w-16 h-16 bg-gold/10 rounded-full blur-xl pointer-events-none"></div>
 
+    <!-- صورة المنتج -->
+    <div class="w-12 h-12 rounded-lg bg-slate-800 border border-slate-700 shrink-0 flex items-center justify-center overflow-hidden z-10 p-1">
+      <img id="lp-image" src="" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <i class="fa-solid fa-mobile-screen text-gold text-xl hidden" id="lp-icon"></i>
+    </div>
+
+    <!-- النصوص -->
+    <div class="flex-1 z-10">
+      <div class="flex items-center gap-1">
+        <h4 id="lp-name" class="text-xs font-extrabold text-white truncate">أحمد الحلبي</h4>
+        <i class="fa-solid fa-circle-check text-blue-500 text-[10px]" title="عميل موثق"></i>
+      </div>
+      <p id="lp-action" class="text-[10px] text-slate-400 font-bold mt-0.5 leading-tight">تم شراء iPhone 15</p>
+      <div class="flex items-center gap-2 mt-1">
+        <span id="lp-time" class="text-[9px] text-gold font-bold bg-gold/10 px-1.5 py-0.5 rounded border border-gold/20">منذ دقائق</span>
+        <span class="text-[9px] text-green-400 font-bold flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> تم التأكيد</span>
+      </div>
+    </div>
+    
+    <!-- زر الإغلاق -->
+    <button onclick="closeLiveProof()" class="absolute top-2 left-2 text-slate-500 hover:text-white z-20"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+  </div>
+</div>
 </body>
   </html>
