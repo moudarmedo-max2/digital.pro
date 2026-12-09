@@ -13,7 +13,6 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<!-- خط Tajawal للواجهات التقنية النظيفة -->
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>
@@ -44,16 +43,15 @@
   .category-pill:not(.active):hover { background: #fff; color: #1D4ED8; }
   .dark .category-pill:not(.active):hover { background: #1E293B; color: #fff; }
 
-  /* 🚀 تسريع ظهور الصور (Skeleton Loading) */
   img { background-color: #e2e8f0; border-radius: 8px; transition: opacity 0.3s ease; }
   .dark img { background-color: #1e293b; }
 
-  /* توهج زر الدعم */
   @keyframes pulse-glow {
     0% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 0 0 20px rgba(29, 78, 216, 0.2); }
     50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(29, 78, 216, 0.5); }
     100% { box-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 0 0 20px rgba(29, 78, 216, 0.2); }
   }
+  @keyframes shimmer-btn { 100% { transform: translateX(100%); } }
 </style>
 </head>
 <body class="text-slate-800 dark:text-slate-200 antialiased pb-16 md:pb-0 relative transition-colors duration-300">
@@ -109,13 +107,18 @@
       <div class="w-7 h-7 bg-brand text-white rounded-lg flex items-center justify-center shadow-sm text-xs"><i class="fa-solid fa-cube"></i></div>
       <span id="siteName">Digital pro</span>
     </a>
-    <div class="flex items-center gap-3">
-      <div class="hidden md:flex gap-4 font-bold text-xs text-slate-600 dark:text-slate-300">
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex gap-4 font-bold text-xs text-slate-600 dark:text-slate-300 ml-2">
         <a href="#home" class="hover:text-brand dark:hover:text-blue-400 transition-colors">الرئيسية</a>
         <a href="#products" class="hover:text-brand dark:hover:text-blue-400 transition-colors">المنتجات</a>
         <a href="#calc" class="hover:text-brand dark:hover:text-blue-400 transition-colors">حاسبة الأقساط</a>
         <a href="#contact" class="hover:text-brand dark:hover:text-blue-400 transition-colors">تواصل معنا</a>
       </div>
+
+      <!-- ⚙️ زر الإعدادات الجديد ⚙️ -->
+      <button id="settingsToggleBtn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center shadow-sm hover:scale-110 hover:text-[#D4AF37] transition-all">
+        <i class="fa-solid fa-gear text-sm"></i>
+      </button>
       
       <div class="relative">
         <button id="notifToggleBtn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-yellow-400 flex items-center justify-center shadow-sm hover:scale-110 transition-transform relative">
@@ -157,15 +160,13 @@
       <a href="#calc" class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 text-royal dark:text-white px-4 py-1.5 rounded-lg font-bold text-xs hover:bg-white dark:hover:bg-slate-700 transition-colors shadow-sm">احسب قسطك</a>
     </div>
 
-    <!-- 🔮 زر المستشار الذكي (تصميم تقني حديث) 🔮 -->
     <div class="flex justify-center relative z-20" id="advisorTriggerContainer">
-      <button onclick="openRoyalAdvisor()" class="group relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 bg-slate-900 border border-slate-700 rounded-full hover:border-cyan-500/50 hover:bg-slate-800 shadow-[0_0_15px_rgba(6,182,212,0.15)] hover:shadow-[0_0_25px_rgba(6,182,212,0.3)] font-tajawal overflow-hidden">
-        <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-cyan-500/20"></span>
-        <i class="fa-solid fa-wand-magic-sparkles text-cyan-400 ml-2 text-xs group-hover:rotate-12 transition-transform"></i>
+      <button onclick="openRoyalAdvisor()" class="group relative inline-flex items-center justify-center px-6 py-2.5 text-sm font-extrabold text-[#0A192F] transition-all duration-300 bg-white/90 backdrop-blur-md border-2 border-[#D4AF37] rounded-full hover:bg-white hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] shadow-[0_0_15px_rgba(212,175,55,0.3)] font-tajawal overflow-hidden">
+        <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-40 bg-gradient-to-r from-transparent via-[#D4AF37]/30 to-transparent -translate-x-full group-hover:animate-[shimmer-btn_1.5s_infinite]"></span>
+        <i class="fa-solid fa-wand-magic-sparkles text-[#D4AF37] ml-2 text-sm group-hover:rotate-12 transition-transform"></i>
         <span>مساعد الاختيار الذكي</span>
       </button>
     </div>
-
   </div>
 </section>
 
@@ -192,7 +193,6 @@
       <h2 class="text-xl font-extrabold text-royal dark:text-white mb-1">أحدث الأجهزة</h2>
       <div class="h-0.5 w-10 bg-brand mx-auto rounded-full shadow-sm"></div>
     </div>
-    <!-- شريط التصنيفات -->
     <div id="categoriesContainer" class="flex flex-wrap justify-center gap-2 py-2 mb-2"></div>
     
     <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 rounded-lg p-2 mb-2 flex flex-col md:flex-row gap-2 shadow-sm">
@@ -269,7 +269,76 @@
   <i class="fa-solid fa-headset"></i>
 </a>
 
-<div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
+<!-- ⚙️ نافذة الإعدادات الملكية ⚙️ -->
+<div id="settingsModal" class="fixed inset-0 bg-[#02050A]/90 backdrop-blur-xl hidden items-center justify-center z-[600] p-4" onclick="if(event.target===this)closeSettings()">
+  <div class="relative w-full max-w-[420px] overflow-hidden rounded-[24px] shadow-[0_0_50px_rgba(212,175,55,0.15)] transform scale-95 opacity-0 transition-all duration-300 ease-out border border-[#D4AF37]/30 bg-[#0B1120] font-tajawal" id="settingsContent">
+    
+    <div class="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37]/10 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl -z-10"></div>
+
+    <!-- رأس النافذة -->
+    <div class="p-4 border-b border-[#D4AF37]/20 flex justify-between items-center bg-[#0A192F]/50">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37] flex items-center justify-center shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+          <i class="fa-solid fa-user-gear text-[#D4AF37] text-sm"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white">إعدادات الحساب</h3>
+          <p class="text-[10px] text-slate-400">تخصيص تجربتك</p>
+        </div>
+      </div>
+      <button onclick="closeSettings()" class="w-7 h-7 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all border border-slate-700">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+
+    <div class="p-5 max-h-[70vh] overflow-y-auto space-y-5">
+      
+      <!-- معرف المستخدم -->
+      <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/50 flex justify-between items-center">
+        <div>
+          <p class="text-[10px] text-slate-400 mb-0.5">معرف المستخدم (User ID)</p>
+          <strong id="user-id-display" class="text-sm font-mono text-[#D4AF37] tracking-widest">DP-000000</strong>
+        </div>
+        <i class="fa-solid fa-id-badge text-slate-500 text-xl"></i>
+      </div>
+
+      <!-- تأكيد الحساب -->
+      <div>
+        <h4 class="text-xs font-bold text-slate-200 mb-2 flex items-center gap-2"><i class="fa-solid fa-address-card text-[#D4AF37]"></i> بياناتك للتأكيد والشراء</h4>
+        <div class="space-y-2">
+          <input type="text" id="set-name" placeholder="الاسم الكامل" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] transition-all">
+          <input type="tel" id="set-phone" placeholder="رقم الهاتف (مثال: 099...) " class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] transition-all" dir="ltr">
+          <input type="text" id="set-city" placeholder="المدينة / المحافظة" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] transition-all">
+          <button onclick="saveUserProfile()" class="w-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0A192F] font-extrabold text-xs py-2.5 rounded-lg shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] transition-all">حفظ البيانات</button>
+        </div>
+      </div>
+
+      <!-- إعدادات الصوت -->
+      <div class="border-t border-slate-800 pt-4">
+        <h4 class="text-xs font-bold text-slate-200 mb-2 flex items-center gap-2"><i class="fa-solid fa-volume-high text-[#D4AF37]"></i> صوت النقرات</h4>
+        <div class="flex flex-col gap-2">
+          <label class="flex items-center gap-2 cursor-pointer bg-slate-800/50 p-2 rounded-lg border border-slate-700 hover:border-[#D4AF37]/50 transition-all">
+            <input type="radio" name="soundPref" value="new" onchange="updateSoundPref('new')" class="accent-[#D4AF37]">
+            <span class="text-xs font-bold text-slate-300">الصوت الجديد (المستشار الذكي)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer bg-slate-800/50 p-2 rounded-lg border border-slate-700 hover:border-[#D4AF37]/50 transition-all">
+            <input type="radio" name="soundPref" value="old" onchange="updateSoundPref('old')" class="accent-[#D4AF37]">
+            <span class="text-xs font-bold text-slate-300">الصوت القديم (نغمة الموقع)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer bg-slate-800/50 p-2 rounded-lg border border-slate-700 hover:border-[#D4AF37]/50 transition-all">
+            <input type="radio" name="soundPref" value="none" onchange="updateSoundPref('none')" class="accent-[#D4AF37]">
+            <span class="text-xs font-bold text-slate-300">بدون صوت (صامت)</span>
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal Order -->
+<div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[600] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xl relative shadow-2xl border border-white dark:border-slate-700 max-h-[92vh] overflow-y-auto">
     <button onclick="closeDetail()" class="absolute top-2 left-2 z-10 bg-white/90 dark:bg-slate-700 text-slate-600 dark:text-white hover:bg-red-500 hover:text-white w-6 h-6 rounded-full flex items-center justify-center text-xs transition-colors shadow-sm"><i class="fa-solid fa-xmark"></i></button>
     <div id="detailContent"></div>
@@ -290,7 +359,7 @@
   </div>
 </div>
 
-<div id="modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[100] p-2">
+<div id="modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[600] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl p-3 w-full max-w-xs relative shadow-2xl border border-white dark:border-slate-700">
     <button onclick="closeModal()" class="absolute top-2 left-2 text-slate-400 hover:text-red-500 text-sm bg-slate-100 dark:bg-slate-700 w-5 h-5 rounded-full flex items-center justify-center transition-colors"><i class="fa-solid fa-xmark"></i></button>
     <h3 id="modalTitle" class="text-base font-extrabold text-royal dark:text-white mb-2 pl-4">طلب منتج</h3>
@@ -333,15 +402,12 @@
   </div>
 </div>
 
-<!-- 🔮 نافذة المستشار الذكي (تصميم تقني حديث وزجاجي) 🔮 -->
+<!-- 🔮 نافذة المستشار الذكي 🔮 -->
 <div id="royalAdvisorModal" class="fixed inset-0 bg-[#050505]/80 backdrop-blur-xl hidden items-center justify-center z-[500] p-4" onclick="if(event.target===this)closeRoyalAdvisor()">
   <div class="relative w-full max-w-[420px] overflow-hidden rounded-2xl shadow-[0_0_40px_rgba(6,182,212,0.1)] transform scale-95 opacity-0 transition-all duration-300 ease-out border border-slate-700/50 bg-[#0B1120] font-tajawal" id="royalAdvisorContent">
-    
-    <!-- تأثيرات الإضاءة الخلفية -->
     <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl -z-10"></div>
     <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl -z-10"></div>
 
-    <!-- رأس النافذة -->
     <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shadow-inner">
@@ -357,15 +423,11 @@
       </button>
     </div>
 
-    <!-- شريط التقدم -->
     <div class="w-full h-1 bg-slate-800">
       <div id="royalProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 w-[33%] transition-all duration-500 ease-out shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
     </div>
 
-    <!-- محتوى الخطوات -->
     <div class="p-5 min-h-[300px] flex flex-col justify-between" id="royalStepsContainer">
-      
-      <!-- الخطوة 1 -->
       <div id="r_step1" class="royal-step w-full">
         <div class="mb-5">
           <h4 class="text-sm font-bold text-slate-200">ما هو نمط استخدامك الأساسي؟</h4>
@@ -393,7 +455,6 @@
         </div>
       </div>
 
-      <!-- الخطوة 2 -->
       <div id="r_step2" class="royal-step hidden w-full">
         <div class="mb-5">
           <h4 class="text-sm font-bold text-slate-200">حدد ميزانيتك التقريبية</h4>
@@ -415,7 +476,6 @@
         </div>
       </div>
 
-      <!-- الخطوة 3 -->
       <div id="r_step3" class="royal-step hidden w-full">
         <div class="mb-5">
           <h4 class="text-sm font-bold text-slate-200">هل تفضل نظاماً معيناً؟</h4>
@@ -437,7 +497,6 @@
         </div>
       </div>
 
-      <!-- شاشة التحليل -->
       <div id="royalLoading" class="hidden absolute inset-0 bg-[#0B1120]/90 backdrop-blur-sm z-20 flex flex-col items-center justify-center rounded-b-2xl">
         <div class="relative w-12 h-12 mb-3">
           <div class="absolute inset-0 border-2 border-cyan-500/20 rounded-full"></div>
@@ -447,7 +506,6 @@
         <p class="text-[10px] text-slate-500 font-medium mt-1">يتم مطابقة احتياجاتك مع المنتجات</p>
       </div>
 
-      <!-- شاشة النتيجة -->
       <div id="royalResult" class="hidden w-full flex-col items-center justify-center animate-[fadeIn_0.3s_ease]">
         <div class="w-10 h-10 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-full flex items-center justify-center text-lg mb-2">
           <i class="fa-solid fa-check"></i>
@@ -474,11 +532,11 @@
           </button>
         </div>
       </div>
-
     </div>
   </div>
 </div>
 
+<!-- Modals الباقية (USDT, Tracking, Royal Whatsapp, Install, Contract) -->
 <div id="royalWhatsappModal" class="royal-wa-overlay" style="position: fixed; inset: 0; background: rgba(5, 10, 25, 0.85); backdrop-filter: blur(8px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 20px;">
   <div style="background: linear-gradient(135deg, #0a1128, #1e1b4b, #0a1128); border: 2px solid #d4af37; border-radius: 20px; padding: 30px 20px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);">
 <span onclick="document.getElementById('royalWhatsappModal').style.display='none'" style="position: absolute; top: 12px; left: 15px; color: #94a3b8; font-size: 26px; cursor: pointer;">&times;</span>
@@ -528,7 +586,7 @@
   </div>
 </div>
 
-<div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[200] p-2">
+<div id="usdtPaymentModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md hidden items-center justify-center z-[600] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700 text-center">
     <h3 class="text-lg font-extrabold text-royal dark:text-white mb-1">الدفع الإلكتروني (USDT)</h3>
     <p class="text-xs font-bold text-brand mb-2" id="usdtProductName">اسم المنتج</p>
@@ -558,7 +616,7 @@
   </div>
 </div>
 
-<div id="trackingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md hidden items-center justify-center z-[300] p-2">
+<div id="trackingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md hidden items-center justify-center z-[600] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl p-4 w-full max-w-sm relative shadow-2xl border border-slate-300 dark:border-slate-700">
     <button onclick="closeTrackingModal()" class="absolute top-2 left-2 text-slate-400 hover:text-red-500 text-sm"><i class="fa-solid fa-xmark"></i></button>
     <h3 class="text-base font-extrabold text-royal dark:text-white mb-4 text-center">تتبع حالة الطلب</h3>
@@ -807,13 +865,30 @@
   document.addEventListener('DOMContentLoaded', function() {
     let audioCtx;
     document.body.addEventListener('click', function(e) {
+      // منع الصوت العام إذا كنا داخل المستشار (لأن المستشار له صوته الخاص)
+      if (e.target.closest('#royalAdvisorModal')) return;
+
+      const pref = localStorage.getItem('clickSoundPref') || 'new';
+      if (pref === 'none') return;
+
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
-      osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
-      osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
-      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-      osc.connect(gainNode); gainNode.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+      
+      if (pref === 'old') {
+          const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
+          osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
+          gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
+          osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+      } else {
+          const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.05);
+          gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+          osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+      }
     });
 
     window.addEventListener('load', function() {
@@ -894,16 +969,25 @@
         document.getElementById('notifDropdown').classList.add('hidden');
       }
     });
+
+    // ⚙️ إعدادات النظام
+    initSettings();
+
+    document.getElementById('settingsToggleBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('hidden');
+        document.getElementById('settingsModal').classList.add('flex');
+        setTimeout(() => {
+            const content = document.getElementById('settingsContent');
+            content.classList.remove('scale-95', 'opacity-0');
+            content.classList.add('scale-100', 'opacity-100');
+        }, 10);
+    });
   });
 
-  // 9. الدوال العامة للإشعارات والتتبع
+  // 9. الدوال العامة للإشعارات والتتبع (بقيت كما هي)
   window.addNotification = function(title, orderId) {
     let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
-    
-    if (notifs.some(n => n.orderId === orderId)) {
-        return; 
-    }
-    
+    if (notifs.some(n => n.orderId === orderId)) return; 
     notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false });
     localStorage.setItem('userNotifications', JSON.stringify(notifs));
     window.updateNotifUI();
@@ -913,13 +997,11 @@
     const notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
     const list = document.getElementById('notifList');
     const badge = document.getElementById('notifBadge');
-    
     if (notifs.length === 0) {
       if(list) list.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">لا توجد إشعارات جديدة</p>';
       if(badge) badge.classList.add('hidden');
       return;
     }
-
     if(badge) badge.classList.remove('hidden');
     if(list) {
       list.innerHTML = notifs.map((n, index) => `
@@ -952,23 +1034,17 @@
   }
 
   window.trackOrder = async function() {
+    // (نفس الكود السابق)
     const id = document.getElementById('trackOrderIdInput').value.trim();
     const resultDiv = document.getElementById('trackingResult');
     const btn = document.getElementById('trackBtn');
-
     if (!id) return alert('يرجى إدخال رقم الطلب');
-
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
-    btn.disabled = true;
-
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; btn.disabled = true;
     try {
       const res = await fetch(`/api/track/${id}`);
       const data = await res.json();
-
       if (res.ok) {
-        let statusText = '';
-        let statusColor = '';
-        
+        let statusText = ''; let statusColor = '';
         switch(data.status) {
           case 'pending': statusText = 'قيد المعالجة (حوالة)'; statusColor = 'text-yellow-500'; break;
           case 'pending_verification': statusText = 'قيد التحقق (USDT)'; statusColor = 'text-orange-500'; break;
@@ -976,240 +1052,217 @@
           case 'shipped': statusText = 'قيد التوصيل'; statusColor = 'text-blue-500'; break;
           default: statusText = data.status; statusColor = 'text-slate-500';
         }
-
         let waLink = "https://wa.me/963999999999"; 
         const waBtn = document.getElementById('whatsappBtn');
-        if(waBtn && waBtn.href && waBtn.href.includes('wa.me/')) {
-            waLink = waBtn.href.split('?')[0];
-        }
-
+        if(waBtn && waBtn.href && waBtn.href.includes('wa.me/')) { waLink = waBtn.href.split('?')[0]; }
         resultDiv.innerHTML = `
-          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
-            <span class="text-xs text-slate-500 font-bold">الطلب:</span>
-            <strong class="text-sm text-royal dark:text-white" dir="ltr">${data.id}</strong>
-          </div>
-          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
-            <span class="text-xs text-slate-500 font-bold">المنتج:</span>
-            <strong class="text-xs text-royal dark:text-white">${data.productName}</strong>
-          </div>
-          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1">
-            <span class="text-xs text-slate-500 font-bold">الاسم:</span>
-            <strong class="text-xs text-royal dark:text-white">${data.customerName}</strong>
-          </div>
-          <div class="flex justify-between items-center bg-white dark:bg-slate-800 p-2 rounded-md mt-2 border border-slate-200 dark:border-slate-700">
-            <span class="text-xs text-slate-500 font-bold">الحالة:</span>
-            <strong class="text-sm ${statusColor}">${statusText}</strong>
-          </div>
-          
-          <a href="${waLink}?text=${encodeURIComponent('مرحباً، أود تتبع حالة طلبي رقم: ' + data.id)}" target="_blank" class="mt-3 w-full bg-[#25D366] text-white font-bold text-xs py-2 rounded-md flex items-center justify-center gap-1 hover:bg-[#20ba59] transition-colors">
-            <i class="fa-brands fa-whatsapp text-base"></i> تواصل معنا عبر واتساب
-          </a>
+          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">الطلب:</span><strong class="text-sm text-royal dark:text-white" dir="ltr">${data.id}</strong></div>
+          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">المنتج:</span><strong class="text-xs text-royal dark:text-white">${data.productName}</strong></div>
+          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">الاسم:</span><strong class="text-xs text-royal dark:text-white">${data.customerName}</strong></div>
+          <div class="flex justify-between items-center bg-white dark:bg-slate-800 p-2 rounded-md mt-2 border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-500 font-bold">الحالة:</span><strong class="text-sm ${statusColor}">${statusText}</strong></div>
+          <a href="${waLink}?text=${encodeURIComponent('مرحباً، أود تتبع حالة طلبي رقم: ' + data.id)}" target="_blank" class="mt-3 w-full bg-[#25D366] text-white font-bold text-xs py-2 rounded-md flex items-center justify-center gap-1 hover:bg-[#20ba59] transition-colors"><i class="fa-brands fa-whatsapp text-base"></i> تواصل معنا عبر واتساب</a>
         `;
         resultDiv.classList.remove('hidden');
-      } else {
-        alert(data.error || 'لم يتم العثور على الطلب');
-        resultDiv.classList.add('hidden');
-      }
-    } catch (e) {
-      alert('خطأ في الاتصال بالخادم');
-    } finally {
-      btn.innerHTML = 'بحث';
-      btn.disabled = false;
-    }
+      } else { alert(data.error || 'لم يتم العثور على الطلب'); resultDiv.classList.add('hidden'); }
+    } catch (e) { alert('خطأ في الاتصال بالخادم'); } finally { btn.innerHTML = 'بحث'; btn.disabled = false; }
   }
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
-</script>
-  
-<script>
-  // 🛠️ كود إصلاح النقر على المربع بالكامل (نسخة آمنة 100%)
-  document.addEventListener('click', function(e) {
-    const card = e.target.closest('#productsGrid > div');
-    if (!card) return;
 
-    // 1. إذا ضغط الزبون على أي زر أو رابط، نتركه يعمل ولا نتدخل
-    if (e.target.closest('button') || e.target.closest('a')) {
-      return;
-    }
+  // ⚙️ دوال الإعدادات
+  function initSettings() {
+      let userId = localStorage.getItem('dp_user_id');
+      if (!userId) {
+          userId = 'DP-' + Math.floor(100000 + Math.random() * 900000);
+          localStorage.setItem('dp_user_id', userId);
+      }
+      document.getElementById('user-id-display').innerText = userId;
 
-    // 2. إذا ضغط الزبون على الصورة نفسها، نتركها تعمل (لأنها تعمل مسبقاً)
-    if (e.target.tagName === 'IMG') {
-      return;
-    }
+      const profile = JSON.parse(localStorage.getItem('dp_user_profile') || '{}');
+      if (profile.name) document.getElementById('set-name').value = profile.name;
+      if (profile.phone) document.getElementById('set-phone').value = profile.phone;
+      if (profile.city) document.getElementById('set-city').value = profile.city;
 
-    // 3. إذا ضغط الزبون على أي مكان آخر، نفتح التفاصيل
-    const img = card.querySelector('img');
-    if (img) {
-      e.preventDefault(); // منع أي حدث افتراضي
-      e.stopPropagation(); // منع تداخل الأحداث
-      
-      // تنفيذ الضغط بعد جزء من الثانية لتجنب أي تضارب
+      const soundPref = localStorage.getItem('clickSoundPref') || 'new';
+      document.querySelector(`input[name="soundPref"][value="${soundPref}"]`).checked = true;
+  }
+
+  window.closeSettings = function() {
+      const content = document.getElementById('settingsContent');
+      content.classList.remove('scale-100', 'opacity-100');
+      content.classList.add('scale-95', 'opacity-0');
       setTimeout(() => {
-        img.click(); 
-      }, 10);
-    }
+          document.getElementById('settingsModal').classList.add('hidden');
+          document.getElementById('settingsModal').classList.remove('flex');
+      }, 300);
+  }
+
+  window.saveUserProfile = function() {
+      const name = document.getElementById('set-name').value.trim();
+      const phone = document.getElementById('set-phone').value.trim();
+      const city = document.getElementById('set-city').value.trim();
+      
+      if (!name || !phone || !city) {
+          alert('يرجى تعبئة جميع الحقول لتأكيد الحساب.');
+          return;
+      }
+
+      localStorage.setItem('dp_user_profile', JSON.stringify({ name, phone, city }));
+      alert('تم حفظ بياناتك بنجاح! سيتم تعبئتها تلقائياً عند الطلب.');
+      
+      // تعبئة النموذج فوراً إذا كان مفتوحاً (احتياط)
+      if(document.getElementById('custName')) {
+          document.getElementById('custName').value = name;
+          document.getElementById('custPhone').value = phone;
+          document.getElementById('custCity').value = city;
+      }
+  }
+
+  window.updateSoundPref = function(pref) {
+      localStorage.setItem('clickSoundPref', pref);
+  }
+
+  // ربط التعبئة التلقائية بنافذة الطلب (نقوم باعتراض دالة openModal الأصلية)
+  window.addEventListener('load', function() {
+      const originalOpenModal = window.openModal;
+      if (typeof originalOpenModal === 'function') {
+          window.openModal = function(id, name, months) {
+              // تعبئة البيانات إن وجدت
+              const profile = JSON.parse(localStorage.getItem('dp_user_profile') || '{}');
+              if (profile.name) document.getElementById('custName').value = profile.name;
+              if (profile.phone) document.getElementById('custPhone').value = profile.phone;
+              if (profile.city) document.getElementById('custCity').value = profile.city;
+              
+              // استدعاء الدالة الأصلية
+              originalOpenModal(id, name, months);
+          };
+      }
   });
 </script>
 
-<!-- 🧠 عقل المستشار الذكي (JavaScript) 🧠 -->
+<!-- 🧠 عقل المستشار الذكي 🧠 -->
 <script>
-  // 👑 1. إعدادات المستشار الذكي
   let royalAdvisorData = { usage: '', budget: '', os: '', step: 1 };
   let royalRecommendedProduct = null;
 
-  // 🎵 دالة توليد صوت النجاح (شبيه بآبل)
+  function playClickSound() {
+    // نستخدم الإعدادات المفضلة للمستخدم
+    const pref = localStorage.getItem('clickSoundPref') || 'new';
+    if (pref === 'none') return;
+    
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = new AudioContext();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      
+      if (pref === 'old') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(400, ctx.currentTime); 
+          osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.2);
+      } else {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(800, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.05);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.05);
+      }
+    } catch(e) {}
+  }
+
   function playAppStoreSuccessSound() {
     try {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return;
       const ctx = new AudioContext();
-      
-      // النغمة الأولى (عالية ونقية)
-      const osc1 = ctx.createOscillator();
-      const gain1 = ctx.createGain();
-      osc1.type = 'sine';
-      osc1.frequency.setValueAtTime(1318.51, ctx.currentTime); // E6
-      gain1.gain.setValueAtTime(0, ctx.currentTime);
-      gain1.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.01);
-      gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-      osc1.connect(gain1);
-      gain1.connect(ctx.destination);
-      osc1.start(ctx.currentTime);
-      osc1.stop(ctx.currentTime + 0.2);
+      const osc1 = ctx.createOscillator(); const gain1 = ctx.createGain();
+      osc1.type = 'sine'; osc1.frequency.setValueAtTime(1318.51, ctx.currentTime);
+      gain1.gain.setValueAtTime(0, ctx.currentTime); gain1.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.01); gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+      osc1.connect(gain1); gain1.connect(ctx.destination); osc1.start(ctx.currentTime); osc1.stop(ctx.currentTime + 0.2);
 
-      // النغمة الثانية (أقل قليلاً وتمتد)
-      const osc2 = ctx.createOscillator();
-      const gain2 = ctx.createGain();
-      osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(1046.50, ctx.currentTime + 0.08); // C6
-      gain2.gain.setValueAtTime(0, ctx.currentTime + 0.08);
-      gain2.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.09);
-      gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
-      osc2.connect(gain2);
-      gain2.connect(ctx.destination);
-      osc2.start(ctx.currentTime + 0.08);
-      osc2.stop(ctx.currentTime + 0.4);
-    } catch (e) {
-      console.log("Audio context not allowed yet", e);
-    }
+      const osc2 = ctx.createOscillator(); const gain2 = ctx.createGain();
+      osc2.type = 'sine'; osc2.frequency.setValueAtTime(1046.50, ctx.currentTime + 0.08);
+      gain2.gain.setValueAtTime(0, ctx.currentTime + 0.08); gain2.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.09); gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc2.connect(gain2); gain2.connect(ctx.destination); osc2.start(ctx.currentTime + 0.08); osc2.stop(ctx.currentTime + 0.4);
+    } catch (e) {}
   }
 
   function openRoyalAdvisor() {
     const modal = document.getElementById('royalAdvisorModal');
     const content = document.getElementById('royalAdvisorContent');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    // حركة دخول ناعمة
-    setTimeout(() => {
-        content.classList.remove('scale-95', 'opacity-0');
-        content.classList.add('scale-100', 'opacity-100');
-    }, 10);
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+    setTimeout(() => { content.classList.remove('scale-95', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10);
   }
 
   function closeRoyalAdvisor() {
     const content = document.getElementById('royalAdvisorContent');
-    content.classList.remove('scale-100', 'opacity-100');
-    content.classList.add('scale-95', 'opacity-0');
+    content.classList.remove('scale-100', 'opacity-100'); content.classList.add('scale-95', 'opacity-0');
     setTimeout(() => {
-      document.getElementById('royalAdvisorModal').classList.add('hidden');
-      document.getElementById('royalAdvisorModal').classList.remove('flex');
-      resetRoyalAdvisor();
+      document.getElementById('royalAdvisorModal').classList.add('hidden'); document.getElementById('royalAdvisorModal').classList.remove('flex'); resetRoyalAdvisor();
     }, 300);
   }
 
-  // 🛠️ 2. اختيار الخيارات والانتقال
   function selectRoyalOption(category, value, btnElement) {
+    playClickSound(); 
     const parentStep = btnElement.closest('.royal-step');
-    parentStep.querySelectorAll('.royal-option').forEach(btn => {
-        btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10');
-    });
+    parentStep.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); });
     btnElement.classList.add('border-cyan-500/50', 'bg-cyan-500/10');
-    
     royalAdvisorData[category] = value;
 
     setTimeout(() => {
       if (royalAdvisorData.step === 1) {
-        document.getElementById('r_step1').classList.add('hidden');
-        document.getElementById('r_step2').classList.remove('hidden');
-        document.getElementById('royalProgressBar').style.width = '66%';
-        royalAdvisorData.step = 2;
+        document.getElementById('r_step1').classList.add('hidden'); document.getElementById('r_step2').classList.remove('hidden');
+        document.getElementById('royalProgressBar').style.width = '66%'; royalAdvisorData.step = 2;
       } else if (royalAdvisorData.step === 2) {
-        document.getElementById('r_step2').classList.add('hidden');
-        document.getElementById('r_step3').classList.remove('hidden');
-        document.getElementById('royalProgressBar').style.width = '100%';
-        royalAdvisorData.step = 3;
+        document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.remove('hidden');
+        document.getElementById('royalProgressBar').style.width = '100%'; royalAdvisorData.step = 3;
       } else if (royalAdvisorData.step === 3) {
-        document.getElementById('r_step3').classList.add('hidden');
-        showRoyalResult();
-        royalAdvisorData.step = 4;
+        document.getElementById('r_step3').classList.add('hidden'); showRoyalResult(); royalAdvisorData.step = 4;
       }
-    }, 200); // تسريع الانتقال ليكون سريع الاستجابة
+    }, 200);
   }
 
-  // ⚙️ 3. المحرك الذكي (يقرأ منتجاتك الحقيقية ويفلترها)
   function showRoyalResult() {
-    const loading = document.getElementById('royalLoading');
-    const resultDiv = document.getElementById('royalResult');
+    const loading = document.getElementById('royalLoading'); const resultDiv = document.getElementById('royalResult');
     loading.classList.remove('hidden');
-
     setTimeout(() => {
-      loading.classList.add('hidden');
-      resultDiv.classList.remove('hidden');
-      resultDiv.classList.add('flex');
-
-      // 🎵 تشغيل الصوت فور ظهور النتيجة
-      playAppStoreSuccessSound();
+      loading.classList.add('hidden'); resultDiv.classList.remove('hidden'); resultDiv.classList.add('flex');
+      playAppStoreSuccessSound(); 
 
       if (typeof products === 'undefined' || products.length === 0) {
-          document.getElementById('royalResultName').innerText = "جاري تحميل المنتجات";
-          document.getElementById('royalResultDesc').innerText = "يرجى الانتظار قليلاً ثم المحاولة مرة أخرى.";
-          royalRecommendedProduct = null;
-          return;
+          document.getElementById('royalResultName').innerText = "جاري تحميل المنتجات"; document.getElementById('royalResultDesc').innerText = "يرجى الانتظار قليلاً ثم المحاولة مرة أخرى."; royalRecommendedProduct = null; return;
       }
-
-      // 1. جلب كل منتجات القسم المختار
       let categoryMatch = products.filter(p => (p.category || 'phones') === royalAdvisorData.usage);
-
       if (categoryMatch.length === 0) {
-          document.getElementById('royalResultName').innerText = "نعتذر منك";
-          document.getElementById('royalResultDesc').innerText = "لا توجد منتجات متاحة في هذا القسم حالياً.";
-          document.getElementById('royalResultPrice').innerText = "";
-          document.getElementById('royalResultIcon').innerHTML = `<i class="fa-solid fa-box-open"></i>`;
-          royalRecommendedProduct = null;
-          return;
+          document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "لا توجد منتجات متاحة في هذا القسم حالياً.";
+          document.getElementById('royalResultPrice').innerText = ""; document.getElementById('royalResultIcon').innerHTML = `<i class="fa-solid fa-box-open"></i>`; royalRecommendedProduct = null; return;
       }
 
-      // 2. الفلترة الذكية حسب المواصفات (قراءة الاسم والوصف)
-      let smartMatch = [];
-      const usage = royalAdvisorData.usage;
-      
+      let smartMatch = []; const usage = royalAdvisorData.usage;
       if (usage === 'laptops' || usage === 'phones' || usage === 'tablets') {
           let gamingKeywords = ['gaming', 'rtx', 'gtx', 'ryzen', 'i7', 'i9', 'ألعاب', 'لعبة', 'rog', 'tuf', 'legion'];
           let cameraKeywords = ['camera', 'كاميرا', 'pro', 'ultra', 'max', 'تصوير'];
-          
           categoryMatch.forEach(p => {
               let textToSearch = ((p.name || '') + ' ' + (p.description || '')).toLowerCase();
               if (royalAdvisorData.budget === 'high') {
-                 if (gamingKeywords.some(k => textToSearch.includes(k)) || cameraKeywords.some(k => textToSearch.includes(k))) {
-                     smartMatch.push(p);
-                 }
+                 if (gamingKeywords.some(k => textToSearch.includes(k)) || cameraKeywords.some(k => textToSearch.includes(k))) { smartMatch.push(p); }
               }
           });
           if (smartMatch.length > 0) categoryMatch = smartMatch;
       }
 
-      // 3. الفلترة الدقيقة حسب السعر
       let exactBudgetMatch = [];
       if (royalAdvisorData.budget === 'low') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) < 300);
       else if (royalAdvisorData.budget === 'mid') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) >= 300 && (+p.priceUSD || 0) <= 700);
       else if (royalAdvisorData.budget === 'high') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) > 700);
 
-      // 4. اختيار المنتج النهائي
-      let bestMatch = null;
-      let isClosestMatch = false;
-
+      let bestMatch = null; let isClosestMatch = false;
       if (exactBudgetMatch.length > 0) {
           if (royalAdvisorData.budget === 'high') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0];
           else if (royalAdvisorData.budget === 'low') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; 
@@ -1221,64 +1274,39 @@
           else bestMatch = categoryMatch.sort((a, b) => Math.abs((+a.priceUSD || 0) - 500) - Math.abs((+b.priceUSD || 0) - 500))[0];
       }
 
-      // 5. عرض النتيجة
       if (bestMatch) {
           royalRecommendedProduct = bestMatch;
           document.getElementById('royalResultName').innerText = bestMatch.name || 'جهاز مخصص';
-          
-          let shortDesc = bestMatch.description || 'خيار ممتاز يناسب احتياجاتك';
-          if (shortDesc.length > 60) shortDesc = shortDesc.substring(0, 60) + '...';
+          let shortDesc = bestMatch.description || 'خيار ممتاز يناسب احتياجاتك'; if (shortDesc.length > 60) shortDesc = shortDesc.substring(0, 60) + '...';
           document.getElementById('royalResultDesc').innerText = shortDesc;
-          
           document.getElementById('royalResultPrice').innerText = '$' + (bestMatch.priceUSD || '0');
-          
           const iconContainer = document.getElementById('royalResultIcon');
-          if (bestMatch.image) iconContainer.innerHTML = `<img src="${bestMatch.image}" class="w-full h-full object-contain p-1">`;
-          else iconContainer.innerHTML = `<i class="fa-solid fa-mobile-screen"></i>`;
-
+          if (bestMatch.image) iconContainer.innerHTML = `<img src="${bestMatch.image}" class="w-full h-full object-contain p-1">`; else iconContainer.innerHTML = `<i class="fa-solid fa-mobile-screen"></i>`;
           if (isClosestMatch) document.getElementById('royalResultDesc').innerHTML += `<br><span class="text-cyan-500 text-[9px] block mt-1">هذا أقرب خيار لميزانيتك المتوفرة.</span>`;
       } else {
-          document.getElementById('royalResultName').innerText = "نعتذر منك";
-          document.getElementById('royalResultDesc').innerText = "حدث خطأ في التحليل.";
-          document.getElementById('royalResultPrice').innerText = "";
-          royalRecommendedProduct = null;
+          document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "حدث خطأ في التحليل."; document.getElementById('royalResultPrice').innerText = ""; royalRecommendedProduct = null;
       }
-    }, 1200); // وقت تحميل أقل ليكون أسرع
+    }, 1200);
   }
 
-  // 🔄 4. إعادة التعيين
   function resetRoyalAdvisor() {
-    royalAdvisorData = { usage: '', budget: '', os: '', step: 1 };
-    royalRecommendedProduct = null;
+    royalAdvisorData = { usage: '', budget: '', os: '', step: 1 }; royalRecommendedProduct = null;
     document.getElementById('royalProgressBar').style.width = '33%';
-    document.getElementById('r_step1').classList.remove('hidden');
-    document.getElementById('r_step2').classList.add('hidden');
-    document.getElementById('r_step3').classList.add('hidden');
-    document.getElementById('royalResult').classList.add('hidden');
-    document.getElementById('royalResult').classList.remove('flex');
-    
-    document.querySelectorAll('.royal-option').forEach(btn => {
-        btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10');
-    });
+    document.getElementById('r_step1').classList.remove('hidden'); document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.add('hidden');
+    document.getElementById('royalResult').classList.add('hidden'); document.getElementById('royalResult').classList.remove('flex');
+    document.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); });
   }
 
-  // 🛒 5. الطلب المباشر
   function orderRoyalResult() {
-    if (!royalRecommendedProduct) {
-      alert('عذراً، لم يتم العثور على منتج مناسب.');
-      return;
-    }
-    closeRoyalAdvisor();
-    
-    setTimeout(() => {
-      if (typeof openModal === 'function') {
-        openModal(royalRecommendedProduct.id, royalRecommendedProduct.name);
-      } else {
-        alert('جاري تجهيز طلبك للجهاز: ' + royalRecommendedProduct.name);
-      }
-    }, 300);
+    if (!royalRecommendedProduct) { alert('عذراً، لم يتم العثور على منتج مناسب.'); return; }
+    document.getElementById('royalAdvisorModal').classList.add('hidden'); document.getElementById('royalAdvisorModal').classList.remove('flex');
+    document.getElementById('royalAdvisorContent').classList.remove('scale-100', 'opacity-100'); document.getElementById('royalAdvisorContent').classList.add('scale-95', 'opacity-0');
+
+    if (typeof openModal === 'function') { openModal(royalRecommendedProduct.id, royalRecommendedProduct.name); } 
+    else if (typeof openDetail === 'function') { openDetail(royalRecommendedProduct.id); } 
+    else { alert('جاري تجهيز طلبك للجهاز: ' + royalRecommendedProduct.name); }
   }
 </script>
 
 </body>
-  </html>
+        </html>
