@@ -15,7 +15,7 @@
     .sp-header { flex-shrink: 0; background: rgba(10, 15, 30, 0.8); backdrop-filter: blur(20px); padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; }
     .sp-header-left { display: flex; align-items: center; gap: 10px; }
     
-    /* العنوان بلمعان معدني متحرك وواضح - تم إصلاح مشكلة قص النقاط */
+    /* العنوان بلمعان معدني متحرك وواضح */
     .sp-header h1 { 
         font-size: 15px; 
         font-weight: 900; 
@@ -23,9 +23,9 @@
         align-items: center; 
         gap: 6px; 
         margin: 0; 
-        padding-top: 4px; /* مساحة إضافية لمنع قص النقاط العلوية */
+        padding-top: 4px;
         padding-bottom: 2px;
-        line-height: 1.4; /* زيادة ارتفاع السطر */
+        line-height: 1.4;
         background: linear-gradient(90deg, #D4AF37 0%, #ffffff 25%, #D4AF37 50%, #ffffff 75%, #D4AF37 100%); 
         background-size: 200% auto; 
         -webkit-background-clip: text; 
@@ -73,7 +73,7 @@
     .sp-topic-text small { font-size: 11px; color: var(--text-muted); line-height: 1.2; }
 
     /* ========================================= */
-    /* 🔴 تنسيقات قسم الشكاوى (بدون خط فاصل) 🔴 */
+    /* 🔴 تنسيقات قسم الشكاوى 🔴 */
     /* ========================================= */
     @keyframes pulse-heavy {
         0%, 100% { box-shadow: 0 0 10px rgba(220,38,38,0.2), inset 0 0 15px rgba(220,38,38,0.1); border-color: rgba(220,38,38,0.4); }
@@ -101,7 +101,7 @@
         -webkit-background-clip: text;
         color: transparent;
         filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)) drop-shadow(0 0 8px rgba(255,0,0,0.4));
-        margin: 0 0 4px 0 !important; /* مسافة بسيطة جداً تحت العنوان فقط */
+        margin: 0 0 4px 0 !important;
         padding: 0 !important;
     }
     
@@ -135,6 +135,74 @@
     .admin-shield-icon .ping-dot {
         position: absolute; top: 4px; right: 4px; width: 5px; height: 5px;
         background: #ef4444; border-radius: 50%; animation: blink 1.5s infinite;
+    }
+
+    /* ========================================= */
+    /* 🔴 تصميم الرسالة المخيفة داخل الشات 🔴 */
+    /* ========================================= */
+    @keyframes pulse-red-text {
+        0% { text-shadow: 0 0 5px rgba(255,0,0,0.5); transform: scale(1); }
+        50% { text-shadow: 0 0 15px rgba(255,0,0,1); transform: scale(1.02); }
+        100% { text-shadow: 0 0 5px rgba(255,0,0,0.5); transform: scale(1); }
+    }
+
+    .sp-bubble-complaint {
+        background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%) !important;
+        border: 2px solid #ef4444 !important;
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.4), inset 0 0 10px rgba(239, 68, 68, 0.1) !important;
+        color: #b91c1c !important;
+        max-width: 95% !important;
+    }
+
+    .sp-bubble-complaint .sp-time {
+        color: #7f1d1d !important;
+        opacity: 0.9;
+        font-weight: 800;
+    }
+
+    .complaint-msg-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 5px;
+    }
+
+    .complaint-header {
+        font-size: 15px;
+        font-weight: 900;
+        color: #ff0000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        animation: pulse-red-text 1.5s infinite alternate;
+    }
+
+    .complaint-header i {
+        color: #ff0000;
+        font-size: 18px;
+        filter: drop-shadow(0 0 5px #ff0000);
+    }
+
+    .complaint-body {
+        font-size: 13px;
+        font-weight: 800;
+        color: #991b1b;
+        line-height: 1.6;
+    }
+
+    .complaint-body b {
+        background: #000;
+        color: #ff4d4d;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 14px;
+        letter-spacing: 1px;
+        display: inline-block;
+        margin-top: 4px;
+        box-shadow: inset 0 0 5px rgba(255,0,0,0.5);
     }
 
     /* ========================================= */
@@ -189,7 +257,6 @@
     <div id="topicsView" class="sp-view active">
       <div class="sp-welcome"><h2>أهلاً بك في مركز الخدمة</h2><p>اختر القسم المناسب لبدء محادثة فورية مع الإدارة</p></div>
       
-      <!-- زر استئناف المحادثة السابقة -->
       <div id="resumeChatCard" class="sp-topic-card" onclick="showChat()" style="display: none; border-color: var(--gold); background: rgba(212, 175, 55, 0.1); margin-bottom: 15px;">
         <div class="sp-topic-icon" style="background: var(--gold); color: #0f172a;"><i class="fa-solid fa-comments"></i></div>
         <div class="sp-topic-text"><strong style="color: var(--gold);">استئناف المحادثة السابقة</strong><small>لديك محادثة قيد المعالجة</small></div>
@@ -218,14 +285,13 @@
           <div class="sp-topic-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="sp-topic-text"><strong>طلب جهاز</strong><small>نوفر لك أي جهاز تريده</small></div><i class="fa-solid fa-chevron-left sp-arrow" style="color:#CBD5E1;font-size:10px;"></i>
         </div>
 
-        <!-- 🟢 زر استفسارات أخرى -->
         <div class="sp-topic-card" onclick="startChat('استفسارات أخرى')">
           <div class="sp-topic-icon"><i class="fa-solid fa-circle-question"></i></div>
           <div class="sp-topic-text"><strong>استفسارات أخرى</strong><small>لأي سؤال أو خدمة إضافية تريدها</small></div>
           <i class="fa-solid fa-chevron-left sp-arrow" style="color:#CBD5E1;font-size:10px;"></i>
         </div>
 
-        <!-- 🔴 قسم الشكاوى (بدون خط فاصل) -->
+        <!-- 🔴 قسم الشكاوى -->
         <div class="sp-topic-card sp-complaint-card" onclick="startChat('قسم الشكاوى')">
           <div class="admin-shield-icon">
             <i class="fa-solid fa-shield-halved"></i>
@@ -342,8 +408,24 @@
           setTimeout(() => {
               document.getElementById('typingIndicator')?.remove();
               let welcomeMsg = `أهلاً بك في إدارة Digital Pro 👑<br>تم استلام طلبك بخصوص (<b>${topic}</b>).<br>سيتواصل معك المسؤول قريباً جداً.`;
+              
+              // تصميم رسالة الشكاوى الجديدة
               if(topic === 'قسم الشكاوى') {
-                  welcomeMsg = `⚠️ <b>تم تفعيل بروتوكول الشكاوى</b> ⚠️<br>أهلاً بك في إدارة الرقابة والمخالفات.<br>تم تسجيل شكواك تحت الرقم السري (<b>${chatId}</b>).<br>سيتم مراجعة الشكوى بسرية تامة من قبل الإدارة العليا.`;
+                  welcomeMsg = `
+                    <div class="complaint-msg-wrapper">
+                        <div class="complaint-header">
+                            <i class="fa-solid fa-user-shield"></i>
+                            ⚠️ تم تفعيل بروتوكول الشكاوى ⚠️
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="complaint-body">
+                            أهلاً بك في إدارة الرقابة والمخالفات.<br>
+                            تم تسجيل شكواك تحت الرقم السري:<br>
+                            <b>${chatId}</b><br>
+                            سيتم مراجعة الشكوى بسرية تامة من قبل الإدارة العليا.
+                        </div>
+                    </div>
+                  `;
               }
               appendMessage(welcomeMsg, 'admin', null, 'auto-reply-' + Date.now());
           }, 1200); 
@@ -387,6 +469,12 @@
       row.className = `sp-msg-row ${sender === 'user' ? 'sp-msg-user' : (sender === 'system' ? 'sp-msg-system' : 'sp-msg-admin')}`;
       const bubble = document.createElement('div');
       bubble.className = 'sp-bubble';
+
+      // اكتشاف تلقائي لرسالة الشكوى لتطبيق التصميم الأبيض اللامع
+      if (sender === 'admin' && text.includes('تم تفعيل بروتوكول الشكاوى')) {
+          bubble.classList.add('sp-bubble-complaint');
+      }
+
       const time = timeString || new Date().toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'});
       bubble.innerHTML = `${text} ${sender !== 'system' ? `<span class="sp-time">${time}</span>` : ''}`;
       row.appendChild(bubble);
