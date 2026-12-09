@@ -37,7 +37,6 @@
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-brand/20 text-white font-bold text-sm border-r-2 border-brand transition-all" onclick="showTab('products', this)"><i class="fa-solid fa-box text-xs"></i> المنتجات</button>
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('banners', this)"><i class="fa-solid fa-images text-xs"></i> صور الموقع</button>
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('orders', this)"><i class="fa-solid fa-clipboard-list text-xs"></i> الطلبات</button>
-      <!-- زر المحادثات الجديد -->
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('chats', this)"><i class="fa-solid fa-comments text-xs"></i> المحادثات الحية</button>
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('settings', this)"><i class="fa-solid fa-gear text-xs"></i> الإعدادات</button>
     </nav>
@@ -177,9 +176,10 @@
 <script>
 let products = [], settings = {}, orders = [], banners = [];
 
-// --- دوال المحادثة ---
+// --- دوال المحادثة المحدثة ---
 let currentChatId = null;
 let lastMsgCount = 0;
+let adminIsSending = false; // متغير جديد لمنع اختفاء الرسائل أثناء الإرسال
 
 async function loadChats() {
   try {
@@ -211,7 +211,8 @@ async function openChat(id) {
 }
 
 async function fetchAdminMessages() {
-  if(!currentChatId) return;
+  if(!currentChatId || adminIsSending) return; // إيقاف التحديث إذا كان المدير يرسل حالياً
+  
   try {
     const res = await fetch(`/api/chat/messages/${currentChatId}`);
     const messages = await res.json();
@@ -234,12 +235,18 @@ async function fetchAdminMessages() {
 async function sendAdminMessage() {
   const input = document.getElementById('adminInput');
   const text = input.value.trim();
-  if(!text || !currentChatId) return;
+  if(!text || !currentChatId || adminIsSending) return;
+  
+  adminIsSending = true; // تفعيل قفل الإرسال
   input.value = '';
+  
   try {
     await fetch('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId: currentChatId, text, sender: 'admin' }) });
-    fetchAdminMessages();
+    await fetchAdminMessages();
   } catch(e){}
+  
+  // فك القفل بعد 1.5 ثانية لضمان حفظ الرسالة في السيرفر
+  setTimeout(() => { adminIsSending = false; }, 1500);
 }
 // ----------------------
 
@@ -270,7 +277,6 @@ function showTab(name, btn) {
   btn.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-brand/20 text-white font-bold text-sm border-r-2 border-brand transition-all';
   if(window.innerWidth < 768) toggleMenu();
   
-  // إذا تم فتح تبويب المحادثات، قم بتحميل المحادثات فوراً
   if(name === 'chats') { loadChats(); }
 }
 
@@ -454,4 +460,4 @@ setInterval(() => {
 }, 3000);
 </script>
 </body>
-  </html>
+                                                       </html>
