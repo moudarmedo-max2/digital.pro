@@ -22,7 +22,7 @@ if (MONGODB_URI) {
 const StateSchema = new mongoose.Schema({ data: Object });
 const State = mongoose.model('State', StateSchema);
 
-// --- 👑 قاعدة بيانات المحادثات الجديدة 👑 ---
+// --- 👑 قاعدة بيانات المحادثات 👑 ---
 const ChatSchema = new mongoose.Schema({
   chatId: { type: String, required: true, index: true },
   sender: { type: String, enum: ['user', 'admin'], required: true },
@@ -92,7 +92,6 @@ app.use(session({
   cookie: { maxAge: 86400000 }
 }));
 
-// --- دالة إرسال رسائل التلجرام ---
 async function sendTelegramMessage(text) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN || '9180082468:AAGJLj_dLxNqx5X7eQxoEO4_YxJHA2wMgPI';
   const chatId = process.env.TELEGRAM_CHAT_ID || '5785915708';
@@ -133,7 +132,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 const admin = (req, res, next) => req.session.isAdmin ? next() : res.status(401).json({ error: 'غير مصرح' });
 
-// 🔍 رابط تتبع الطلب
 app.get('/api/track/:id', async (req, res) => {
   try {
     const orders = await read('orders');
@@ -171,7 +169,6 @@ app.get('/api/banners', async (req, res) => {
 
 app.get('/api/settings', async (req, res) => { const { adminPassword, ...s } = await read('settings', {}); res.json(s); });
 
-// 👑 تم إضافة خصم المخزون تلقائياً عند الطلب 👑
 app.post('/api/orders', async (req, res) => {
   const orders = await read('orders');
   const { txid, paymentMethod } = req.body;
@@ -195,7 +192,6 @@ app.post('/api/orders', async (req, res) => {
   orders.push(order);
   await write('orders', orders);
 
-  // تحديث المخزون تلقائياً (إنقاص 1)
   try {
     const products = await read('products');
     const productIndex = products.findIndex(p => p.id === order.productId);
@@ -259,7 +255,6 @@ app.put('/api/orders/:id', admin, async (req, res) => {
   if (i < 0) return res.status(404).json({ error: 'غير موجود' });
   orders[i] = { ...orders[i], ...req.body }; await write('orders', orders); res.json(orders[i]);
 });
-// 👑 مسار حذف الطلب (جديد) 👑
 app.delete('/api/orders/:id', admin, async (req, res) => {
   let orders = await read('orders');
   orders = orders.filter(o => o.id !== req.params.id);
@@ -267,12 +262,20 @@ app.delete('/api/orders/:id', admin, async (req, res) => {
   res.json({ ok: true });
 });
 
+// 👑 مسار مسح كل الطلبات (جديد) 👑
+app.delete('/api/orders/all', admin, async (req, res) => {
+  try {
+    await write('orders', []);
+    res.json({ ok: true });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
 app.put('/api/settings', admin, async (req, res) => {
   const current = await read('settings', {}); await write('settings', { ...current, ...req.body }); res.json({ ok: true });
 });
 
 // ==========================================
-// 👑 روابط الكوبونات (جديد) 👑
+// 👑 روابط الكوبونات 👑
 // ==========================================
 app.get('/api/promos', admin, async (req, res) => res.json(await read('promos', [])));
 app.post('/api/promos', admin, async (req, res) => {
@@ -323,7 +326,6 @@ app.get('/api/admin/chats', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// 👑 مسار حذف رسالة (جديد) 👑
 app.delete('/api/chat/message/:msgId', admin, async (req, res) => {
   try {
     await Chat.findByIdAndDelete(req.params.msgId);
@@ -333,5 +335,14 @@ app.delete('/api/chat/message/:msgId', admin, async (req, res) => {
   }
 });
 
-// تشغيل السيرفر
+// 👑 مسار مسح كل المحادثات (جديد) 👑
+app.delete('/api/admin/chats/all', admin, async (req, res) => {
+  try {
+    await Chat.deleteMany({}); 
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.listen(PORT, '0.0.0.0', () => console.log('✅ السيرفر يعمل على المنفذ ' + PORT));
