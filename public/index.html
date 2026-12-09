@@ -843,86 +843,174 @@
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
-<!-- 👑 نظام المحادثة الحية الملكي (شاشة كاملة VIP) 👑 -->
+<!-- 💎 نظام المحادثة الاحترافي (المستوى العالمي) 💎 -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* زر المحادثة (مصغر وأنيق) */
-  .live-chat-btn {
-    position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
-    background: linear-gradient(135deg, #0A192F, #1D4ED8); border: 2px solid #D4AF37;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    color: #D4AF37; font-size: 22px; cursor: pointer; z-index: 99999;
-    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4); transition: all 0.3s ease;
-    animation: pulse-gold 2s infinite;
+  /* زر فتح المحادثة */
+  .lux-chat-btn {
+    position: fixed; bottom: 20px; right: 20px; width: 52px; height: 52px;
+    background: #1D4ED8; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 22px; cursor: pointer; z-index: 99999;
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.3); transition: transform 0.3s ease;
   }
-  .live-chat-btn:hover { transform: scale(1.1) rotate(5deg); }
-  @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+  .lux-chat-btn:hover { transform: scale(1.05); }
 
-  /* نافذة المحادثة الملكية (شاشة كاملة) */
-  .live-chat-window {
-    position: fixed; inset: 0; background: #0F172A; z-index: 999999;
-    display: none; flex-direction: column; font-family: 'Almarai', sans-serif;
-    background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.1), transparent 40%), radial-gradient(circle at bottom left, rgba(29, 78, 216, 0.1), transparent 40%);
+  /* النافذة (احترافية ومصغرة) */
+  .lux-chat-window {
+    position: fixed; bottom: 85px; right: 20px; width: 340px; height: 520px;
+    background: #ffffff; border-radius: 12px; z-index: 99999; display: none;
+    flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    font-family: 'Cairo', sans-serif; overflow: hidden; border: 1px solid #E2E8F0;
+    /* هذا الكود يمنع لوحة المفاتيح من تغطية الشاشة */
+    max-height: calc(100dvh - 100px);
+    transition: height 0.2s ease;
   }
-  .chat-header {
-    background: rgba(10, 25, 47, 0.9); backdrop-filter: blur(10px); padding: 15px 20px;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.3); display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 10;
+
+  /* تعديل النافذة على الهاتف لتصبح درج سفلي أنيق */
+  @media (max-width: 500px) {
+    .lux-chat-window {
+      width: 100%; right: 0; bottom: 0; height: 80dvh; /* ارتفاع ديناميكي */
+      border-radius: 20px 20px 0 0; border-bottom: none;
+    }
+    .lux-chat-btn { bottom: 15px; right: 15px; }
   }
-  .chat-header h3 { color: #D4AF37; margin: 0; font-weight: 900; font-size: 18px; display: flex; align-items: center; gap: 10px;}
-  .chat-header span { color: #10B981; font-size: 11px; display: flex; align-items: center; gap: 4px; background: rgba(16, 185, 129, 0.1); padding: 4px 8px; border-radius: 20px;}
-  .chat-header span::before { content: ''; width: 6px; height: 6px; background: #10B981; border-radius: 50%; display: inline-block; animation: blink 1s infinite; }
-  @keyframes blink { 50% { opacity: 0.5; } }
 
-  .chat-body { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto; width: 100%; }
-  .chat-body::-webkit-scrollbar { width: 6px; }
-  .chat-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+  /* رأس النافذة */
+  .lux-header {
+    background: #0F172A; padding: 16px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .lux-header h3 { color: #fff; margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .lux-header .status { color: #10B981; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+  .lux-header .status::before { content: ''; width: 6px; height: 6px; background: #10B981; border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+  .lux-close { color: #94A3B8; cursor: pointer; font-size: 20px; transition: color 0.2s; }
+  .lux-close:hover { color: #fff; }
 
-  .msg-bubble { max-width: 80%; padding: 12px 18px; border-radius: 16px; font-size: 14px; line-height: 1.6; position: relative; word-wrap: break-word; box-shadow: 0 2px 5px rgba(0,0,0,0.1); animation: fadeIn 0.3s ease; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  .msg-user { align-self: flex-end; background: linear-gradient(135deg, #1D4ED8, #2563EB); color: #fff; border-bottom-right-radius: 4px; border: 1px solid #3B82F6;}
-  .msg-admin { align-self: flex-start; background: #1E293B; color: #E2E8F0; border-bottom-left-radius: 4px; border: 1px solid #334155; }
-  .msg-time { font-size: 10px; color: #94A3B8; margin-top: 6px; display: block; text-align: left; }
+  /* منطقة المحادثة */
+  .lux-body { flex: 1; padding: 15px; overflow-y: auto; background: #F8FAFC; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+  .lux-body::-webkit-scrollbar { width: 4px; }
+  .lux-body::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
 
-  .chat-footer { padding: 15px 20px; background: rgba(10, 25, 47, 0.9); backdrop-filter: blur(10px); border-top: 1px solid rgba(212, 175, 55, 0.3); display: flex; gap: 10px; align-items: center; justify-content: center; }
-  .chat-footer input { flex: 1; max-width: 700px; background: #1E293B; border: 1px solid #334155; color: #fff; padding: 14px 20px; border-radius: 30px; outline: none; font-size: 14px; transition: all 0.3s; }
-  .chat-footer input:focus { border-color: #D4AF37; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
-  .chat-footer button { background: linear-gradient(135deg, #D4AF37, #FFDF00); color: #0A192F; border: none; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; font-size: 18px; box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3); }
-  .chat-footer button:hover { transform: scale(1.1); }
+  /* قائمة الخيارات (احترافية جداً ومقسمة) */
+  .lux-menu-title { color: #94A3B8; font-size: 12px; font-weight: 700; margin: 10px 0 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .lux-menu-list { display: flex; flex-direction: column; background: #fff; border-radius: 12px; border: 1px solid #E2E8F0; overflow: hidden; }
+  .lux-menu-item {
+    display: flex; align-items: center; padding: 14px 16px; gap: 12px; cursor: pointer;
+    border-bottom: 1px solid #F1F5F9; transition: background 0.2s;
+  }
+  .lux-menu-item:last-child { border-bottom: none; }
+  .lux-menu-item:hover { background: #F8FAFC; }
+  .lux-menu-icon { width: 32px; height: 32px; border-radius: 8px; background: #F0F4F8; color: #1D4ED8; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .lux-menu-text { flex: 1; color: #1E293B; font-size: 14px; font-weight: 600; }
+  .lux-menu-arrow { color: #CBD5E1; font-size: 12px; }
 
-  .chat-start-screen { padding: 40px 20px; text-align: center; display: flex; flex-direction: column; gap: 12px; max-width: 500px; margin: 0 auto; width: 100%; }
-  .chat-start-screen p { color: #94A3B8; font-size: 15px; margin-bottom: 20px; line-height: 1.8; }
-  .chat-start-screen button { background: #1E293B; border: 1px solid #334155; color: #fff; padding: 15px; border-radius: 12px; cursor: pointer; transition: all 0.3s; font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 10px; justify-content: flex-start; }
-  .chat-start-screen button:hover { border-color: #D4AF37; color: #D4AF37; background: rgba(212, 175, 55, 0.05); transform: translateX(-5px); }
+  /* فقاعات الرسائل */
+  .lux-msg-row { display: flex; width: 100%; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .lux-msg-user { justify-content: flex-end; }
+  .lux-msg-admin { justify-content: flex-start; }
+  .lux-msg-bubble {
+    max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6;
+    font-weight: 600; position: relative; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .lux-msg-user .lux-msg-bubble { background: #1D4ED8; color: #fff; border-bottom-right-radius: 2px; }
+  .lux-msg-admin .lux-msg-bubble { background: #fff; color: #1E293B; border: 1px solid #E2E8F0; border-bottom-left-radius: 2px; }
+  .lux-msg-time { font-size: 9px; font-weight: 600; margin-top: 4px; display: block; }
+  .lux-msg-user .lux-msg-time { color: #BFDBFE; text-align: left; }
+  .lux-msg-admin .lux-msg-time { color: #94A3B8; text-align: right; }
+
+  /* منطقة الإدخال */
+  .lux-footer { padding: 12px; background: #fff; border-top: 1px solid #E2E8F0; display: flex; gap: 8px; align-items: center; }
+  .lux-footer input {
+    flex: 1; background: #F1F5F9; border: 1px solid transparent; color: #1E293B;
+    padding: 12px 16px; border-radius: 24px; outline: none; font-size: 13px; font-family: 'Cairo', sans-serif;
+    font-weight: 600; transition: all 0.2s;
+  }
+  .lux-footer input:focus { border-color: #1D4ED8; background: #fff; }
+  .lux-footer button {
+    background: #1D4ED8; color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: transform 0.2s; flex-shrink: 0;
+  }
+  .lux-footer button:hover { transform: scale(1.05); }
 </style>
 
-<div class="live-chat-btn" onclick="toggleLiveChat()"><i class="fa-solid fa-headset"></i></div>
+<div class="lux-chat-btn" onclick="toggleLuxChat()">
+  <i class="fa-solid fa-comment-dots"></i>
+</div>
 
-<div id="liveChatWindow" class="live-chat-window">
-  <div class="chat-header">
-    <div><h3><i class="fa-solid fa-crown" style="font-size: 16px;"></i> الدعم الملكي المباشر</h3></div>
-    <div style="display: flex; align-items: center; gap: 15px;">
-      <span>متصل الآن</span>
-      <i class="fa-solid fa-xmark" style="color: #94A3B8; cursor: pointer; font-size: 24px;" onclick="toggleLiveChat()"></i>
+<div id="luxChatWindow" class="lux-chat-window">
+  <div class="lux-header">
+    <div>
+      <h3>الدعم الفني</h3>
+      <div class="status">متصل الآن</div>
+    </div>
+    <i class="fa-solid fa-xmark lux-close" onclick="toggleLuxChat()"></i>
+  </div>
+
+  <div class="lux-body" id="luxChatBody">
+    <!-- شاشة البداية -->
+    <div id="luxStartScreen">
+      <div style="text-align: center; padding: 20px 0;">
+        <div style="width: 56px; height: 56px; background: #F0F4F8; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; color: #1D4ED8; font-size: 24px;">
+          <i class="fa-solid fa-headset"></i>
+        </div>
+        <h2 style="color: #0F172A; font-size: 18px; font-weight: 800; margin: 0 0 5px;">أهلاً بك في Digital Pro</h2>
+        <p style="color: #64748B; font-size: 13px; font-weight: 600; margin: 0;">اختر الخدمة التي تناسبك للبدء</p>
+      </div>
+
+      <div class="lux-menu-title">الألعاب والحسابات</div>
+      <div class="lux-menu-list">
+        <div class="lux-menu-item" onclick="startLuxChat('أريد شراء حساب لعبة')">
+          <div class="lux-menu-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <div class="lux-menu-text">شراء حساب لعبة</div>
+          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
+        </div>
+        <div class="lux-menu-item" onclick="startLuxChat('أريد بيع حساب لعبة')">
+          <div class="lux-menu-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <div class="lux-menu-text">بيع حساب لعبة</div>
+          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
+        </div>
+        <div class="lux-menu-item" onclick="startLuxChat('أريد شحن ألعاب')">
+          <div class="lux-menu-icon"><i class="fa-solid fa-gamepad"></i></div>
+          <div class="lux-menu-text">شحن ألعاب</div>
+          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
+        </div>
+      </div>
+
+      <div class="lux-menu-title">الخدمات الرقمية</div>
+      <div class="lux-menu-list">
+        <div class="lux-menu-item" onclick="startLuxChat('أريد برمجة موقع VIP')">
+          <div class="lux-menu-icon"><i class="fa-solid fa-code"></i></div>
+          <div class="lux-menu-text">برمجة موقع VIP</div>
+          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
+        </div>
+        <div class="lux-menu-item" onclick="startLuxChat('أبحث عن جهاز غير متوفر')">
+          <div class="lux-menu-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <div class="lux-menu-text">طلب جهاز غير متوفر</div>
+          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
+        </div>
+      </div>
+      
+      <div class="lux-menu-title">أخرى</div>
+      <div class="lux-menu-list" style="margin-bottom: 20px;">
+        <div class="lux-menu-item" onclick="startLuxChat('استفسار آخر')">
+          <div class="lux-menu-icon"><i class="fa-solid fa-circle-question"></i></div>
+          <div class="lux-menu-text">استفسار عام</div>
+          <i class="fa-solid fa-chevron-left lux-menu-arrow"></i>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="chat-body" id="chatBody">
-    <div id="chatStartScreen" class="chat-start-screen">
-      <p>مرحباً بك في <b style="color:#D4AF37">Digital Pro</b> 👑<br>نحن هنا لخدمتك على مدار الساعة. كيف يمكننا مساعدتك اليوم؟</p>
-      <button onclick="startChat('أريد شراء حساب لعبة')"><i class="fa-solid fa-gamepad text-brand"></i> شراء حساب لعبة</button>
-      <button onclick="startChat('أريد بيع حساب لعبة')"><i class="fa-solid fa-money-bill-trend-up text-green-500"></i> بيع حساب لعبة</button>
-      <button onclick="startChat('أريد شحن ألعاب')"><i class="fa-solid fa-gem text-purple-500"></i> شحن ألعاب (ببجي، فري فاير)</button>
-      <button onclick="startChat('أبحث عن جهاز غير موجود')"><i class="fa-solid fa-mobile-screen-button text-orange-500"></i> طلب جهاز غير موجود بالموقع</button>
-      <button onclick="startChat('استفسار عام')"><i class="fa-solid fa-comments text-blue-400"></i> استفسار عام</button>
-    </div>
-  </div>
-  <div class="chat-footer" id="chatFooter" style="display: none;">
-    <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." onkeypress="handleEnter(event)">
-    <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+
+  <div class="lux-footer" id="luxChatFooter" style="display: none;">
+    <input type="text" id="luxChatInput" placeholder="اكتب رسالتك هنا..." onkeypress="handleLuxEnter(event)">
+    <button onclick="sendLuxMessage()"><i class="fa-solid fa-paper-plane"></i></button>
   </div>
 </div>
 
 <script>
-  function playChatSound(type) {
+  // --- الأصوات الاحترافية ---
+  function playLuxSound(type) {
     try {
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
@@ -934,82 +1022,131 @@
     } catch(e) {}
   }
 
-  let chatId = localStorage.getItem('royalChatId') || null;
-  let lastMessageCount = 0;
-  let isSending = false; // منع الاختفاء أثناء الإرسال
+  // --- إدارة المحادثة ---
+  let luxChatId = localStorage.getItem('luxChatId') || null;
+  let isLuxSending = false;
+  let lastLuxMsgCount = 0;
 
-  function toggleLiveChat() {
-    const win = document.getElementById('liveChatWindow');
-    win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
-    if (win.style.display === 'flex') {
-      document.body.style.overflow = 'hidden'; // منع تمرير الموقع بالخلفية
-      if (!chatId) document.getElementById('chatStartScreen').style.display = 'flex';
-      else { document.getElementById('chatStartScreen').style.display = 'none'; document.getElementById('chatFooter').style.display = 'flex'; fetchMessages(); }
-    } else {
-      document.body.style.overflow = 'auto';
+  // 🛠️ كود حل مشكلة لوحة المفاتيح في الهواتف
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const win = document.getElementById('luxChatWindow');
+      if (win.style.display === 'flex' && window.innerWidth <= 500) {
+        // تقليص ارتفاع النافذة لتناسب لوحة المفاتيح المفتوحة
+        win.style.height = `${window.visualViewport.height - 10}px`; 
+      }
+    });
+  }
+
+  function toggleLuxChat() {
+    const win = document.getElementById('luxChatWindow');
+    const isHidden = win.style.display === 'none' || win.style.display === '';
+    win.style.display = isHidden ? 'flex' : 'none';
+    
+    // إعادة ضبط الارتفاع عند الإغلاق
+    if (!isHidden && window.innerWidth <= 500) {
+      win.style.height = '80dvh';
+    }
+
+    if (isHidden) {
+      if (!luxChatId) {
+        document.getElementById('luxStartScreen').style.display = 'block';
+        document.getElementById('luxChatFooter').style.display = 'none';
+        document.getElementById('luxChatBody').innerHTML = '';
+        document.getElementById('luxChatBody').appendChild(document.getElementById('luxStartScreen'));
+      } else {
+        document.getElementById('luxStartScreen').style.display = 'none';
+        document.getElementById('luxChatFooter').style.display = 'flex';
+        document.getElementById('luxChatBody').innerHTML = ''; 
+        lastLuxMsgCount = 0;
+        fetchLuxMessages();
+      }
     }
   }
 
-  function startChat(topic) {
-    chatId = 'CHAT-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
-    localStorage.setItem('royalChatId', chatId);
-    document.getElementById('chatStartScreen').style.display = 'none';
-    document.getElementById('chatFooter').style.display = 'flex';
-    sendMessageToServer(topic, true);
+  function startLuxChat(topic) {
+    luxChatId = 'CHAT-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+    localStorage.setItem('luxChatId', luxChatId);
+    document.getElementById('luxStartScreen').style.display = 'none';
+    document.getElementById('luxChatFooter').style.display = 'flex';
+    document.getElementById('luxChatBody').innerHTML = '';
+    lastLuxMsgCount = 0;
+    
+    appendLuxMessage(topic, 'user');
+    sendLuxMessageToServer(topic, true);
   }
 
-  function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+  function handleLuxEnter(e) { if (e.key === 'Enter') sendLuxMessage(); }
 
-  async function sendMessage() {
-    const input = document.getElementById('chatInput'); const text = input.value.trim();
-    if (!text || !chatId || isSending) return;
+  async function sendLuxMessage() {
+    const input = document.getElementById('luxChatInput'); 
+    const text = input.value.trim();
+    if (!text || !luxChatId || isLuxSending) return;
     
-    isSending = true;
-    input.value = ''; playChatSound('send');
-    appendMessage(text, 'user', new Date().toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'}));
+    isLuxSending = true;
+    input.value = ''; 
+    playLuxSound('send');
     
-    await sendMessageToServer(text, false);
+    appendLuxMessage(text, 'user');
+    await sendLuxMessageToServer(text, false);
     
-    // انتظار ثانيتين قبل السماح بجلب الرسائل من السيرفر لضمان حفظها
-    setTimeout(() => { isSending = false; }, 2000);
+    setTimeout(() => { isLuxSending = false; }, 1500);
   }
 
-  async function sendMessageToServer(text, isFirst) {
+  async function sendLuxMessageToServer(text, isFirst) {
     try {
-      await fetch('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId, text, sender: 'user' }) });
-      if (isFirst) fetchMessages(); 
+      await fetch('/api/chat/send', { 
+        method: 'POST', 
+        headers: { 'Content-Type': 'application/json' }, 
+        body: JSON.stringify({ chatId: luxChatId, text, sender: 'user' }) 
+      });
+      if (isFirst) setTimeout(fetchLuxMessages, 500);
     } catch (e) {}
   }
 
-  function appendMessage(text, type, time) {
-    const body = document.getElementById('chatBody'); const div = document.createElement('div');
-    div.className = `msg-bubble ${type === 'user' ? 'msg-user' : 'msg-admin'}`;
-    div.innerHTML = `${text} <span class="msg-time">${time}</span>`;
-    body.appendChild(div); body.scrollTop = body.scrollHeight;
+  function appendLuxMessage(text, sender, timeString) {
+    const body = document.getElementById('luxChatBody');
+    const row = document.createElement('div');
+    row.className = `lux-msg-row ${sender === 'user' ? 'lux-msg-user' : 'lux-msg-admin'}`;
+    
+    const bubble = document.createElement('div');
+    bubble.className = 'lux-msg-bubble';
+    
+    const time = timeString || new Date().toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'});
+    bubble.innerHTML = `${text} <span class="lux-msg-time">${time}</span>`;
+    
+    row.appendChild(bubble);
+    body.appendChild(row);
+    body.scrollTop = body.scrollHeight;
   }
 
-  async function fetchMessages() {
-    if (!chatId || isSending) return; // لا تجلب إذا كان يرسل حالياً
+  async function fetchLuxMessages() {
+    if (!luxChatId || isLuxSending) return;
     try {
-      const res = await fetch(`/api/chat/messages/${chatId}`);
+      const res = await fetch(`/api/chat/messages/${luxChatId}`);
       const messages = await res.json();
       
-      // إذا تغير عدد الرسائل، قم بتحديث الشاشة
-      if (messages.length !== lastMessageCount) {
-        const body = document.getElementById('chatBody'); 
-        body.innerHTML = ''; 
-        document.getElementById('chatStartScreen').style.display = 'none';
-        messages.forEach(msg => { 
-            appendMessage(msg.text, msg.sender, new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'})); 
-        });
-        if (lastMessageCount > 0 && messages[messages.length - 1].sender === 'admin') playChatSound('receive');
-        lastMessageCount = messages.length;
+      if (messages.length > lastLuxMsgCount) {
+        if (lastLuxMsgCount === 0 && messages.length > 0) {
+          document.getElementById('luxChatBody').innerHTML = '';
+        }
+
+        for (let i = lastLuxMsgCount; i < messages.length; i++) {
+          const msg = messages[i];
+          if (msg.sender === 'user' && isLuxSending) continue;
+          appendLuxMessage(msg.text, msg.sender, new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'}));
+        }
+        
+        if (lastLuxMsgCount > 0 && messages[messages.length - 1].sender === 'admin') {
+            playLuxSound('receive');
+        }
+        lastLuxMsgCount = messages.length;
       }
     } catch (e) {}
   }
   
   setInterval(() => { 
-    if (chatId && document.getElementById('liveChatWindow').style.display === 'flex') fetchMessages(); 
+    if (luxChatId && document.getElementById('luxChatWindow').style.display === 'flex') fetchLuxMessages(); 
   }, 3000);
 </script>
 </script>
