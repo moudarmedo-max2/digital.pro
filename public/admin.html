@@ -16,23 +16,22 @@
 </script>
 <style>
   body { font-family: 'Tajawal', sans-serif; background-color: #050A15; color: #E2E8F0; overflow-x: hidden; }
-  /* تأثير الزجاج الملكي */
   .glass-panel { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); }
   .glass-nav { background: rgba(10, 15, 30, 0.9); border-left: 1px solid rgba(255, 255, 255, 0.05); }
   .glow-text-gold { text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
   .glow-text-cyan { text-shadow: 0 0 10px rgba(6, 182, 212, 0.5); }
   
-  /* شريط تمرير مخصص */
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: #0A192F; }
   ::-webkit-scrollbar-thumb { background: #1E3A8A; border-radius: 10px; }
   ::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
 
-  /* أنيميشن النبض للشكاوى */
   @keyframes pulse-red { 0%, 100% { box-shadow: 0 0 10px rgba(220,38,38,0.3); border-color: rgba(220,38,38,0.5); } 50% { box-shadow: 0 0 25px rgba(220,38,38,0.8); border-color: rgba(255,0,0,1); } }
   .alert-complaint { animation: pulse-red 2s infinite; border-width: 2px; }
 
   .tab-active { background: linear-gradient(90deg, rgba(212, 175, 55, 0.15) 0%, transparent 100%); border-right: 4px solid #D4AF37; color: #fff; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 100; align-items: center; justify-content: center; }
+  .modal.active { display: flex; }
 </style>
 </head>
 <body class="flex h-screen overflow-hidden">
@@ -94,18 +93,18 @@
       <!-- 1. لوحة القيادة -->
       <div id="tab-dashboard" class="tab-content block space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="glass-panel p-5 rounded-2xl border-r-4 border-gold relative overflow-hidden">
-            <div class="absolute -right-4 -top-4 text-6xl text-gold/10"><i class="fa-solid fa-sack-dollar"></i></div>
+          <div class="glass-panel p-5 rounded-2xl border-r-4 border-gold relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 text-6xl text-gold/10 group-hover:scale-110 transition-transform"><i class="fa-solid fa-sack-dollar"></i></div>
             <p class="text-slate-400 text-xs font-bold mb-1">إجمالي الطلبات</p>
             <h3 class="text-3xl font-extrabold text-white glow-text-gold" id="statOrders">0</h3>
           </div>
-          <div class="glass-panel p-5 rounded-2xl border-r-4 border-cyan relative overflow-hidden">
-            <div class="absolute -right-4 -top-4 text-6xl text-cyan/10"><i class="fa-solid fa-users"></i></div>
+          <div class="glass-panel p-5 rounded-2xl border-r-4 border-cyan relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 text-6xl text-cyan/10 group-hover:scale-110 transition-transform"><i class="fa-solid fa-users"></i></div>
             <p class="text-slate-400 text-xs font-bold mb-1">المحادثات النشطة</p>
             <h3 class="text-3xl font-extrabold text-white glow-text-cyan" id="statChats">0</h3>
           </div>
-          <div class="glass-panel p-5 rounded-2xl border-r-4 border-red-500 relative overflow-hidden">
-            <div class="absolute -right-4 -top-4 text-6xl text-red-500/10"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="glass-panel p-5 rounded-2xl border-r-4 border-red-500 relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 text-6xl text-red-500/10 group-hover:scale-110 transition-transform"><i class="fa-solid fa-triangle-exclamation"></i></div>
             <p class="text-slate-400 text-xs font-bold mb-1">أجهزة أوشكت على النفاد</p>
             <h3 class="text-3xl font-extrabold text-white" id="statLowStock">0</h3>
           </div>
@@ -229,11 +228,27 @@
   </main>
 </div>
 
+<!-- مودال تعديل المنتج -->
+<div id="editProductModal" class="modal">
+  <div class="glass-panel p-6 rounded-2xl w-full max-w-md relative border border-gold/30">
+    <button onclick="closeEditModal()" class="absolute top-3 left-3 text-red-400 hover:text-red-300"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <h3 class="text-sm font-extrabold text-gold mb-4"><i class="fa-solid fa-pen-to-square"></i> تعديل المنتج</h3>
+    <input type="hidden" id="editId">
+    <div class="space-y-3">
+      <input id="editName" placeholder="اسم المنتج" class="w-full bg-[#050A15] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-gold">
+      <input id="editPriceUSD" type="number" placeholder="السعر $" class="w-full bg-[#050A15] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-gold" dir="ltr">
+      <input id="editStock" type="number" placeholder="المخزون" class="w-full bg-[#050A15] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-gold" dir="ltr">
+      <textarea id="editDesc" placeholder="الوصف..." rows="2" class="w-full bg-[#050A15] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-gold"></textarea>
+    </div>
+    <button onclick="saveEditProduct()" class="mt-4 w-full bg-gradient-to-r from-gold to-yellow-600 text-slate-900 font-bold py-2.5 rounded-xl hover:shadow-[0_0_15px_rgba(212,175,55,0.5)] transition-all text-xs">حفظ التعديلات</button>
+  </div>
+</div>
+
 <script>
 // ==========================================
 // 1. المتغيرات والتهيئة
 // ==========================================
-let products = [], settings = {}, orders = [], banners = [], chats = [], promos = [];
+let products = [], settings = {}, orders = [], chats = [], promos = [];
 let currentChatId = null, lastMsgCount = 0, adminIsSending = false;
 let chartInstance = null;
 let currentFilter = 'all';
@@ -278,13 +293,10 @@ function showTab(name, btn) {
 // ==========================================
 async function loadAll() {
   try {
-    const pRes = await fetch('/api/products').then(r=>r.json());
-    products = Array.isArray(pRes) ? pRes : [];
+    products = await fetch('/api/products').then(r=>r.json());
     settings = await fetch('/api/settings').then(r=>r.json());
     orders = await fetch('/api/orders').then(r=>r.json());
-    
-    // Mock Promos (إذا لم يكن هناك باك إند للكوبونات، نستخدم localStorage)
-    promos = JSON.parse(localStorage.getItem('dp_promos') || '[]');
+    promos = await fetch('/api/promos').then(r=>r.json()); // ربط الكوبونات بالسيرفر
 
     renderProducts(); renderOrders(); fillSettings(); renderPromos(); updateDashboardStats();
   } catch(e) { console.error('Error loading data', e); }
@@ -296,7 +308,6 @@ async function loadAll() {
 function updateDashboardStats() {
   document.getElementById('statOrders').innerText = orders.length;
   
-  // حساب المخزون
   const lowStock = products.filter(p => (p.stock || 0) <= 3);
   document.getElementById('statLowStock').innerText = lowStock.length;
   document.getElementById('lowStockList').innerHTML = lowStock.map(p => `
@@ -306,7 +317,6 @@ function updateDashboardStats() {
     </div>
   `).join('') || '<p class="text-xs text-slate-500">المخزون بحالة جيدة حالياً.</p>';
 
-  // رسم المخطط البياني
   const ctx = document.getElementById('salesChart').getContext('2d');
   if(chartInstance) chartInstance.destroy();
   
@@ -316,7 +326,7 @@ function updateDashboardStats() {
       labels: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
       datasets: [{
         label: 'الطلبات',
-        data: [12, 19, 3, 5, 2, 3, 10], // بيانات تجريبية (يمكن ربطها بالباك إند)
+        data: [12, 19, 3, 5, 2, 3, 10], // بيانات تجريبية
         borderColor: '#D4AF37',
         backgroundColor: 'rgba(212, 175, 55, 0.1)',
         borderWidth: 2,
@@ -336,17 +346,16 @@ function updateDashboardStats() {
 }
 
 // ==========================================
-// 4. المحادثات (السيطرة الكاملة)
+// 4. المحادثات
 // ==========================================
 async function loadChats() {
   try {
     const res = await fetch('/api/admin/chats');
     chats = await res.json();
     
-    // تصنيف المحادثات
     chats.forEach(c => {
       if(c._id.includes('SUP')) c.type = 'complaint';
-      else if(c.topic && (c.topic.includes('طلب') || c.topic.includes('حساب'))) c.type = 'order';
+      else if(c.lastMessage && (c.lastMessage.includes('طلب') || c.lastMessage.includes('حساب'))) c.type = 'order';
       else c.type = 'inquiry';
     });
 
@@ -412,10 +421,8 @@ async function fetchAdminMessages() {
         const div = document.createElement('div');
         div.className = `max-w-[85%] p-3 rounded-xl text-sm shadow-sm relative group ${isUser ? 'self-start bg-slate-800 border border-slate-700 text-white' : 'self-end bg-gold text-slate-900'}`;
         
-        // زر حذف الرسالة
         let deleteBtn = `<button onclick="deleteMessage('${msg._id}')" class="absolute -left-8 top-2 text-red-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-trash-can text-xs"></i></button>`;
 
-        // إذا كانت الرسالة شكوى، نعطيها تصميماً أحمر
         if(msg.text.includes('تم تفعيل بروتوكول الشكاوى')) {
             div.className = 'self-start w-full bg-red-950 border border-red-600 text-red-100 p-4 rounded-xl text-sm shadow-[0_0_15px_rgba(220,38,38,0.3)] relative group';
         }
@@ -446,12 +453,11 @@ function sendQuickReply(text) {
   sendAdminMessage();
 }
 
-// حذف رسالة
 async function deleteMessage(msgId) {
   if(!confirm('حذف هذه الرسالة نهائياً؟')) return;
   try {
     await fetch(`/api/chat/message/${msgId}`, { method: 'DELETE' });
-    lastMsgCount = 0; // لإجبار التحديث
+    lastMsgCount = 0; 
     fetchAdminMessages();
   } catch(e) { alert('حدث خطأ أثناء الحذف'); }
 }
@@ -469,7 +475,7 @@ async function endCurrentChat() {
 }
 
 // ==========================================
-// 5. الطلبات (التحكم بالحذف)
+// 5. الطلبات
 // ==========================================
 function renderOrders() {
   const container = document.getElementById('ordersList');
@@ -480,7 +486,12 @@ function renderOrders() {
     let statusColor = o.status === 'pending' ? 'bg-orange-900/50 text-orange-400' : o.status === 'approved' ? 'bg-green-900/50 text-green-400' : 'bg-red-900/50 text-red-400';
     return `
     <div class="glass-panel p-4 rounded-xl relative group border-l-4 ${o.status === 'pending' ? 'border-orange-500' : 'border-green-500'}">
-      <button onclick="deleteOrder('${o.id}')" class="absolute top-2 left-2 text-red-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-trash"></i></button>
+      <!-- أزرار التحكم العليا -->
+      <div class="absolute top-2 left-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+        <button onclick="copyOrderDetails('${o.id}')" class="text-cyan hover:text-white" title="نسخ التفاصيل"><i class="fa-solid fa-copy"></i></button>
+        <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:text-red-400" title="حذف الطلب"><i class="fa-solid fa-trash"></i></button>
+      </div>
+
       <div class="flex justify-between items-start mb-2 border-b border-slate-800 pb-2">
         <div>
           <h4 class="font-extrabold text-white text-sm">${o.customerName}</h4>
@@ -502,9 +513,22 @@ function renderOrders() {
   }).join('');
 }
 
+function copyOrderDetails(id) {
+  const o = orders.find(x => x.id === id);
+  const p = products.find(x => x.id === o.productId);
+  const text = `مرحباً ${o.customerName} 👋\nتفاصيل طلبك في Digital Pro:\n📦 الجهاز: ${p ? p.name : 'غير محدد'}\n💰 الدفعة الأولى: $${o.downPayment}\n📅 عدد الأشهر: ${o.months}\n📍 المدينة: ${o.city}\n\nشكراً لثقتك بنا!`;
+  navigator.clipboard.writeText(text);
+  alert('تم نسخ التفاصيل بنجاح! يمكنك لصقها في الواتساب.');
+}
+
 async function deleteOrder(id) {
   if(!confirm('هل أنت متأكد من حذف هذا الطلب نهائياً؟')) return;
   await fetch('/api/orders/'+id, {method:'DELETE'});
+  loadAll();
+}
+
+async function updateStatus(id, status) {
+  await fetch('/api/orders/'+id, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ status }) });
   loadAll();
 }
 
@@ -531,7 +555,7 @@ function printInvoice(id) {
 }
 
 // ==========================================
-// 6. المنتجات والمخزون
+// 6. المنتجات والمخزون (مع خيار التعديل)
 // ==========================================
 function renderProducts() {
   const container = document.getElementById('productsList');
@@ -555,7 +579,12 @@ function renderProducts() {
             <span class="text-[9px] text-slate-400">${stock}</span>
         </div>
       </div>
-      <button onclick="deleteProduct('${p.id}')" class="absolute top-2 left-2 text-red-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fa-solid fa-trash"></i></button>
+      
+      <!-- أزرار التعديل والحذف -->
+      <div class="absolute top-2 left-2 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+        <button onclick="openEditProduct('${p.id}')" class="text-cyan hover:text-white"><i class="fa-solid fa-pen-to-square"></i></button>
+        <button onclick="deleteProduct('${p.id}')" class="text-red-500 hover:text-red-400"><i class="fa-solid fa-trash"></i></button>
+      </div>
     </div>`;
   }).join('');
 }
@@ -583,12 +612,46 @@ async function addProduct() {
   loadAll();
 }
 
+function openEditProduct(id) {
+  const p = products.find(x => x.id === id);
+  if(!p) return;
+  document.getElementById('editId').value = p.id;
+  document.getElementById('editName').value = p.name;
+  document.getElementById('editPriceUSD').value = p.priceUSD;
+  document.getElementById('editStock').value = p.stock || 10;
+  document.getElementById('editDesc').value = p.description || '';
+  document.getElementById('editProductModal').classList.add('active');
+}
+
+function closeEditModal() {
+  document.getElementById('editProductModal').classList.remove('active');
+}
+
+async function saveEditProduct() {
+  const id = document.getElementById('editId').value;
+  const name = document.getElementById('editName').value;
+  const priceUSD = +document.getElementById('editPriceUSD').value;
+  const stock = +document.getElementById('editStock').value;
+  const description = document.getElementById('editDesc').value;
+
+  if (!name || priceUSD <= 0) return alert('أدخل الاسم والسعر');
+
+  await fetch('/api/products/' + id, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ name, priceUSD, stock, description })
+  });
+  
+  closeEditModal();
+  loadAll();
+}
+
 async function deleteProduct(id) {
-  if(confirm('حذف المنتج؟')) { await fetch('/api/products/'+id, {method:'DELETE'}); loadAll(); }
+  if(confirm('حذف المنتج نهائياً؟')) { await fetch('/api/products/'+id, {method:'DELETE'}); loadAll(); }
 }
 
 // ==========================================
-// 7. الكوبونات والإشعارات
+// 7. الكوبونات
 // ==========================================
 function renderPromos() {
     const list = document.getElementById('promosList');
@@ -603,23 +666,29 @@ function renderPromos() {
     `).join('') || '<p class="text-xs text-slate-500">لا توجد كوبونات نشطة.</p>';
 }
 
-function addPromo() {
+async function addPromo() {
     const code = document.getElementById('promoCode').value.toUpperCase();
     const discount = +document.getElementById('promoDiscount').value;
     if(!code || !discount) return alert('أدخل الكود ونسبة الخصم');
     
-    promos.push({ code, discount, limit: document.getElementById('promoLimit').value || 100 });
-    localStorage.setItem('dp_promos', JSON.stringify(promos));
-    renderPromos();
+    await fetch('/api/promos', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ code, discount, limit: document.getElementById('promoLimit').value || 100 })
+    });
+    loadAll();
     document.getElementById('promoCode').value = ''; document.getElementById('promoDiscount').value = '';
 }
 
-function deletePromo(code) {
-    promos = promos.filter(p => p.code !== code);
-    localStorage.setItem('dp_promos', JSON.stringify(promos));
-    renderPromos();
+async function deletePromo(code) {
+    if(!confirm('حذف الكوبون؟')) return;
+    await fetch('/api/promos/' + code, { method: 'DELETE' });
+    loadAll();
 }
 
+// ==========================================
+// 8. إشعارات Push والإعدادات
+// ==========================================
 async function sendPushNotification() {
     if (!('serviceWorker' in navigator)) return alert('المتصفح لا يدعم الإشعارات');
     const title = document.getElementById('pushTitle').value;
@@ -640,9 +709,6 @@ async function sendPushNotification() {
     } catch(e) { alert('فشل إرسال الإشعار'); }
 }
 
-// ==========================================
-// 8. الإعدادات
-// ==========================================
 function fillSettings() {
   document.getElementById('sSiteName').value = settings.siteName || '';
   document.getElementById('sPhone').value = settings.phone || '';
