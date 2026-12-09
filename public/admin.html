@@ -37,6 +37,8 @@
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-brand/20 text-white font-bold text-sm border-r-2 border-brand transition-all" onclick="showTab('products', this)"><i class="fa-solid fa-box text-xs"></i> المنتجات</button>
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('banners', this)"><i class="fa-solid fa-images text-xs"></i> صور الموقع</button>
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('orders', this)"><i class="fa-solid fa-clipboard-list text-xs"></i> الطلبات</button>
+      <!-- زر المحادثات الجديد -->
+      <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('chats', this)"><i class="fa-solid fa-comments text-xs"></i> المحادثات الحية</button>
       <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm" onclick="showTab('settings', this)"><i class="fa-solid fa-gear text-xs"></i> الإعدادات</button>
     </nav>
     <div class="p-3 border-t border-white/10">
@@ -53,7 +55,7 @@
       <a href="/" target="_blank" class="text-slate-500 hover:text-brand transition-colors text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-globe"></i> عرض الموقع</a>
     </header>
 
-    <div class="p-3 md:p-5">
+    <div class="p-3 md:p-5 h-full">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
         <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 flex items-center gap-3 relative overflow-hidden group">
           <div class="absolute right-0 top-0 w-1 h-full bg-brand"></div>
@@ -72,26 +74,19 @@
         </div>
       </div>
 
+      <!-- المنتجات -->
       <div id="tab-products" class="tab-content block">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
           <h3 class="text-sm font-extrabold text-royal mb-3 flex items-center gap-1"><i class="fa-solid fa-plus text-brand"></i> إضافة منتج جديد</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <input id="pName" placeholder="اسم المنتج" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand w-full">
             <input id="pPriceUSD" type="number" placeholder="السعر بالدولار ($)" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand w-full" dir="ltr">
-            
-            <!-- حقل الفئة الجديد -->
             <div class="md:col-span-2">
               <label class="block text-[10px] font-bold text-slate-500 mb-1">الفئة (القسم)</label>
               <select id="pCategory" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand w-full">
-                <option value="phones">هواتف</option>
-                <option value="screens">شاشات</option>
-                <option value="tablets">تابلت</option>
-                <option value="laptops">لابتوبات</option>
-                <option value="computers">كمبيوترات</option>
-                <option value="dresses">فساتين أعراس</option>
+                <option value="phones">هواتف</option><option value="screens">شاشات</option><option value="tablets">تابلت</option><option value="laptops">لابتوبات</option><option value="computers">كمبيوترات</option><option value="dresses">فساتين أعراس</option>
               </select>
             </div>
-
             <div class="md:col-span-2">
               <label class="block text-[10px] font-bold text-slate-500 mb-1">صورة المنتج</label>
               <input type="file" id="pImage" accept="image/*" class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-brand transition-all w-full file:mr-4 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand file:text-white">
@@ -103,6 +98,7 @@
         <div id="productsList" class="space-y-3"></div>
       </div>
 
+      <!-- الصور -->
       <div id="tab-banners" class="tab-content hidden">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
           <h3 class="text-sm font-extrabold text-royal mb-3 flex items-center gap-1"><i class="fa-solid fa-images text-brand"></i> إدارة صور الموقع</h3>
@@ -117,8 +113,30 @@
         </div>
       </div>
 
+      <!-- الطلبات -->
       <div id="tab-orders" class="tab-content hidden"><div id="ordersList" class="space-y-3"></div></div>
 
+      <!-- 👑 المحادثات الحية 👑 -->
+      <div id="tab-chats" class="tab-content hidden h-[calc(100vh-200px)] flex flex-col md:flex-row gap-3">
+        <!-- قائمة المحادثات -->
+        <div class="w-full md:w-1/3 bg-white rounded-xl shadow-sm border border-slate-200 overflow-y-auto h-full flex flex-col">
+          <div class="p-3 border-b border-slate-200 font-bold text-royal text-sm bg-slate-50 sticky top-0 z-10 flex items-center gap-2"><i class="fa-solid fa-crown text-gold"></i> قائمة الزبائن</div>
+          <div id="chatsList" class="p-2 space-y-2 flex-1"></div>
+        </div>
+        <!-- صندوق المحادثة -->
+        <div class="w-full md:w-2/3 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col h-full relative">
+          <div id="chatHeader" class="p-3 border-b border-slate-200 font-bold text-royal text-sm bg-slate-50 text-center hidden">جاري التحدث مع: <span id="activeChatId" class="text-xs text-brand font-mono" dir="ltr"></span></div>
+          <div id="adminChatBody" class="flex-1 p-4 overflow-y-auto flex flex-col gap-3 bg-slate-50">
+            <div class="text-center text-slate-500 mt-20 text-sm"><i class="fa-solid fa-comments text-4xl text-slate-300 mb-3 block"></i>اختر محادثة من القائمة للبدء بالرد</div>
+          </div>
+          <div id="adminChatFooter" class="p-3 border-t border-slate-200 bg-white hidden gap-2">
+            <input type="text" id="adminInput" placeholder="اكتب ردك هنا..." class="flex-1 bg-slate-50 border border-slate-200 text-royal rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-brand" onkeypress="if(event.key==='Enter') sendAdminMessage()">
+            <button onclick="sendAdminMessage()" class="bg-brand text-white font-bold px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">إرسال</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- الإعدادات -->
       <div id="tab-settings" class="tab-content hidden">
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 max-w-md">
           <h3 class="text-sm font-extrabold text-royal mb-4 flex items-center gap-1"><i class="fa-solid fa-sliders text-brand"></i> الإعدادات</h3>
@@ -144,20 +162,12 @@
       <input type="hidden" id="editId">
       <div><label class="text-xs font-bold text-slate-500 mb-1 block">اسم المنتج</label><input type="text" id="editName" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></div>
       <div><label class="text-xs font-bold text-slate-500 mb-1 block">السعر بالدولار ($)</label><input type="number" id="editPriceUSD" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" dir="ltr"></div>
-      
-      <!-- حقل الفئة في التعديل -->
       <div>
         <label class="text-xs font-bold text-slate-500 mb-1 block">الفئة</label>
         <select id="editCategory" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand">
-          <option value="phones">هواتف</option>
-          <option value="screens">شاشات</option>
-          <option value="tablets">تابلت</option>
-          <option value="laptops">لابتوبات</option>
-          <option value="computers">كمبيوترات</option>
-          <option value="dresses">فساتين أعراس</option>
+          <option value="phones">هواتف</option><option value="screens">شاشات</option><option value="tablets">تابلت</option><option value="laptops">لابتوبات</option><option value="computers">كمبيوترات</option><option value="dresses">فساتين أعراس</option>
         </select>
       </div>
-
       <div><label class="text-xs font-bold text-slate-500 mb-1 block">الوصف</label><textarea id="editDesc" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand"></textarea></div>
       <button onclick="saveEdit()" class="w-full bg-brand text-white font-bold text-sm py-2.5 rounded-lg mt-2 hover:bg-blue-700 transition-colors">حفظ التعديلات</button>
     </div>
@@ -166,6 +176,72 @@
 
 <script>
 let products = [], settings = {}, orders = [], banners = [];
+
+// --- دوال المحادثة ---
+let currentChatId = null;
+let lastMsgCount = 0;
+
+async function loadChats() {
+  try {
+    const res = await fetch('/api/admin/chats');
+    const chats = await res.json();
+    const list = document.getElementById('chatsList');
+    list.innerHTML = '';
+    if(chats.length === 0) { list.innerHTML = '<p class="text-center text-slate-400 mt-5 text-xs">لا توجد محادثات</p>'; return; }
+    
+    chats.forEach(chat => {
+      const div = document.createElement('div');
+      div.className = `p-3 rounded-lg cursor-pointer border transition-colors ${currentChatId === chat._id ? 'bg-brand/10 border-brand' : 'bg-white border-slate-200 hover:border-brand/50'}`;
+      div.innerHTML = `<p class="font-bold text-xs text-royal font-mono mb-1" dir="ltr">${chat._id}</p><p class="text-[11px] text-slate-500 truncate">${chat.lastMessage}</p>`;
+      div.onclick = () => openChat(chat._id);
+      list.appendChild(div);
+    });
+  } catch(e) {}
+}
+
+async function openChat(id) {
+  currentChatId = id;
+  document.getElementById('activeChatId').innerText = id;
+  document.getElementById('chatHeader').classList.remove('hidden');
+  document.getElementById('adminChatFooter').classList.remove('hidden');
+  document.getElementById('adminChatFooter').classList.add('flex');
+  lastMsgCount = 0;
+  loadChats(); // Re-render list for highlight
+  await fetchAdminMessages();
+}
+
+async function fetchAdminMessages() {
+  if(!currentChatId) return;
+  try {
+    const res = await fetch(`/api/chat/messages/${currentChatId}`);
+    const messages = await res.json();
+    if(messages.length !== lastMsgCount) {
+      const body = document.getElementById('adminChatBody');
+      body.innerHTML = '';
+      messages.forEach(msg => {
+        const isUser = msg.sender === 'user';
+        const div = document.createElement('div');
+        div.className = `max-w-[80%] p-3 rounded-xl text-sm ${isUser ? 'self-start bg-white border border-slate-200 text-royal' : 'self-end bg-brand text-white'}`;
+        div.innerHTML = `${msg.text}<span class="block text-[10px] ${isUser ? 'text-slate-400' : 'text-blue-200'} mt-1">${new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'})}</span>`;
+        body.appendChild(div);
+      });
+      body.scrollTop = body.scrollHeight;
+      lastMsgCount = messages.length;
+    }
+  } catch(e){}
+}
+
+async function sendAdminMessage() {
+  const input = document.getElementById('adminInput');
+  const text = input.value.trim();
+  if(!text || !currentChatId) return;
+  input.value = '';
+  try {
+    await fetch('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId: currentChatId, text, sender: 'admin' }) });
+    fetchAdminMessages();
+  } catch(e){}
+}
+// ----------------------
 
 function toggleMenu() {
   const sidebar = document.getElementById('sidebar');
@@ -193,6 +269,9 @@ function showTab(name, btn) {
   document.querySelectorAll('nav button').forEach(b => { b.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-semibold text-sm'; });
   btn.className = 'w-full flex items-center gap-3 px-3 py-2 rounded-lg bg-brand/20 text-white font-bold text-sm border-r-2 border-brand transition-all';
   if(window.innerWidth < 768) toggleMenu();
+  
+  // إذا تم فتح تبويب المحادثات، قم بتحميل المحادثات فوراً
+  if(name === 'chats') { loadChats(); }
 }
 
 async function loadAll() {
@@ -365,6 +444,14 @@ async function saveSettings() {
 }
 
 checkAuth();
+
+// تحديث دوري للمحادثات إذا كانت الصفحة مفتوحة على قسم المحادثات
+setInterval(() => { 
+  if(document.getElementById('tab-chats').classList.contains('hidden') === false) {
+    loadChats(); 
+    if(currentChatId) fetchAdminMessages(); 
+  }
+}, 3000);
 </script>
 </body>
-</html>
+  </html>
