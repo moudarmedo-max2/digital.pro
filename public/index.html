@@ -13,12 +13,13 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<!-- خط Tajawal للواجهات التقنية النظيفة -->
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>
   tailwind.config = {
     darkMode: 'class',
-    theme: { extend: { colors: { royal: '#0A192F', brand: '#1D4ED8', gold: '#D4AF37' }, fontFamily: { almarai: ['Almarai', 'sans-serif'] } } }
+    theme: { extend: { colors: { royal: '#0A192F', brand: '#1D4ED8', gold: '#D4AF37' }, fontFamily: { almarai: ['Almarai', 'sans-serif'], tajawal: ['Tajawal', 'sans-serif'] } } }
   }
 </script>
 <style>
@@ -63,17 +64,13 @@
   #legendPreloader.fade-out { opacity: 0; visibility: hidden; }
   .stars-bg { position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)), radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)), radial-gradient(2px 2px at 90px 40px, #D4AF37, rgba(0,0,0,0)), radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)), radial-gradient(1.5px 1.5px at 160px 120px, #fff, rgba(0,0,0,0)); background-size: 200px 200px; animation: twinkleStars 4s infinite linear; opacity: 0.3; }
   @keyframes twinkleStars { 0% { background-position: 0 0; } 100% { background-position: 200px 200px; } }
-  
   .royal-progress-container { width: 260px; height: 6px; background: rgba(212, 175, 55, 0.15); border-radius: 10px; margin-bottom: 25px; position: relative; overflow: hidden; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); border: 1px solid rgba(212, 175, 55, 0.3); }
   .royal-progress-bar { position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: linear-gradient(90deg, #D4AF37, #FFDF00, #D4AF37); border-radius: 10px; animation: loadProgress 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards; box-shadow: 0 0 10px #D4AF37; }
   @keyframes loadProgress { 0% { width: 0%; } 50% { width: 70%; } 100% { width: 100%; } }
-
   .legend-text { font-size: 26px; font-weight: 900; letter-spacing: 3px; color: #fff; text-transform: uppercase; background: linear-gradient(90deg, #888, #fff, #D4AF37, #fff, #888); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shineGold 3s linear infinite; margin-bottom: 15px; }
   @keyframes shineGold { to { background-position: 200% center; } }
-  
   .royal-secure-text { display: flex; align-items: center; gap: 8px; color: #D4AF37; font-size: 14px; font-weight: bold; margin-bottom: 30px; background: rgba(212, 175, 55, 0.1); padding: 8px 18px; border-radius: 30px; border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 0 15px rgba(212, 175, 55, 0.1); }
   .royal-secure-text i { font-size: 16px; }
-  
   .brand-icons { display: flex; gap: 25px; color: #475569; font-size: 24px; animation: fadeIn 2s ease; }
   .brand-icons i { transition: all 0.3s ease; }
   .brand-icons i:hover { color: #D4AF37; transform: translateY(-5px) scale(1.1); text-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
@@ -84,12 +81,10 @@
   <div class="stars-bg"></div>
   <div class="royal-progress-container"><div class="royal-progress-bar"></div></div>
   <div class="legend-text">Digital Pro</div>
-  
   <div class="royal-secure-text">
     <i class="fa-solid fa-shield-halved"></i>
     تجربة تسوق استثنائية بأعلى معايير الأمان
   </div>
-  
   <div class="brand-icons">
     <i class="fa-solid fa-laptop" title="لابتوبات"></i>
     <i class="fa-solid fa-desktop" title="كمبيوترات وشاشات"></i>
@@ -156,10 +151,21 @@
     <span class="inline-block py-0.5 px-2 rounded-full bg-white/60 dark:bg-slate-800/60 backdrop-blur-md text-brand dark:text-blue-400 text-[10px] font-bold mb-2 border border-white dark:border-slate-700 shadow-sm">الجيل الجديد من التقسيط الآمن</span>
     <h1 class="text-2xl md:text-4xl font-extrabold text-royal dark:text-white leading-tight mb-2">امتلك جهازك الآن<br><span class="gradient-text">بأقساط تناسبك</span></h1>
     <p class="text-slate-600 dark:text-slate-400 text-[11px] md:text-sm max-w-xl mx-auto mb-3 px-2 leading-relaxed font-semibold">أحدث الهواتف والأجهزة الذكية بأقساط ميسرة. تجربة تسوق سريعة وآمنة تماماً في كافة المحافظات السورية.</p>
-    <div class="flex flex-row justify-center gap-2 px-4">
+    
+    <div class="flex flex-row justify-center gap-2 px-4 mb-5">
       <a href="#products" class="bg-brand text-white px-4 py-1.5 rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors shadow-sm">تسوق الآن</a>
       <a href="#calc" class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-md border border-white dark:border-slate-700 text-royal dark:text-white px-4 py-1.5 rounded-lg font-bold text-xs hover:bg-white dark:hover:bg-slate-700 transition-colors shadow-sm">احسب قسطك</a>
     </div>
+
+    <!-- 🔮 زر المستشار الذكي (تصميم تقني حديث) 🔮 -->
+    <div class="flex justify-center relative z-20" id="advisorTriggerContainer">
+      <button onclick="openRoyalAdvisor()" class="group relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 bg-slate-900 border border-slate-700 rounded-full hover:border-cyan-500/50 hover:bg-slate-800 shadow-[0_0_15px_rgba(6,182,212,0.15)] hover:shadow-[0_0_25px_rgba(6,182,212,0.3)] font-tajawal overflow-hidden">
+        <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-cyan-500/20"></span>
+        <i class="fa-solid fa-wand-magic-sparkles text-cyan-400 ml-2 text-xs group-hover:rotate-12 transition-transform"></i>
+        <span>مساعد الاختيار الذكي</span>
+      </button>
+    </div>
+
   </div>
 </section>
 
@@ -237,7 +243,6 @@
   </div>
 </footer>
 
-<!-- 🟢 الأزرار العائمة اليسرى (واتساب وتلجرام مرتبة فوق بعضها) -->
 <div class="fixed bottom-6 left-4 flex flex-col gap-3 z-50">
   <a href="https://whatsapp.com/channel/0029VbDiTtl35fLy7iFr7b1v" target="_blank" class="bg-[#25D366] text-white w-11 h-11 rounded-full flex items-center justify-center text-xl shadow-lg hover:scale-110 transition-transform" title="قناة الواتساب">
     <i class="fa-brands fa-whatsapp"></i>
@@ -250,33 +255,12 @@
   </a>
 </div>
 
-<!-- 🔵 أيقونة الدعم الفني (احترافية ومتناسقة) -->
 <style>
-  .support-floating-btn {
-    position: fixed; bottom: 25px; right: 25px; width: 50px; height: 50px;
-    background: #ffffff; border: 2px solid #1D4ED8; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    color: #1D4ED8; font-size: 20px; cursor: pointer; z-index: 99999;
-    text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.2);
-  }
+  .support-floating-btn { position: fixed; bottom: 25px; right: 25px; width: 50px; height: 50px; background: #ffffff; border: 2px solid #1D4ED8; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #1D4ED8; font-size: 20px; cursor: pointer; z-index: 99999; text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 15px rgba(29, 78, 216, 0.2); }
   .support-floating-btn:hover { transform: scale(1.08) translateY(-3px); box-shadow: 0 8px 25px rgba(29, 78, 216, 0.4); }
-  
-  /* التوهج */
-  .support-floating-btn::before {
-    content: ''; position: absolute; inset: -4px; border-radius: 50%;
-    border: 2px solid rgba(29, 78, 216, 0.4); animation: support-pulse 2s infinite;
-  }
-  @keyframes support-pulse {
-    0% { transform: scale(0.95); opacity: 1; }
-    100% { transform: scale(1.3); opacity: 0; }
-  }
-
-  /* الوضع الليلي */
-  .dark .support-floating-btn {
-    background: #0A192F; border-color: #D4AF37; color: #D4AF37;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
-  }
+  .support-floating-btn::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(29, 78, 216, 0.4); animation: support-pulse 2s infinite; }
+  @keyframes support-pulse { 0% { transform: scale(0.95); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+  .dark .support-floating-btn { background: #0A192F; border-color: #D4AF37; color: #D4AF37; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2); }
   .dark .support-floating-btn::before { border-color: rgba(212, 175, 55, 0.4); }
   .dark .support-floating-btn:hover { box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); }
 </style>
@@ -284,7 +268,6 @@
 <a href="/support.html" class="support-floating-btn" title="مركز الدعم الفني">
   <i class="fa-solid fa-headset"></i>
 </a>
-</div>
 
 <div id="detailModal" onclick="if(event.target===this)closeDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center z-[150] p-2">
   <div class="bg-white dark:bg-slate-800 rounded-xl w-full max-w-xl relative shadow-2xl border border-white dark:border-slate-700 max-h-[92vh] overflow-y-auto">
@@ -347,6 +330,152 @@
       </div>
       <button type="submit" id="submitBtn" class="w-full bg-brand text-white font-bold text-xs py-2 rounded-md mt-1 shadow-sm hover:bg-blue-700 transition-colors">تأكيد الطلب</button>
     </form>
+  </div>
+</div>
+
+<!-- 🔮 نافذة المستشار الذكي (تصميم تقني حديث وزجاجي) 🔮 -->
+<div id="royalAdvisorModal" class="fixed inset-0 bg-[#050505]/80 backdrop-blur-xl hidden items-center justify-center z-[500] p-4" onclick="if(event.target===this)closeRoyalAdvisor()">
+  <div class="relative w-full max-w-[420px] overflow-hidden rounded-2xl shadow-[0_0_40px_rgba(6,182,212,0.1)] transform scale-95 opacity-0 transition-all duration-300 ease-out border border-slate-700/50 bg-[#0B1120] font-tajawal" id="royalAdvisorContent">
+    
+    <!-- تأثيرات الإضاءة الخلفية -->
+    <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl -z-10"></div>
+
+    <!-- رأس النافذة -->
+    <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shadow-inner">
+          <i class="fa-solid fa-microchip text-cyan-400 text-sm"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-slate-100">مساعد الاختيار الذكي</h3>
+          <p class="text-[10px] text-slate-400">نظام تحليل التفضيلات</p>
+        </div>
+      </div>
+      <button onclick="closeRoyalAdvisor()" class="w-7 h-7 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-all border border-slate-700">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+
+    <!-- شريط التقدم -->
+    <div class="w-full h-1 bg-slate-800">
+      <div id="royalProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 w-[33%] transition-all duration-500 ease-out shadow-[0_0_10px_rgba(6,182,212,0.5)]"></div>
+    </div>
+
+    <!-- محتوى الخطوات -->
+    <div class="p-5 min-h-[300px] flex flex-col justify-between" id="royalStepsContainer">
+      
+      <!-- الخطوة 1 -->
+      <div id="r_step1" class="royal-step w-full">
+        <div class="mb-5">
+          <h4 class="text-sm font-bold text-slate-200">ما هو نمط استخدامك الأساسي؟</h4>
+          <p class="text-[10px] text-slate-500 mt-1">اختر الفئة التي تبحث عنها</p>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          <button onclick="selectRoyalOption('usage', 'phones', this)" class="royal-option group w-full bg-slate-800/50 border border-slate-700 rounded-xl p-3 flex items-center gap-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <div class="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center group-hover:bg-cyan-500/10 transition-colors">
+              <i class="fa-solid fa-mobile-screen text-slate-400 group-hover:text-cyan-400"></i>
+            </div>
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">هواتف ذكية (Phones)</span>
+          </button>
+          <button onclick="selectRoyalOption('usage', 'laptops', this)" class="royal-option group w-full bg-slate-800/50 border border-slate-700 rounded-xl p-3 flex items-center gap-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <div class="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center group-hover:bg-cyan-500/10 transition-colors">
+              <i class="fa-solid fa-laptop text-slate-400 group-hover:text-cyan-400"></i>
+            </div>
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">لابتوبات وأجهزة ألعاب (Laptops)</span>
+          </button>
+          <button onclick="selectRoyalOption('usage', 'tablets', this)" class="royal-option group w-full bg-slate-800/50 border border-slate-700 rounded-xl p-3 flex items-center gap-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <div class="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center group-hover:bg-cyan-500/10 transition-colors">
+              <i class="fa-solid fa-tablet-screen-button text-slate-400 group-hover:text-cyan-400"></i>
+            </div>
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">تابلت وشاشات (Tablets)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- الخطوة 2 -->
+      <div id="r_step2" class="royal-step hidden w-full">
+        <div class="mb-5">
+          <h4 class="text-sm font-bold text-slate-200">حدد ميزانيتك التقريبية</h4>
+          <p class="text-[10px] text-slate-500 mt-1">لنعرض لك الخيارات المناسبة</p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <button onclick="selectRoyalOption('budget', 'low', this)" class="royal-option group flex justify-between items-center bg-slate-800/50 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">اقتصادي (أقل من $300)</span>
+            <i class="fa-solid fa-layer-group text-slate-500 group-hover:text-cyan-400 text-sm"></i>
+          </button>
+          <button onclick="selectRoyalOption('budget', 'mid', this)" class="royal-option group flex justify-between items-center bg-slate-800/50 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">متوسط ($300 - $700)</span>
+            <i class="fa-solid fa-chart-simple text-slate-500 group-hover:text-cyan-400 text-sm"></i>
+          </button>
+          <button onclick="selectRoyalOption('budget', 'high', this)" class="royal-option group flex justify-between items-center bg-slate-800/50 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">احترافي (أكثر من $700)</span>
+            <i class="fa-solid fa-bolt text-slate-500 group-hover:text-cyan-400 text-sm"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- الخطوة 3 -->
+      <div id="r_step3" class="royal-step hidden w-full">
+        <div class="mb-5">
+          <h4 class="text-sm font-bold text-slate-200">هل تفضل نظاماً معيناً؟</h4>
+          <p class="text-[10px] text-slate-500 mt-1">اختر بيئتك المفضلة</p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <button onclick="selectRoyalOption('os', 'ios', this)" class="royal-option group flex items-center gap-3 bg-slate-800/50 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <i class="fa-brands fa-apple text-lg text-slate-300 group-hover:text-white w-6 text-center"></i>
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">آيفون (iOS)</span>
+          </button>
+          <button onclick="selectRoyalOption('os', 'android', this)" class="royal-option group flex items-center gap-3 bg-slate-800/50 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <i class="fa-brands fa-android text-lg text-slate-300 group-hover:text-green-400 w-6 text-center"></i>
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">أندرويد (Android)</span>
+          </button>
+          <button onclick="selectRoyalOption('os', 'any', this)" class="royal-option group flex items-center gap-3 bg-slate-800/50 border border-slate-700 rounded-xl p-3 hover:bg-slate-800 hover:border-cyan-500/50 transition-all duration-200">
+            <i class="fa-solid fa-laptop text-lg text-slate-300 group-hover:text-blue-400 w-6 text-center"></i>
+            <span class="text-sm font-medium text-slate-300 group-hover:text-white">لا يهم (لابتوب/تابلت)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- شاشة التحليل -->
+      <div id="royalLoading" class="hidden absolute inset-0 bg-[#0B1120]/90 backdrop-blur-sm z-20 flex flex-col items-center justify-center rounded-b-2xl">
+        <div class="relative w-12 h-12 mb-3">
+          <div class="absolute inset-0 border-2 border-cyan-500/20 rounded-full"></div>
+          <div class="absolute inset-0 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+        <p class="text-sm font-bold text-cyan-400 animate-pulse">جاري تحليل البيانات...</p>
+        <p class="text-[10px] text-slate-500 font-medium mt-1">يتم مطابقة احتياجاتك مع المنتجات</p>
+      </div>
+
+      <!-- شاشة النتيجة -->
+      <div id="royalResult" class="hidden w-full flex-col items-center justify-center animate-[fadeIn_0.3s_ease]">
+        <div class="w-10 h-10 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-full flex items-center justify-center text-lg mb-2">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="text-sm font-bold text-white mb-1">تم إيجاد الخيار الأنسب!</h4>
+        <p class="text-[10px] text-slate-400 mb-4 text-center">بناءً على تفضيلاتك، نوصي بـ:</p>
+        
+        <div class="relative w-full bg-slate-800/80 border border-slate-700 rounded-xl p-3 shadow-lg overflow-hidden group">
+          <div class="absolute top-0 right-0 bg-cyan-500/20 text-cyan-400 text-[9px] font-bold px-2 py-0.5 rounded-bl-lg border-b border-l border-cyan-500/30">مطابقة عالية</div>
+          <div class="flex items-center gap-3 mt-1">
+            <div class="w-14 h-14 bg-slate-900 border border-slate-700 rounded-lg flex items-center justify-center text-2xl text-slate-500 shrink-0 overflow-hidden p-1" id="royalResultIcon"></div>
+            <div class="text-right flex-1">
+              <h5 class="text-sm font-bold text-white line-clamp-1" id="royalResultName">...</h5>
+              <p class="text-[10px] text-slate-400 mt-0.5 line-clamp-2" id="royalResultDesc">...</p>
+              <div class="text-cyan-400 font-extrabold text-sm mt-1" id="royalResultPrice">$0</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex gap-2 w-full mt-5">
+          <button onclick="resetRoyalAdvisor()" class="flex-1 bg-slate-800 border border-slate-700 text-slate-300 font-bold text-xs py-2 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">إعادة</button>
+          <button onclick="orderRoyalResult()" class="flex-[2] bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-xs py-2 rounded-lg shadow-lg hover:shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
+            اطلب المنتج الآن
+          </button>
+        </div>
+      </div>
+
+    </div>
   </div>
 </div>
 
@@ -892,7 +1021,7 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
-    </script>
+</script>
   
 <script>
   // 🛠️ كود إصلاح النقر على المربع بالكامل (نسخة آمنة 100%)
@@ -923,5 +1052,233 @@
     }
   });
 </script>
+
+<!-- 🧠 عقل المستشار الذكي (JavaScript) 🧠 -->
+<script>
+  // 👑 1. إعدادات المستشار الذكي
+  let royalAdvisorData = { usage: '', budget: '', os: '', step: 1 };
+  let royalRecommendedProduct = null;
+
+  // 🎵 دالة توليد صوت النجاح (شبيه بآبل)
+  function playAppStoreSuccessSound() {
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = new AudioContext();
+      
+      // النغمة الأولى (عالية ونقية)
+      const osc1 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(1318.51, ctx.currentTime); // E6
+      gain1.gain.setValueAtTime(0, ctx.currentTime);
+      gain1.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.01);
+      gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+      osc1.connect(gain1);
+      gain1.connect(ctx.destination);
+      osc1.start(ctx.currentTime);
+      osc1.stop(ctx.currentTime + 0.2);
+
+      // النغمة الثانية (أقل قليلاً وتمتد)
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(1046.50, ctx.currentTime + 0.08); // C6
+      gain2.gain.setValueAtTime(0, ctx.currentTime + 0.08);
+      gain2.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.09);
+      gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start(ctx.currentTime + 0.08);
+      osc2.stop(ctx.currentTime + 0.4);
+    } catch (e) {
+      console.log("Audio context not allowed yet", e);
+    }
+  }
+
+  function openRoyalAdvisor() {
+    const modal = document.getElementById('royalAdvisorModal');
+    const content = document.getElementById('royalAdvisorContent');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    // حركة دخول ناعمة
+    setTimeout(() => {
+        content.classList.remove('scale-95', 'opacity-0');
+        content.classList.add('scale-100', 'opacity-100');
+    }, 10);
+  }
+
+  function closeRoyalAdvisor() {
+    const content = document.getElementById('royalAdvisorContent');
+    content.classList.remove('scale-100', 'opacity-100');
+    content.classList.add('scale-95', 'opacity-0');
+    setTimeout(() => {
+      document.getElementById('royalAdvisorModal').classList.add('hidden');
+      document.getElementById('royalAdvisorModal').classList.remove('flex');
+      resetRoyalAdvisor();
+    }, 300);
+  }
+
+  // 🛠️ 2. اختيار الخيارات والانتقال
+  function selectRoyalOption(category, value, btnElement) {
+    const parentStep = btnElement.closest('.royal-step');
+    parentStep.querySelectorAll('.royal-option').forEach(btn => {
+        btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10');
+    });
+    btnElement.classList.add('border-cyan-500/50', 'bg-cyan-500/10');
+    
+    royalAdvisorData[category] = value;
+
+    setTimeout(() => {
+      if (royalAdvisorData.step === 1) {
+        document.getElementById('r_step1').classList.add('hidden');
+        document.getElementById('r_step2').classList.remove('hidden');
+        document.getElementById('royalProgressBar').style.width = '66%';
+        royalAdvisorData.step = 2;
+      } else if (royalAdvisorData.step === 2) {
+        document.getElementById('r_step2').classList.add('hidden');
+        document.getElementById('r_step3').classList.remove('hidden');
+        document.getElementById('royalProgressBar').style.width = '100%';
+        royalAdvisorData.step = 3;
+      } else if (royalAdvisorData.step === 3) {
+        document.getElementById('r_step3').classList.add('hidden');
+        showRoyalResult();
+        royalAdvisorData.step = 4;
+      }
+    }, 200); // تسريع الانتقال ليكون سريع الاستجابة
+  }
+
+  // ⚙️ 3. المحرك الذكي (يقرأ منتجاتك الحقيقية ويفلترها)
+  function showRoyalResult() {
+    const loading = document.getElementById('royalLoading');
+    const resultDiv = document.getElementById('royalResult');
+    loading.classList.remove('hidden');
+
+    setTimeout(() => {
+      loading.classList.add('hidden');
+      resultDiv.classList.remove('hidden');
+      resultDiv.classList.add('flex');
+
+      // 🎵 تشغيل الصوت فور ظهور النتيجة
+      playAppStoreSuccessSound();
+
+      if (typeof products === 'undefined' || products.length === 0) {
+          document.getElementById('royalResultName').innerText = "جاري تحميل المنتجات";
+          document.getElementById('royalResultDesc').innerText = "يرجى الانتظار قليلاً ثم المحاولة مرة أخرى.";
+          royalRecommendedProduct = null;
+          return;
+      }
+
+      // 1. جلب كل منتجات القسم المختار
+      let categoryMatch = products.filter(p => (p.category || 'phones') === royalAdvisorData.usage);
+
+      if (categoryMatch.length === 0) {
+          document.getElementById('royalResultName').innerText = "نعتذر منك";
+          document.getElementById('royalResultDesc').innerText = "لا توجد منتجات متاحة في هذا القسم حالياً.";
+          document.getElementById('royalResultPrice').innerText = "";
+          document.getElementById('royalResultIcon').innerHTML = `<i class="fa-solid fa-box-open"></i>`;
+          royalRecommendedProduct = null;
+          return;
+      }
+
+      // 2. الفلترة الذكية حسب المواصفات (قراءة الاسم والوصف)
+      let smartMatch = [];
+      const usage = royalAdvisorData.usage;
+      
+      if (usage === 'laptops' || usage === 'phones' || usage === 'tablets') {
+          let gamingKeywords = ['gaming', 'rtx', 'gtx', 'ryzen', 'i7', 'i9', 'ألعاب', 'لعبة', 'rog', 'tuf', 'legion'];
+          let cameraKeywords = ['camera', 'كاميرا', 'pro', 'ultra', 'max', 'تصوير'];
+          
+          categoryMatch.forEach(p => {
+              let textToSearch = ((p.name || '') + ' ' + (p.description || '')).toLowerCase();
+              if (royalAdvisorData.budget === 'high') {
+                 if (gamingKeywords.some(k => textToSearch.includes(k)) || cameraKeywords.some(k => textToSearch.includes(k))) {
+                     smartMatch.push(p);
+                 }
+              }
+          });
+          if (smartMatch.length > 0) categoryMatch = smartMatch;
+      }
+
+      // 3. الفلترة الدقيقة حسب السعر
+      let exactBudgetMatch = [];
+      if (royalAdvisorData.budget === 'low') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) < 300);
+      else if (royalAdvisorData.budget === 'mid') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) >= 300 && (+p.priceUSD || 0) <= 700);
+      else if (royalAdvisorData.budget === 'high') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) > 700);
+
+      // 4. اختيار المنتج النهائي
+      let bestMatch = null;
+      let isClosestMatch = false;
+
+      if (exactBudgetMatch.length > 0) {
+          if (royalAdvisorData.budget === 'high') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0];
+          else if (royalAdvisorData.budget === 'low') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; 
+          else bestMatch = exactBudgetMatch[0];
+      } else {
+          isClosestMatch = true;
+          if (royalAdvisorData.budget === 'low') bestMatch = categoryMatch.sort((a, b) => (+a.priceUSD || 0) - (+b.priceUSD || 0))[0];
+          else if (royalAdvisorData.budget === 'high') bestMatch = categoryMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0];
+          else bestMatch = categoryMatch.sort((a, b) => Math.abs((+a.priceUSD || 0) - 500) - Math.abs((+b.priceUSD || 0) - 500))[0];
+      }
+
+      // 5. عرض النتيجة
+      if (bestMatch) {
+          royalRecommendedProduct = bestMatch;
+          document.getElementById('royalResultName').innerText = bestMatch.name || 'جهاز مخصص';
+          
+          let shortDesc = bestMatch.description || 'خيار ممتاز يناسب احتياجاتك';
+          if (shortDesc.length > 60) shortDesc = shortDesc.substring(0, 60) + '...';
+          document.getElementById('royalResultDesc').innerText = shortDesc;
+          
+          document.getElementById('royalResultPrice').innerText = '$' + (bestMatch.priceUSD || '0');
+          
+          const iconContainer = document.getElementById('royalResultIcon');
+          if (bestMatch.image) iconContainer.innerHTML = `<img src="${bestMatch.image}" class="w-full h-full object-contain p-1">`;
+          else iconContainer.innerHTML = `<i class="fa-solid fa-mobile-screen"></i>`;
+
+          if (isClosestMatch) document.getElementById('royalResultDesc').innerHTML += `<br><span class="text-cyan-500 text-[9px] block mt-1">هذا أقرب خيار لميزانيتك المتوفرة.</span>`;
+      } else {
+          document.getElementById('royalResultName').innerText = "نعتذر منك";
+          document.getElementById('royalResultDesc').innerText = "حدث خطأ في التحليل.";
+          document.getElementById('royalResultPrice').innerText = "";
+          royalRecommendedProduct = null;
+      }
+    }, 1200); // وقت تحميل أقل ليكون أسرع
+  }
+
+  // 🔄 4. إعادة التعيين
+  function resetRoyalAdvisor() {
+    royalAdvisorData = { usage: '', budget: '', os: '', step: 1 };
+    royalRecommendedProduct = null;
+    document.getElementById('royalProgressBar').style.width = '33%';
+    document.getElementById('r_step1').classList.remove('hidden');
+    document.getElementById('r_step2').classList.add('hidden');
+    document.getElementById('r_step3').classList.add('hidden');
+    document.getElementById('royalResult').classList.add('hidden');
+    document.getElementById('royalResult').classList.remove('flex');
+    
+    document.querySelectorAll('.royal-option').forEach(btn => {
+        btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10');
+    });
+  }
+
+  // 🛒 5. الطلب المباشر
+  function orderRoyalResult() {
+    if (!royalRecommendedProduct) {
+      alert('عذراً، لم يتم العثور على منتج مناسب.');
+      return;
+    }
+    closeRoyalAdvisor();
+    
+    setTimeout(() => {
+      if (typeof openModal === 'function') {
+        openModal(royalRecommendedProduct.id, royalRecommendedProduct.name);
+      } else {
+        alert('جاري تجهيز طلبك للجهاز: ' + royalRecommendedProduct.name);
+      }
+    }, 300);
+  }
+</script>
+
 </body>
-                                                                                                                </html>
+  </html>
