@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-<!-- 🚀 تسريع الاتصال بخوادم الصور مسبقاً -->
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="dns-prefetch" href="https://res.cloudinary.com">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -115,7 +114,6 @@
         <a href="#contact" class="hover:text-brand dark:hover:text-blue-400 transition-colors">تواصل معنا</a>
       </div>
 
-      <!-- ⚙️ زر الإعدادات الجديد ⚙️ -->
       <button id="settingsToggleBtn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center shadow-sm hover:scale-110 hover:text-[#D4AF37] transition-all">
         <i class="fa-solid fa-gear text-sm"></i>
       </button>
@@ -310,6 +308,9 @@
           <input type="text" id="set-name" placeholder="الاسم الكامل" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] transition-all">
           <input type="tel" id="set-phone" placeholder="رقم الهاتف (مثال: 099...) " class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] transition-all" dir="ltr">
           <input type="text" id="set-city" placeholder="المدينة / المحافظة" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] transition-all">
+          <!-- عنوان الشارع الجديد -->
+          <input type="text" id="set-address" placeholder="عنوان الشارع (مثال: المزة - شارع الجلاء)" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#D4AF37] transition-all">
+          
           <button onclick="saveUserProfile()" class="w-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0A192F] font-extrabold text-xs py-2.5 rounded-lg shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] transition-all">حفظ البيانات</button>
         </div>
       </div>
@@ -334,6 +335,18 @@
       </div>
 
     </div>
+  </div>
+</div>
+
+<!-- 🔔 نافذة التنبيه الملكية (بديلة للـ alert المزعج) 🔔 -->
+<div id="royalAlertModal" class="fixed inset-0 bg-[#02050A]/80 backdrop-blur-md hidden items-center justify-center z-[700] p-4">
+  <div class="relative w-full max-w-[320px] overflow-hidden rounded-2xl shadow-[0_0_30px_rgba(212,175,55,0.2)] transform scale-95 opacity-0 transition-all duration-300 ease-out border border-[#D4AF37]/40 bg-[#0B1120] font-tajawal text-center p-6">
+    <div class="w-14 h-14 mx-auto bg-[#D4AF37]/10 border border-[#D4AF37] rounded-full flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(212,175,55,0.3)]">
+      <i class="fa-solid fa-check text-[#D4AF37] text-2xl"></i>
+    </div>
+    <h3 class="text-base font-bold text-white mb-2" id="royalAlertTitle">تم الحفظ بنجاح</h3>
+    <p class="text-xs text-slate-400 leading-relaxed mb-6" id="royalAlertDesc">تم حفظ بياناتك بنجاح! سيتم تعبئتها تلقائياً عند الطلب.</p>
+    <button onclick="closeRoyalAlert()" class="w-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0A192F] font-extrabold text-xs py-2.5 rounded-lg shadow-[0_0_15px_rgba(212,175,55,0.3)] transition-all">حسناً</button>
   </div>
 </div>
 
@@ -369,6 +382,9 @@
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الاسم</label><input type="text" id="custName" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">الهاتف</label><input type="tel" id="custPhone" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand" dir="ltr"></div>
       <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">المدينة</label><input type="text" id="custCity" required class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
+      <!-- حقل عنوان الشارع الجديد في نافذة الطلب -->
+      <div><label class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-0.5 block">عنوان الشارع</label><input type="text" id="custAddress" required placeholder="المنطقة - الشارع - بناء" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-md px-2 py-1.5 text-xs focus:outline-none focus:border-brand"></div>
+      
       <div class="flex items-start gap-2 bg-slate-50 dark:bg-slate-900 p-2 rounded-md border border-slate-200 dark:border-slate-600 mt-1">
         <input type="checkbox" id="custDelivery" onchange="updateModalCalc()" class="mt-0.5 w-4 h-4 text-brand bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded focus:ring-brand cursor-pointer accent-brand shrink-0">
         <label for="custDelivery" class="cursor-pointer select-none flex-1">
@@ -404,6 +420,7 @@
 
 <!-- 🔮 نافذة المستشار الذكي 🔮 -->
 <div id="royalAdvisorModal" class="fixed inset-0 bg-[#050505]/80 backdrop-blur-xl hidden items-center justify-center z-[500] p-4" onclick="if(event.target===this)closeRoyalAdvisor()">
+  <!-- ... (بقية كود المستشار الملكي كما هو) ... -->
   <div class="relative w-full max-w-[420px] overflow-hidden rounded-2xl shadow-[0_0_40px_rgba(6,182,212,0.1)] transform scale-95 opacity-0 transition-all duration-300 ease-out border border-slate-700/50 bg-[#0B1120] font-tajawal" id="royalAdvisorContent">
     <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl -z-10"></div>
     <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl -z-10"></div>
@@ -536,7 +553,8 @@
   </div>
 </div>
 
-<!-- Modals الباقية (USDT, Tracking, Royal Whatsapp, Install, Contract) -->
+<!-- (باقي النوافذ: USDT, Tracking, Royal Whatsapp, Install, Contract) -->
+<!-- ... أبقها كما هي تماماً ... -->
 <div id="royalWhatsappModal" class="royal-wa-overlay" style="position: fixed; inset: 0; background: rgba(5, 10, 25, 0.85); backdrop-filter: blur(8px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 20px;">
   <div style="background: linear-gradient(135deg, #0a1128, #1e1b4b, #0a1128); border: 2px solid #d4af37; border-radius: 20px; padding: 30px 20px; text-align: center; position: relative; overflow: hidden; max-width: 400px; width: 100%; box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);">
 <span onclick="document.getElementById('royalWhatsappModal').style.display='none'" style="position: absolute; top: 12px; left: 15px; color: #94a3b8; font-size: 26px; cursor: pointer;">&times;</span>
@@ -649,7 +667,7 @@
 <script src="./js/main.js"></script>
 
 <script>
-  // 1. إخفاء شاشة التحميل بسرعة
+  // ... (نفس كود JS الأساسي الخاص بالموقع بالكامل من الرسالة السابقة) ...
   setTimeout(function() {
     const preloader = document.getElementById('legendPreloader');
     if (preloader) {
@@ -658,7 +676,6 @@
     }
   }, 1600); 
 
-  // 🚀 2. تسريع الصور الخارق
   const originalSetAttribute = Element.prototype.setAttribute;
   Element.prototype.setAttribute = function(name, value) {
     if (name === 'src' && typeof value === 'string' && value.includes('res.cloudinary.com') && value.includes('/upload/')) {
@@ -693,7 +710,6 @@
     if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
   }
 
-  // 🛠️ 3. تصحيح لون أزرار التصنيفات
   document.addEventListener('click', function(e) {
     const categoryBtn = e.target.closest('.category-pill');
     if (categoryBtn) {
@@ -702,7 +718,6 @@
     }
   });
 
-  // 4. اعتراض submitOrder للـ USDT
   window.addEventListener('load', function() {
     const originalSubmitOrder = window.submitOrder;
     window.submitOrder = function(event) {
@@ -712,11 +727,7 @@
       
       if (paymentMethod === 'usdt') {
         const down = document.getElementById('custDown').value || 0;
-        
-        if (Number(down) <= 0) {
-            alert('عذراً، سعر المنتج غير محدد. يرجى التواصل مع الإدارة.');
-            return;
-        }
+        if (Number(down) <= 0) { alert('عذراً، سعر المنتج غير محدد. يرجى التواصل مع الإدارة.'); return; }
 
         document.getElementById('modal').classList.add('hidden');
         document.getElementById('modal').classList.remove('flex');
@@ -730,32 +741,23 @@
         document.getElementById('usdtProductName').innerText = productName;
 
         document.getElementById('usdtAmountDisplay').innerText = total + ' USDT';
-        
-        if (isDelivery) {
-            document.getElementById('usdtAmountLabel').innerText = "المبلغ المطلوب (شامل التوصيل):";
-        } else {
-            document.getElementById('usdtAmountLabel').innerText = "المبلغ المطلوب (بدون توصيل):";
-        }
+        if (isDelivery) { document.getElementById('usdtAmountLabel').innerText = "المبلغ المطلوب (شامل التوصيل):"; } else { document.getElementById('usdtAmountLabel').innerText = "المبلغ المطلوب (بدون توصيل):"; }
         
         document.getElementById('qrcode').innerHTML = '';
-        new QRCode(document.getElementById("qrcode"), {
-          text: "TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV", width: 120, height: 120, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H
-        });
+        new QRCode(document.getElementById("qrcode"), { text: "TXCLQgwq5mWbcfQrm7hJj3pjMzonmxnyUV", width: 120, height: 120, colorDark : "#000000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H });
 
         window.currentOrderData = {
           productId: document.getElementById('orderProduct').value,
           customerName: document.getElementById('custName').value,
           phone: document.getElementById('custPhone').value,
           city: document.getElementById('custCity').value,
+          address: document.getElementById('custAddress').value, // إضافة العنوان
           delivery: isDelivery, downPayment: down,
           months: document.getElementById('custMonths').value, paymentMethod: 'usdt'
         };
       } else {
         const loadingOverlay = document.getElementById('royalLoadingOverlay');
-        if (loadingOverlay) {
-          loadingOverlay.style.display = 'flex';
-          setTimeout(() => { loadingOverlay.classList.add('active'); }, 10);
-        }
+        if (loadingOverlay) { loadingOverlay.style.display = 'flex'; setTimeout(() => { loadingOverlay.classList.add('active'); }, 10); }
         document.getElementById('modal').classList.add('hidden');
         document.getElementById('modal').classList.remove('flex');
         if (typeof originalSubmitOrder === 'function') originalSubmitOrder(event);
@@ -763,46 +765,24 @@
     };
   });
 
-  // 5. دوال USDT
-  function closeUsdtModal() {
-    document.getElementById('usdtPaymentModal').classList.add('hidden');
-    document.getElementById('usdtPaymentModal').classList.remove('flex');
-    document.getElementById('modal').classList.remove('hidden');
-    document.getElementById('modal').classList.add('flex');
-  }
-  function copyWalletAddress() {
-    const copyText = document.getElementById("walletAddressInput");
-    copyText.select(); copyText.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(copyText.value);
-    alert("تم نسخ عنوان المحفظة بنجاح!");
-  }
+  function closeUsdtModal() { document.getElementById('usdtPaymentModal').classList.add('hidden'); document.getElementById('usdtPaymentModal').classList.remove('flex'); document.getElementById('modal').classList.remove('hidden'); document.getElementById('modal').classList.add('flex'); }
+  function copyWalletAddress() { const copyText = document.getElementById("walletAddressInput"); copyText.select(); copyText.setSelectionRange(0, 99999); navigator.clipboard.writeText(copyText.value); alert("تم نسخ عنوان المحفظة بنجاح!"); }
   async function submitUsdtOrder() {
     const txid = document.getElementById('usdtTxidInput').value.trim();
     if (!txid) { alert('يجب إدخال رقم المعاملة (TXID).'); return; }
-    const btn = document.getElementById('usdtSubmitBtn');
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...'; btn.disabled = true;
+    const btn = document.getElementById('usdtSubmitBtn'); btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...'; btn.disabled = true;
     window.currentOrderData.txid = txid;
     try {
-      const response = await fetch('/api/orders', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(window.currentOrderData)
-      });
+      const response = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(window.currentOrderData) });
       const data = await response.json();
       if (response.ok) {
-        closeUsdtModal();
-        document.getElementById('successOrderId').innerText = data.orderId;
-        document.getElementById('successProduct').innerText = "طلب دفع إلكتروني";
-        document.getElementById('successMonthly').innerText = "قيد التحقق من الدفع";
-        document.getElementById('successModal').classList.remove('hidden');
-        document.getElementById('successModal').classList.add('flex');
-        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false;
-        document.getElementById('usdtTxidInput').value = ''; document.getElementById('orderForm').reset();
-      } else {
-        alert(data.error || 'حدث خطأ.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false;
-      }
+        closeUsdtModal(); document.getElementById('successOrderId').innerText = data.orderId; document.getElementById('successProduct').innerText = "طلب دفع إلكتروني"; document.getElementById('successMonthly').innerText = "قيد التحقق من الدفع";
+        document.getElementById('successModal').classList.remove('hidden'); document.getElementById('successModal').classList.add('flex');
+        btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; document.getElementById('usdtTxidInput').value = ''; document.getElementById('orderForm').reset();
+      } else { alert(data.error || 'حدث خطأ.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; }
     } catch (error) { alert('حدث خطأ في الاتصال.'); btn.innerHTML = 'لقد قمت بالتحويل - تأكيد الطلب'; btn.disabled = false; }
   }
 
-  // 6. إخفاء شاشة التحميل عند النجاح
   document.addEventListener('DOMContentLoaded', function() {
     const successModal = document.getElementById('successModal');
     const loadingOverlay = document.getElementById('royalLoadingOverlay');
@@ -810,8 +790,7 @@
       const observer = new MutationObserver((mutations) => {
         mutations.forEach((mutation) => {
           if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
-            loadingOverlay.classList.remove('active');
-            setTimeout(() => { loadingOverlay.style.display = 'none'; }, 400); 
+            loadingOverlay.classList.remove('active'); setTimeout(() => { loadingOverlay.style.display = 'none'; }, 400); 
           }
         });
       });
@@ -819,104 +798,47 @@
     }
   });
 
-  // 7. حركات Scroll والـ 3D
   document.addEventListener('DOMContentLoaded', function() {
     function applyScrollAnimation() {
       const elements = document.querySelectorAll('#productsGrid > div, .swiper, h2, .category-pill');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); }
-        });
-      }, { threshold: 0, rootMargin: "0px 0px 50px 0px" });
-      elements.forEach(el => {
-        if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) {
-          el.classList.add('scroll-reveal'); observer.observe(el);
-        }
-      });
+      const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); observer.unobserve(entry.target); } }); }, { threshold: 0, rootMargin: "0px 0px 50px 0px" });
+      elements.forEach(el => { if (!el.classList.contains('scroll-reveal') && !el.closest('nav') && !el.closest('#legendPreloader')) { el.classList.add('scroll-reveal'); observer.observe(el); } });
     }
     setTimeout(applyScrollAnimation, 1800); 
-    const mutationObserver = new MutationObserver(() => { applyScrollAnimation(); });
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
+    const mutationObserver = new MutationObserver(() => { applyScrollAnimation(); }); mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     function apply3DTilt() {
       const cards = document.querySelectorAll('#productsGrid > div');
       cards.forEach(card => {
-        if (card.dataset.tiltApplied) return;
-        card.dataset.tiltApplied = 'true';
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-          const centerX = rect.width / 2; const centerY = rect.height / 2;
-          const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10;
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-          card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`);
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
-          card.style.transition = 'transform 0.5s ease'; setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500);
-        });
+        if (card.dataset.tiltApplied) return; card.dataset.tiltApplied = 'true';
+        card.addEventListener('mousemove', (e) => { const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const centerX = rect.width / 2; const centerY = rect.height / 2; const rotateX = ((y - centerY) / centerY) * -10; const rotateY = ((x - centerX) / centerX) * 10; card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`; card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`); });
+        card.addEventListener('mouseleave', () => { card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`; card.style.transition = 'transform 0.5s ease'; setTimeout(() => { card.style.transition = 'transform 0.1s ease-out'; }, 500); });
       });
     }
     setTimeout(apply3DTilt, 1800);
-    const observer3D = new MutationObserver(() => { apply3DTilt(); });
-    observer3D.observe(document.body, { childList: true, subtree: true });
+    const observer3D = new MutationObserver(() => { apply3DTilt(); }); observer3D.observe(document.body, { childList: true, subtree: true });
   });
 
-  // 8. الصوت، النجوم، التثبيت، الاحتفال، الإشعارات
   document.addEventListener('DOMContentLoaded', function() {
     let audioCtx;
     document.body.addEventListener('click', function(e) {
-      // منع الصوت العام إذا كنا داخل المستشار (لأن المستشار له صوته الخاص)
       if (e.target.closest('#royalAdvisorModal')) return;
-
       const pref = localStorage.getItem('clickSoundPref') || 'new';
       if (pref === 'none') return;
-
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      
-      if (pref === 'old') {
-          const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
-          osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); 
-          osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1);
-          gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2);
-          osc.connect(gainNode); gainNode.connect(audioCtx.destination);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.2);
-      } else {
-          const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
-          osc.type = 'sine'; osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.05);
-          gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-          gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-          osc.connect(gainNode); gainNode.connect(audioCtx.destination);
-          osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-      }
+      if (pref === 'old') { const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain(); osc.type = 'sine'; osc.frequency.setValueAtTime(400, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.1); gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2); osc.connect(gainNode); gainNode.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.2); } 
+      else { const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain(); osc.type = 'sine'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.05); gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05); osc.connect(gainNode); gainNode.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.05); }
     });
 
-    window.addEventListener('load', function() {
-      if (!localStorage.getItem('hasSeenWaRoyal')) {
-        setTimeout(function() { document.getElementById('royalWhatsappModal').style.display = 'flex'; localStorage.setItem('hasSeenWaRoyal', 'true'); }, 1500); 
-      }
-    });
-
-    window.addEventListener('load', function() {
-      if (!localStorage.getItem('hideInstallBanner')) {
-        setTimeout(() => { document.getElementById('installBanner').style.display = 'flex'; }, 2500); 
-      }
-    });
-    document.getElementById('closeInstallBanner')?.addEventListener('click', function() {
-      document.getElementById('installBanner').style.display = 'none'; localStorage.setItem('hideInstallBanner', 'true');
-    });
+    window.addEventListener('load', function() { if (!localStorage.getItem('hasSeenWaRoyal')) { setTimeout(function() { document.getElementById('royalWhatsappModal').style.display = 'flex'; localStorage.setItem('hasSeenWaRoyal', 'true'); }, 1500); } });
+    window.addEventListener('load', function() { if (!localStorage.getItem('hideInstallBanner')) { setTimeout(() => { document.getElementById('installBanner').style.display = 'flex'; }, 2500); } });
+    document.getElementById('closeInstallBanner')?.addEventListener('click', function() { document.getElementById('installBanner').style.display = 'none'; localStorage.setItem('hideInstallBanner', 'true'); });
     let deferredPrompt; const installBtn = document.getElementById('installBtn');
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-    installBtn?.addEventListener('click', async () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; if (outcome === 'accepted') document.getElementById('installBanner').style.display = 'none'; deferredPrompt = null; } else { alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق".'); }
-    });
+    installBtn?.addEventListener('click', async () => { if (deferredPrompt) { deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; if (outcome === 'accepted') document.getElementById('installBanner').style.display = 'none'; deferredPrompt = null; } else { alert('للتثبيت: اضغط على النقاط الثلاث (⋮) في متصفحك واختر "تثبيت التطبيق".'); } });
 
     const orderForm = document.getElementById('orderForm'); let savedData = {};
-    if (orderForm) {
-      orderForm.addEventListener('submit', function() {
-        savedData = { name: document.getElementById('custName').value, phone: document.getElementById('custPhone').value, city: document.getElementById('custCity').value, down: document.getElementById('custDown').value, months: document.getElementById('custMonths').value, product: document.getElementById('modalTitle').innerText.replace('طلب ', '').trim() };
-      });
-    }
+    if (orderForm) { orderForm.addEventListener('submit', function() { savedData = { name: document.getElementById('custName').value, phone: document.getElementById('custPhone').value, city: document.getElementById('custCity').value, address: document.getElementById('custAddress').value, down: document.getElementById('custDown').value, months: document.getElementById('custMonths').value, product: document.getElementById('modalTitle').innerText.replace('طلب ', '').trim() }; }); }
     const successModal = document.getElementById('successModal');
     
     const observer = new MutationObserver((mutations) => {
@@ -924,20 +846,12 @@
         if (mutation.target.id === 'successModal' && !mutation.target.classList.contains('hidden')) {
           const sound = document.getElementById('celebrationSound'); if(sound) { sound.currentTime = 0; sound.play().catch(e => console.log('Autoplay blocked')); }
           confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#D4AF37', '#FFD700', '#ffffff'] });
-          
           setTimeout(() => {
-            document.getElementById('c_orderId').innerText = document.getElementById('successOrderId').innerText || '-';
-            document.getElementById('c_product').innerText = savedData.product || document.getElementById('successProduct').innerText || '-';
-            document.getElementById('c_monthly').innerText = document.getElementById('successMonthly').innerText || '-';
+            document.getElementById('c_orderId').innerText = document.getElementById('successOrderId').innerText || '-'; document.getElementById('c_product').innerText = savedData.product || document.getElementById('successProduct').innerText || '-'; document.getElementById('c_monthly').innerText = document.getElementById('successMonthly').innerText || '-';
             document.getElementById('c_name').innerText = savedData.name || '-'; document.getElementById('c_phone').innerText = savedData.phone || '-'; document.getElementById('c_city').innerText = savedData.city || '-'; document.getElementById('c_down').innerText = savedData.down ? '$' + savedData.down : '$0'; document.getElementById('c_months').innerText = savedData.months ? savedData.months + ' أشهر' : '-';
-            document.getElementById('c_date').innerText = new Date().toLocaleDateString('ar-SY');
-            document.getElementById('royalContractModal').style.display = 'flex';
-            
-            const orderId = document.getElementById('successOrderId').innerText.trim();
-            const product = document.getElementById('successProduct').innerText.trim();
-            if (orderId && orderId !== '' && orderId !== '-') {
-              window.addNotification(`تم استلام طلبك لـ (${product}) بنجاح`, orderId);
-            }
+            document.getElementById('c_date').innerText = new Date().toLocaleDateString('ar-SY'); document.getElementById('royalContractModal').style.display = 'flex';
+            const orderId = document.getElementById('successOrderId').innerText.trim(); const product = document.getElementById('successProduct').innerText.trim();
+            if (orderId && orderId !== '' && orderId !== '-') { window.addNotification(`تم استلام طلبك لـ (${product}) بنجاح`, orderId); }
           }, 1000); 
         }
       });
@@ -945,238 +859,71 @@
     if(successModal) observer.observe(successModal, { attributes: true, attributeFilter: ['class'] });
 
     let lastSparkleTime = 0;
-    function createSparkle(x, y) {
-      const now = Date.now(); if (now - lastSparkleTime < 40) return; lastSparkleTime = now;
-      const sparkle = document.createElement('div'); sparkle.innerHTML = '✦';
-      sparkle.style.position = 'fixed'; sparkle.style.left = x + 'px'; sparkle.style.top = y + 'px'; sparkle.style.color = '#D4AF37'; sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; 
-      sparkle.style.pointerEvents = 'none'; sparkle.style.zIndex = '999999'; sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out'; sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`;
-      document.body.appendChild(sparkle);
-      requestAnimationFrame(() => { sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`; sparkle.style.opacity = '0'; });
-      setTimeout(() => { sparkle.remove(); }, 800);
-    }
-    document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY));
-    document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    function createSparkle(x, y) { const now = Date.now(); if (now - lastSparkleTime < 40) return; lastSparkleTime = now; const sparkle = document.createElement('div'); sparkle.innerHTML = '✦'; sparkle.style.position = 'fixed'; sparkle.style.left = x + 'px'; sparkle.style.top = y + 'px'; sparkle.style.color = '#D4AF37'; sparkle.style.fontSize = (Math.random() * 8 + 10) + 'px'; sparkle.style.pointerEvents = 'none'; sparkle.style.zIndex = '999999'; sparkle.style.textShadow = '0 0 10px #D4AF37, 0 0 20px #D4AF37'; sparkle.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out'; sparkle.style.transform = `translate(-50%, -50%) scale(1) rotate(${Math.random() * 360}deg)`; document.body.appendChild(sparkle); requestAnimationFrame(() => { sparkle.style.transform = `translate(-50%, -50%) scale(0) rotate(${Math.random() * 360}deg) translateY(30px)`; sparkle.style.opacity = '0'; }); setTimeout(() => { sparkle.remove(); }, 800); }
+    document.addEventListener('mousemove', (e) => createSparkle(e.clientX, e.clientY)); document.addEventListener('touchmove', (e) => { createSparkle(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
     window.updateNotifUI(); 
-    document.getElementById('notifToggleBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.getElementById('notifDropdown').classList.toggle('hidden');
-      window.updateNotifUI();
-    });
+    document.getElementById('notifToggleBtn').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('notifDropdown').classList.toggle('hidden'); window.updateNotifUI(); });
+    document.addEventListener('click', (e) => { if (!document.getElementById('notifDropdown').contains(e.target) && !document.getElementById('notifToggleBtn').contains(e.target)) { document.getElementById('notifDropdown').classList.add('hidden'); } });
 
-    document.addEventListener('click', (e) => {
-      if (!document.getElementById('notifDropdown').contains(e.target) && !document.getElementById('notifToggleBtn').contains(e.target)) {
-        document.getElementById('notifDropdown').classList.add('hidden');
-      }
-    });
-
-    // ⚙️ إعدادات النظام
     initSettings();
-
     document.getElementById('settingsToggleBtn').addEventListener('click', () => {
-        document.getElementById('settingsModal').classList.remove('hidden');
-        document.getElementById('settingsModal').classList.add('flex');
-        setTimeout(() => {
-            const content = document.getElementById('settingsContent');
-            content.classList.remove('scale-95', 'opacity-0');
-            content.classList.add('scale-100', 'opacity-100');
-        }, 10);
+        document.getElementById('settingsModal').classList.remove('hidden'); document.getElementById('settingsModal').classList.add('flex');
+        setTimeout(() => { const content = document.getElementById('settingsContent'); content.classList.remove('scale-95', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10);
     });
   });
 
-  // 9. الدوال العامة للإشعارات والتتبع (بقيت كما هي)
-  window.addNotification = function(title, orderId) {
-    let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
-    if (notifs.some(n => n.orderId === orderId)) return; 
-    notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false });
-    localStorage.setItem('userNotifications', JSON.stringify(notifs));
-    window.updateNotifUI();
-  }
-
+  window.addNotification = function(title, orderId) { let notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]'); if (notifs.some(n => n.orderId === orderId)) return; notifs.unshift({ title, orderId, time: new Date().toLocaleString('ar-SY'), read: false }); localStorage.setItem('userNotifications', JSON.stringify(notifs)); window.updateNotifUI(); }
   window.updateNotifUI = function() {
-    const notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]');
-    const list = document.getElementById('notifList');
-    const badge = document.getElementById('notifBadge');
-    if (notifs.length === 0) {
-      if(list) list.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">لا توجد إشعارات جديدة</p>';
-      if(badge) badge.classList.add('hidden');
-      return;
-    }
+    const notifs = JSON.parse(localStorage.getItem('userNotifications') || '[]'); const list = document.getElementById('notifList'); const badge = document.getElementById('notifBadge');
+    if (notifs.length === 0) { if(list) list.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">لا توجد إشعارات جديدة</p>'; if(badge) badge.classList.add('hidden'); return; }
     if(badge) badge.classList.remove('hidden');
-    if(list) {
-      list.innerHTML = notifs.map((n, index) => `
-        <div class="bg-slate-50 dark:bg-slate-900/50 p-2 rounded-lg border border-slate-100 dark:border-slate-700">
-          <p class="text-xs font-bold text-royal dark:text-white">${n.title}</p>
-          <p class="text-[9px] text-slate-500 mt-1">${n.time}</p>
-          ${n.orderId ? `<button onclick="openTrackingFromNotif('${n.orderId}')" class="mt-2 w-full bg-blue-100 dark:bg-blue-900/50 text-brand dark:text-blue-400 text-[10px] font-bold py-1 rounded-md hover:bg-blue-200 transition-colors">🔍 اضغط لتتبع طلبك</button>` : ''}
-        </div>
-      `).join('');
-    }
+    if(list) { list.innerHTML = notifs.map((n, index) => `<div class="bg-slate-50 dark:bg-slate-900/50 p-2 rounded-lg border border-slate-100 dark:border-slate-700"><p class="text-xs font-bold text-royal dark:text-white">${n.title}</p><p class="text-[9px] text-slate-500 mt-1">${n.time}</p>${n.orderId ? `<button onclick="openTrackingFromNotif('${n.orderId}')" class="mt-2 w-full bg-blue-100 dark:bg-blue-900/50 text-brand dark:text-blue-400 text-[10px] font-bold py-1 rounded-md hover:bg-blue-200 transition-colors">🔍 اضغط لتتبع طلبك</button>` : ''}</div>`).join(''); }
   }
-
-  window.clearNotifications = function() {
-    localStorage.removeItem('userNotifications');
-    window.updateNotifUI();
-  }
-
-  window.openTrackingFromNotif = function(orderId) {
-    document.getElementById('notifDropdown').classList.add('hidden');
-    document.getElementById('trackingModal').classList.remove('hidden');
-    document.getElementById('trackingModal').classList.add('flex');
-    document.getElementById('trackOrderIdInput').value = orderId;
-    window.trackOrder();
-  }
-
-  window.closeTrackingModal = function() {
-    document.getElementById('trackingModal').classList.add('hidden');
-    document.getElementById('trackingModal').classList.remove('flex');
-    document.getElementById('trackingResult').classList.add('hidden');
-  }
-
+  window.clearNotifications = function() { localStorage.removeItem('userNotifications'); window.updateNotifUI(); }
+  window.openTrackingFromNotif = function(orderId) { document.getElementById('notifDropdown').classList.add('hidden'); document.getElementById('trackingModal').classList.remove('hidden'); document.getElementById('trackingModal').classList.add('flex'); document.getElementById('trackOrderIdInput').value = orderId; window.trackOrder(); }
+  window.closeTrackingModal = function() { document.getElementById('trackingModal').classList.add('hidden'); document.getElementById('trackingModal').classList.remove('flex'); document.getElementById('trackingResult').classList.add('hidden'); }
+  
   window.trackOrder = async function() {
-    // (نفس الكود السابق)
-    const id = document.getElementById('trackOrderIdInput').value.trim();
-    const resultDiv = document.getElementById('trackingResult');
-    const btn = document.getElementById('trackBtn');
+    const id = document.getElementById('trackOrderIdInput').value.trim(); const resultDiv = document.getElementById('trackingResult'); const btn = document.getElementById('trackBtn');
     if (!id) return alert('يرجى إدخال رقم الطلب');
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>'; btn.disabled = true;
     try {
-      const res = await fetch(`/api/track/${id}`);
-      const data = await res.json();
+      const res = await fetch(`/api/track/${id}`); const data = await res.json();
       if (res.ok) {
         let statusText = ''; let statusColor = '';
-        switch(data.status) {
-          case 'pending': statusText = 'قيد المعالجة (حوالة)'; statusColor = 'text-yellow-500'; break;
-          case 'pending_verification': statusText = 'قيد التحقق (USDT)'; statusColor = 'text-orange-500'; break;
-          case 'confirmed': statusText = 'تم التأكيد'; statusColor = 'text-green-500'; break;
-          case 'shipped': statusText = 'قيد التوصيل'; statusColor = 'text-blue-500'; break;
-          default: statusText = data.status; statusColor = 'text-slate-500';
-        }
-        let waLink = "https://wa.me/963999999999"; 
-        const waBtn = document.getElementById('whatsappBtn');
-        if(waBtn && waBtn.href && waBtn.href.includes('wa.me/')) { waLink = waBtn.href.split('?')[0]; }
-        resultDiv.innerHTML = `
-          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">الطلب:</span><strong class="text-sm text-royal dark:text-white" dir="ltr">${data.id}</strong></div>
-          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">المنتج:</span><strong class="text-xs text-royal dark:text-white">${data.productName}</strong></div>
-          <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">الاسم:</span><strong class="text-xs text-royal dark:text-white">${data.customerName}</strong></div>
-          <div class="flex justify-between items-center bg-white dark:bg-slate-800 p-2 rounded-md mt-2 border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-500 font-bold">الحالة:</span><strong class="text-sm ${statusColor}">${statusText}</strong></div>
-          <a href="${waLink}?text=${encodeURIComponent('مرحباً، أود تتبع حالة طلبي رقم: ' + data.id)}" target="_blank" class="mt-3 w-full bg-[#25D366] text-white font-bold text-xs py-2 rounded-md flex items-center justify-center gap-1 hover:bg-[#20ba59] transition-colors"><i class="fa-brands fa-whatsapp text-base"></i> تواصل معنا عبر واتساب</a>
-        `;
+        switch(data.status) { case 'pending': statusText = 'قيد المعالجة (حوالة)'; statusColor = 'text-yellow-500'; break; case 'pending_verification': statusText = 'قيد التحقق (USDT)'; statusColor = 'text-orange-500'; break; case 'confirmed': statusText = 'تم التأكيد'; statusColor = 'text-green-500'; break; case 'shipped': statusText = 'قيد التوصيل'; statusColor = 'text-blue-500'; break; default: statusText = data.status; statusColor = 'text-slate-500'; }
+        let waLink = "https://wa.me/963999999999"; const waBtn = document.getElementById('whatsappBtn'); if(waBtn && waBtn.href && waBtn.href.includes('wa.me/')) { waLink = waBtn.href.split('?')[0]; }
+        resultDiv.innerHTML = `<div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">الطلب:</span><strong class="text-sm text-royal dark:text-white" dir="ltr">${data.id}</strong></div><div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">المنتج:</span><strong class="text-xs text-royal dark:text-white">${data.productName}</strong></div><div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-1 mb-1"><span class="text-xs text-slate-500 font-bold">الاسم:</span><strong class="text-xs text-royal dark:text-white">${data.customerName}</strong></div><div class="flex justify-between items-center bg-white dark:bg-slate-800 p-2 rounded-md mt-2 border border-slate-200 dark:border-slate-700"><span class="text-xs text-slate-500 font-bold">الحالة:</span><strong class="text-sm ${statusColor}">${statusText}</strong></div><a href="${waLink}?text=${encodeURIComponent('مرحباً، أود تتبع حالة طلبي رقم: ' + data.id)}" target="_blank" class="mt-3 w-full bg-[#25D366] text-white font-bold text-xs py-2 rounded-md flex items-center justify-center gap-1 hover:bg-[#20ba59] transition-colors"><i class="fa-brands fa-whatsapp text-base"></i> تواصل معنا عبر واتساب</a>`;
         resultDiv.classList.remove('hidden');
       } else { alert(data.error || 'لم يتم العثور على الطلب'); resultDiv.classList.add('hidden'); }
     } catch (e) { alert('خطأ في الاتصال بالخادم'); } finally { btn.innerHTML = 'بحث'; btn.disabled = false; }
   }
 
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
-  }
+  if ('serviceWorker' in navigator) { window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} }); }
 
-  // ⚙️ دوال الإعدادات
   function initSettings() {
       let userId = localStorage.getItem('dp_user_id');
-      if (!userId) {
-          userId = 'DP-' + Math.floor(100000 + Math.random() * 900000);
-          localStorage.setItem('dp_user_id', userId);
-      }
+      if (!userId) { userId = 'DP-' + Math.floor(100000 + Math.random() * 900000); localStorage.setItem('dp_user_id', userId); }
       document.getElementById('user-id-display').innerText = userId;
 
       const profile = JSON.parse(localStorage.getItem('dp_user_profile') || '{}');
       if (profile.name) document.getElementById('set-name').value = profile.name;
       if (profile.phone) document.getElementById('set-phone').value = profile.phone;
       if (profile.city) document.getElementById('set-city').value = profile.city;
+      if (profile.address) document.getElementById('set-address').value = profile.address;
 
       const soundPref = localStorage.getItem('clickSoundPref') || 'new';
       document.querySelector(`input[name="soundPref"][value="${soundPref}"]`).checked = true;
   }
 
   window.closeSettings = function() {
-      const content = document.getElementById('settingsContent');
-      content.classList.remove('scale-100', 'opacity-100');
-      content.classList.add('scale-95', 'opacity-0');
-      setTimeout(() => {
-          document.getElementById('settingsModal').classList.add('hidden');
-          document.getElementById('settingsModal').classList.remove('flex');
-      }, 300);
+      const content = document.getElementById('settingsContent'); content.classList.remove('scale-100', 'opacity-100'); content.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('settingsModal').classList.remove('flex'); }, 300);
   }
 
-  window.saveUserProfile = function() {
-      const name = document.getElementById('set-name').value.trim();
-      const phone = document.getElementById('set-phone').value.trim();
-      const city = document.getElementById('set-city').value.trim();
-      
-      if (!name || !phone || !city) {
-          alert('يرجى تعبئة جميع الحقول لتأكيد الحساب.');
-          return;
-      }
-
-      localStorage.setItem('dp_user_profile', JSON.stringify({ name, phone, city }));
-      alert('تم حفظ بياناتك بنجاح! سيتم تعبئتها تلقائياً عند الطلب.');
-      
-      // تعبئة النموذج فوراً إذا كان مفتوحاً (احتياط)
-      if(document.getElementById('custName')) {
-          document.getElementById('custName').value = name;
-          document.getElementById('custPhone').value = phone;
-          document.getElementById('custCity').value = city;
-      }
-  }
-
-  window.updateSoundPref = function(pref) {
-      localStorage.setItem('clickSoundPref', pref);
-  }
-
-  // ربط التعبئة التلقائية بنافذة الطلب (نقوم باعتراض دالة openModal الأصلية)
-  window.addEventListener('load', function() {
-      const originalOpenModal = window.openModal;
-      if (typeof originalOpenModal === 'function') {
-          window.openModal = function(id, name, months) {
-              // تعبئة البيانات إن وجدت
-              const profile = JSON.parse(localStorage.getItem('dp_user_profile') || '{}');
-              if (profile.name) document.getElementById('custName').value = profile.name;
-              if (profile.phone) document.getElementById('custPhone').value = profile.phone;
-              if (profile.city) document.getElementById('custCity').value = profile.city;
-              
-              // استدعاء الدالة الأصلية
-              originalOpenModal(id, name, months);
-          };
-      }
-  });
-</script>
-
-<!-- 🧠 عقل المستشار الذكي 🧠 -->
-<script>
-  let royalAdvisorData = { usage: '', budget: '', os: '', step: 1 };
-  let royalRecommendedProduct = null;
-
-  function playClickSound() {
-    // نستخدم الإعدادات المفضلة للمستخدم
-    const pref = localStorage.getItem('clickSoundPref') || 'new';
-    if (pref === 'none') return;
-    
-    try {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return;
-      const ctx = new AudioContext();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      
-      if (pref === 'old') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(400, ctx.currentTime); 
-          osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.1);
-          gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(); osc.stop(ctx.currentTime + 0.2);
-      } else {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(800, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.05);
-          gain.gain.setValueAtTime(0.1, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(); osc.stop(ctx.currentTime + 0.05);
-      }
-    } catch(e) {}
-  }
-
-  function playAppStoreSuccessSound() {
+  // تشغيل صوت النجاح
+  function playSuccessSound() {
     try {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) return;
@@ -1185,7 +932,6 @@
       osc1.type = 'sine'; osc1.frequency.setValueAtTime(1318.51, ctx.currentTime);
       gain1.gain.setValueAtTime(0, ctx.currentTime); gain1.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.01); gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
       osc1.connect(gain1); gain1.connect(ctx.destination); osc1.start(ctx.currentTime); osc1.stop(ctx.currentTime + 0.2);
-
       const osc2 = ctx.createOscillator(); const gain2 = ctx.createGain();
       osc2.type = 'sine'; osc2.frequency.setValueAtTime(1046.50, ctx.currentTime + 0.08);
       gain2.gain.setValueAtTime(0, ctx.currentTime + 0.08); gain2.gain.linearRampToValueAtTime(0.3, ctx.currentTime + 0.09); gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
@@ -1193,120 +939,109 @@
     } catch (e) {}
   }
 
-  function openRoyalAdvisor() {
-    const modal = document.getElementById('royalAdvisorModal');
-    const content = document.getElementById('royalAdvisorContent');
-    modal.classList.remove('hidden'); modal.classList.add('flex');
-    setTimeout(() => { content.classList.remove('scale-95', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10);
+  // دالة إظهار التنبيه الملكي
+  window.showCustomAlert = function(title, desc) {
+      document.getElementById('royalAlertTitle').innerText = title;
+      document.getElementById('royalAlertDesc').innerText = desc;
+      const modal = document.getElementById('royalAlertModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      setTimeout(() => { modal.firstElementChild.classList.remove('scale-95', 'opacity-0'); modal.firstElementChild.classList.add('scale-100', 'opacity-100'); }, 10);
   }
 
-  function closeRoyalAdvisor() {
-    const content = document.getElementById('royalAdvisorContent');
-    content.classList.remove('scale-100', 'opacity-100'); content.classList.add('scale-95', 'opacity-0');
-    setTimeout(() => {
-      document.getElementById('royalAdvisorModal').classList.add('hidden'); document.getElementById('royalAdvisorModal').classList.remove('flex'); resetRoyalAdvisor();
-    }, 300);
+  window.closeRoyalAlert = function() {
+      const modal = document.getElementById('royalAlertModal');
+      modal.firstElementChild.classList.remove('scale-100', 'opacity-100'); modal.firstElementChild.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
   }
 
-  function selectRoyalOption(category, value, btnElement) {
-    playClickSound(); 
-    const parentStep = btnElement.closest('.royal-step');
-    parentStep.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); });
-    btnElement.classList.add('border-cyan-500/50', 'bg-cyan-500/10');
-    royalAdvisorData[category] = value;
+  window.saveUserProfile = function() {
+      const name = document.getElementById('set-name').value.trim();
+      const phone = document.getElementById('set-phone').value.trim();
+      const city = document.getElementById('set-city').value.trim();
+      const address = document.getElementById('set-address').value.trim();
+      
+      if (!name || !phone || !city || !address) { showCustomAlert('بيانات ناقصة', 'يرجى تعبئة جميع الحقول لتأكيد الحساب.'); return; }
 
-    setTimeout(() => {
-      if (royalAdvisorData.step === 1) {
-        document.getElementById('r_step1').classList.add('hidden'); document.getElementById('r_step2').classList.remove('hidden');
-        document.getElementById('royalProgressBar').style.width = '66%'; royalAdvisorData.step = 2;
-      } else if (royalAdvisorData.step === 2) {
-        document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.remove('hidden');
-        document.getElementById('royalProgressBar').style.width = '100%'; royalAdvisorData.step = 3;
-      } else if (royalAdvisorData.step === 3) {
-        document.getElementById('r_step3').classList.add('hidden'); showRoyalResult(); royalAdvisorData.step = 4;
+      localStorage.setItem('dp_user_profile', JSON.stringify({ name, phone, city, address }));
+      
+      // تشغيل الصوت وإظهار التنبيه
+      playSuccessSound();
+      showCustomAlert('تم الحفظ بنجاح', 'تم حفظ بياناتك بنجاح! سيتم تعبئتها تلقائياً عند الطلب.');
+      
+      if(document.getElementById('custName')) {
+          document.getElementById('custName').value = name;
+          document.getElementById('custPhone').value = phone;
+          document.getElementById('custCity').value = city;
+          document.getElementById('custAddress').value = address;
       }
-    }, 200);
+  }
+
+  window.updateSoundPref = function(pref) { localStorage.setItem('clickSoundPref', pref); }
+
+  window.addEventListener('load', function() {
+      const originalOpenModal = window.openModal;
+      if (typeof originalOpenModal === 'function') {
+          window.openModal = function(id, name, months) {
+              const profile = JSON.parse(localStorage.getItem('dp_user_profile') || '{}');
+              if (profile.name) document.getElementById('custName').value = profile.name;
+              if (profile.phone) document.getElementById('custPhone').value = profile.phone;
+              if (profile.city) document.getElementById('custCity').value = profile.city;
+              if (profile.address) document.getElementById('custAddress').value = profile.address;
+              originalOpenModal(id, name, months);
+          };
+      }
+  });
+</script>
+
+<script>
+  // ... (كود المستشار الذكي من الرسالة السابقة مع دالة orderRoyalResult) ...
+  let royalAdvisorData = { usage: '', budget: '', os: '', step: 1 };
+  let royalRecommendedProduct = null;
+
+  function playClickSound() {
+    const pref = localStorage.getItem('clickSoundPref') || 'new';
+    if (pref === 'none') return;
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext; if (!AudioContext) return;
+      const ctx = new AudioContext(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      if (pref === 'old') { osc.type = 'sine'; osc.frequency.setValueAtTime(400, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.1); gain.gain.setValueAtTime(0.2, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.2); } 
+      else { osc.type = 'sine'; osc.frequency.setValueAtTime(800, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(300, ctx.currentTime + 0.05); gain.gain.setValueAtTime(0.1, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.05); }
+    } catch(e) {}
+  }
+
+  function openRoyalAdvisor() { const modal = document.getElementById('royalAdvisorModal'); const content = document.getElementById('royalAdvisorContent'); modal.classList.remove('hidden'); modal.classList.add('flex'); setTimeout(() => { content.classList.remove('scale-95', 'opacity-0'); content.classList.add('scale-100', 'opacity-100'); }, 10); }
+  function closeRoyalAdvisor() { const content = document.getElementById('royalAdvisorContent'); content.classList.remove('scale-100', 'opacity-100'); content.classList.add('scale-95', 'opacity-0'); setTimeout(() => { document.getElementById('royalAdvisorModal').classList.add('hidden'); document.getElementById('royalAdvisorModal').classList.remove('flex'); resetRoyalAdvisor(); }, 300); }
+  function selectRoyalOption(category, value, btnElement) {
+    playClickSound(); const parentStep = btnElement.closest('.royal-step'); parentStep.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); }); btnElement.classList.add('border-cyan-500/50', 'bg-cyan-500/10'); royalAdvisorData[category] = value;
+    setTimeout(() => { if (royalAdvisorData.step === 1) { document.getElementById('r_step1').classList.add('hidden'); document.getElementById('r_step2').classList.remove('hidden'); document.getElementById('royalProgressBar').style.width = '66%'; royalAdvisorData.step = 2; } else if (royalAdvisorData.step === 2) { document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.remove('hidden'); document.getElementById('royalProgressBar').style.width = '100%'; royalAdvisorData.step = 3; } else if (royalAdvisorData.step === 3) { document.getElementById('r_step3').classList.add('hidden'); showRoyalResult(); royalAdvisorData.step = 4; } }, 200);
   }
 
   function showRoyalResult() {
-    const loading = document.getElementById('royalLoading'); const resultDiv = document.getElementById('royalResult');
-    loading.classList.remove('hidden');
+    const loading = document.getElementById('royalLoading'); const resultDiv = document.getElementById('royalResult'); loading.classList.remove('hidden');
     setTimeout(() => {
-      loading.classList.add('hidden'); resultDiv.classList.remove('hidden'); resultDiv.classList.add('flex');
-      playAppStoreSuccessSound(); 
-
-      if (typeof products === 'undefined' || products.length === 0) {
-          document.getElementById('royalResultName').innerText = "جاري تحميل المنتجات"; document.getElementById('royalResultDesc').innerText = "يرجى الانتظار قليلاً ثم المحاولة مرة أخرى."; royalRecommendedProduct = null; return;
-      }
+      loading.classList.add('hidden'); resultDiv.classList.remove('hidden'); resultDiv.classList.add('flex'); playSuccessSound();
+      if (typeof products === 'undefined' || products.length === 0) { document.getElementById('royalResultName').innerText = "جاري تحميل المنتجات"; document.getElementById('royalResultDesc').innerText = "يرجى الانتظار قليلاً ثم المحاولة مرة أخرى."; royalRecommendedProduct = null; return; }
       let categoryMatch = products.filter(p => (p.category || 'phones') === royalAdvisorData.usage);
-      if (categoryMatch.length === 0) {
-          document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "لا توجد منتجات متاحة في هذا القسم حالياً.";
-          document.getElementById('royalResultPrice').innerText = ""; document.getElementById('royalResultIcon').innerHTML = `<i class="fa-solid fa-box-open"></i>`; royalRecommendedProduct = null; return;
-      }
-
+      if (categoryMatch.length === 0) { document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "لا توجد منتجات متاحة في هذا القسم حالياً."; document.getElementById('royalResultPrice').innerText = ""; document.getElementById('royalResultIcon').innerHTML = `<i class="fa-solid fa-box-open"></i>`; royalRecommendedProduct = null; return; }
       let smartMatch = []; const usage = royalAdvisorData.usage;
-      if (usage === 'laptops' || usage === 'phones' || usage === 'tablets') {
-          let gamingKeywords = ['gaming', 'rtx', 'gtx', 'ryzen', 'i7', 'i9', 'ألعاب', 'لعبة', 'rog', 'tuf', 'legion'];
-          let cameraKeywords = ['camera', 'كاميرا', 'pro', 'ultra', 'max', 'تصوير'];
-          categoryMatch.forEach(p => {
-              let textToSearch = ((p.name || '') + ' ' + (p.description || '')).toLowerCase();
-              if (royalAdvisorData.budget === 'high') {
-                 if (gamingKeywords.some(k => textToSearch.includes(k)) || cameraKeywords.some(k => textToSearch.includes(k))) { smartMatch.push(p); }
-              }
-          });
-          if (smartMatch.length > 0) categoryMatch = smartMatch;
-      }
-
-      let exactBudgetMatch = [];
-      if (royalAdvisorData.budget === 'low') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) < 300);
-      else if (royalAdvisorData.budget === 'mid') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) >= 300 && (+p.priceUSD || 0) <= 700);
-      else if (royalAdvisorData.budget === 'high') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) > 700);
-
+      if (usage === 'laptops' || usage === 'phones' || usage === 'tablets') { let gamingKeywords = ['gaming', 'rtx', 'gtx', 'ryzen', 'i7', 'i9', 'ألعاب', 'لعبة', 'rog', 'tuf', 'legion']; let cameraKeywords = ['camera', 'كاميرا', 'pro', 'ultra', 'max', 'تصوير']; categoryMatch.forEach(p => { let textToSearch = ((p.name || '') + ' ' + (p.description || '')).toLowerCase(); if (royalAdvisorData.budget === 'high') { if (gamingKeywords.some(k => textToSearch.includes(k)) || cameraKeywords.some(k => textToSearch.includes(k))) { smartMatch.push(p); } } }); if (smartMatch.length > 0) categoryMatch = smartMatch; }
+      let exactBudgetMatch = []; if (royalAdvisorData.budget === 'low') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) < 300); else if (royalAdvisorData.budget === 'mid') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) >= 300 && (+p.priceUSD || 0) <= 700); else if (royalAdvisorData.budget === 'high') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) > 700);
       let bestMatch = null; let isClosestMatch = false;
-      if (exactBudgetMatch.length > 0) {
-          if (royalAdvisorData.budget === 'high') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0];
-          else if (royalAdvisorData.budget === 'low') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; 
-          else bestMatch = exactBudgetMatch[0];
-      } else {
-          isClosestMatch = true;
-          if (royalAdvisorData.budget === 'low') bestMatch = categoryMatch.sort((a, b) => (+a.priceUSD || 0) - (+b.priceUSD || 0))[0];
-          else if (royalAdvisorData.budget === 'high') bestMatch = categoryMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0];
-          else bestMatch = categoryMatch.sort((a, b) => Math.abs((+a.priceUSD || 0) - 500) - Math.abs((+b.priceUSD || 0) - 500))[0];
-      }
-
-      if (bestMatch) {
-          royalRecommendedProduct = bestMatch;
-          document.getElementById('royalResultName').innerText = bestMatch.name || 'جهاز مخصص';
-          let shortDesc = bestMatch.description || 'خيار ممتاز يناسب احتياجاتك'; if (shortDesc.length > 60) shortDesc = shortDesc.substring(0, 60) + '...';
-          document.getElementById('royalResultDesc').innerText = shortDesc;
-          document.getElementById('royalResultPrice').innerText = '$' + (bestMatch.priceUSD || '0');
-          const iconContainer = document.getElementById('royalResultIcon');
-          if (bestMatch.image) iconContainer.innerHTML = `<img src="${bestMatch.image}" class="w-full h-full object-contain p-1">`; else iconContainer.innerHTML = `<i class="fa-solid fa-mobile-screen"></i>`;
-          if (isClosestMatch) document.getElementById('royalResultDesc').innerHTML += `<br><span class="text-cyan-500 text-[9px] block mt-1">هذا أقرب خيار لميزانيتك المتوفرة.</span>`;
-      } else {
-          document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "حدث خطأ في التحليل."; document.getElementById('royalResultPrice').innerText = ""; royalRecommendedProduct = null;
-      }
+      if (exactBudgetMatch.length > 0) { if (royalAdvisorData.budget === 'high') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; else if (royalAdvisorData.budget === 'low') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; else bestMatch = exactBudgetMatch[0]; } 
+      else { isClosestMatch = true; if (royalAdvisorData.budget === 'low') bestMatch = categoryMatch.sort((a, b) => (+a.priceUSD || 0) - (+b.priceUSD || 0))[0]; else if (royalAdvisorData.budget === 'high') bestMatch = categoryMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; else bestMatch = categoryMatch.sort((a, b) => Math.abs((+a.priceUSD || 0) - 500) - Math.abs((+b.priceUSD || 0) - 500))[0]; }
+      if (bestMatch) { royalRecommendedProduct = bestMatch; document.getElementById('royalResultName').innerText = bestMatch.name || 'جهاز مخصص'; let shortDesc = bestMatch.description || 'خيار ممتاز يناسب احتياجاتك'; if (shortDesc.length > 60) shortDesc = shortDesc.substring(0, 60) + '...'; document.getElementById('royalResultDesc').innerText = shortDesc; document.getElementById('royalResultPrice').innerText = '$' + (bestMatch.priceUSD || '0'); const iconContainer = document.getElementById('royalResultIcon'); if (bestMatch.image) iconContainer.innerHTML = `<img src="${bestMatch.image}" class="w-full h-full object-contain p-1">`; else iconContainer.innerHTML = `<i class="fa-solid fa-mobile-screen"></i>`; if (isClosestMatch) document.getElementById('royalResultDesc').innerHTML += `<br><span class="text-cyan-500 text-[9px] block mt-1">هذا أقرب خيار لميزانيتك المتوفرة.</span>`; } 
+      else { document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "حدث خطأ في التحليل."; document.getElementById('royalResultPrice').innerText = ""; royalRecommendedProduct = null; }
     }, 1200);
   }
 
-  function resetRoyalAdvisor() {
-    royalAdvisorData = { usage: '', budget: '', os: '', step: 1 }; royalRecommendedProduct = null;
-    document.getElementById('royalProgressBar').style.width = '33%';
-    document.getElementById('r_step1').classList.remove('hidden'); document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.add('hidden');
-    document.getElementById('royalResult').classList.add('hidden'); document.getElementById('royalResult').classList.remove('flex');
-    document.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); });
-  }
+  function resetRoyalAdvisor() { royalAdvisorData = { usage: '', budget: '', os: '', step: 1 }; royalRecommendedProduct = null; document.getElementById('royalProgressBar').style.width = '33%'; document.getElementById('r_step1').classList.remove('hidden'); document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.add('hidden'); document.getElementById('royalResult').classList.add('hidden'); document.getElementById('royalResult').classList.remove('flex'); document.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); }); }
 
   function orderRoyalResult() {
     if (!royalRecommendedProduct) { alert('عذراً، لم يتم العثور على منتج مناسب.'); return; }
-    document.getElementById('royalAdvisorModal').classList.add('hidden'); document.getElementById('royalAdvisorModal').classList.remove('flex');
-    document.getElementById('royalAdvisorContent').classList.remove('scale-100', 'opacity-100'); document.getElementById('royalAdvisorContent').classList.add('scale-95', 'opacity-0');
-
-    if (typeof openModal === 'function') { openModal(royalRecommendedProduct.id, royalRecommendedProduct.name); } 
-    else if (typeof openDetail === 'function') { openDetail(royalRecommendedProduct.id); } 
-    else { alert('جاري تجهيز طلبك للجهاز: ' + royalRecommendedProduct.name); }
+    document.getElementById('royalAdvisorModal').classList.add('hidden'); document.getElementById('royalAdvisorModal').classList.remove('flex'); document.getElementById('royalAdvisorContent').classList.remove('scale-100', 'opacity-100'); document.getElementById('royalAdvisorContent').classList.add('scale-95', 'opacity-0');
+    if (typeof openModal === 'function') { openModal(royalRecommendedProduct.id, royalRecommendedProduct.name); } else if (typeof openDetail === 'function') { openDetail(royalRecommendedProduct.id); } else { alert('جاري تجهيز طلبك للجهاز: ' + royalRecommendedProduct.name); }
   }
 </script>
 
 </body>
-        </html>
+    </html>
