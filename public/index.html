@@ -892,6 +892,31 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
+  <script>
+  // 🛠️ كود إصلاح النقر على المربع بالكامل (مع تجاهل الأزرار)
+  document.addEventListener('click', function(e) {
+    // البحث عن أقرب بطاقة منتج تم الضغط عليها
+    const card = e.target.closest('#productsGrid > div');
+    if (!card) return;
+
+    // 1. إذا ضغط الزبون على أي زر (مثل زر اطلب أو المشاركة)، نتركه يعمل بوظيفته ولا نتدخل
+    if (e.target.closest('button') || e.target.closest('a')) {
+      return;
+    }
+
+    // 2. إذا ضغط الزبون على الصورة نفسها، نتركها تعمل (لأنها تعمل مسبقاً)
+    if (e.target.tagName === 'IMG') {
+      return;
+    }
+
+    // 3. إذا ضغط الزبون على أي مكان آخر في المربع (الاسم، السعر، إلخ)
+    // نقوم بمحاكاة الضغط على الصورة لفتح التفاصيل
+    const img = card.querySelector('img');
+    if (img) {
+      img.click(); 
+    }
+  });
+</script>
 </script>
 </body>
                                                                                                                 </html>
