@@ -1159,23 +1159,124 @@
     playClickSound(); const parentStep = btnElement.closest('.royal-step'); parentStep.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); }); btnElement.classList.add('border-cyan-500/50', 'bg-cyan-500/10'); royalAdvisorData[category] = value;
     setTimeout(() => { if (royalAdvisorData.step === 1) { document.getElementById('r_step1').classList.add('hidden'); document.getElementById('r_step2').classList.remove('hidden'); document.getElementById('royalProgressBar').style.width = '66%'; royalAdvisorData.step = 2; } else if (royalAdvisorData.step === 2) { document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.remove('hidden'); document.getElementById('royalProgressBar').style.width = '100%'; royalAdvisorData.step = 3; } else if (royalAdvisorData.step === 3) { document.getElementById('r_step3').classList.add('hidden'); showRoyalResult(); royalAdvisorData.step = 4; } }, 200);
   }
+function showRoyalResult() {
+  const loading = document.getElementById('royalLoading');
+  const resultDiv = document.getElementById('royalResult');
+  loading.classList.remove('hidden');
 
-  function showRoyalResult() {
-    const loading = document.getElementById('royalLoading'); const resultDiv = document.getElementById('royalResult'); loading.classList.remove('hidden');
-    setTimeout(() => {
-      loading.classList.add('hidden'); resultDiv.classList.remove('hidden'); resultDiv.classList.add('flex'); playSuccessSound();
-      if (typeof products === 'undefined' || products.length === 0) { document.getElementById('royalResultName').innerText = "جاري تحميل المنتجات"; document.getElementById('royalResultDesc').innerText = "يرجى الانتظار قليلاً ثم المحاولة مرة أخرى."; royalRecommendedProduct = null; return; }
-      let categoryMatch = products.filter(p => (p.category || 'phones') === royalAdvisorData.usage);
-      if (categoryMatch.length === 0) { document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "لا توجد منتجات متاحة في هذا القسم حالياً."; document.getElementById('royalResultPrice').innerText = ""; document.getElementById('royalResultIcon').innerHTML = `<i class="fa-solid fa-box-open"></i>`; royalRecommendedProduct = null; return; }
-      let smartMatch = []; const usage = royalAdvisorData.usage;
-      if (usage === 'laptops' || usage === 'phones' || usage === 'tablets') { let gamingKeywords = ['gaming', 'rtx', 'gtx', 'ryzen', 'i7', 'i9', 'ألعاب', 'لعبة', 'rog', 'tuf', 'legion']; let cameraKeywords = ['camera', 'كاميرا', 'pro', 'ultra', 'max', 'تصوير']; categoryMatch.forEach(p => { let textToSearch = ((p.name || '') + ' ' + (p.description || '')).toLowerCase(); if (royalAdvisorData.budget === 'high') { if (gamingKeywords.some(k => textToSearch.includes(k)) || cameraKeywords.some(k => textToSearch.includes(k))) { smartMatch.push(p); } } }); if (smartMatch.length > 0) categoryMatch = smartMatch; }
-      let exactBudgetMatch = []; if (royalAdvisorData.budget === 'low') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) < 300); else if (royalAdvisorData.budget === 'mid') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) >= 300 && (+p.priceUSD || 0) <= 700); else if (royalAdvisorData.budget === 'high') exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) > 700);
-      let bestMatch = null; let isClosestMatch = false;
-      if (exactBudgetMatch.length > 0) { if (royalAdvisorData.budget === 'high') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; else if (royalAdvisorData.budget === 'low') bestMatch = exactBudgetMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; else bestMatch = exactBudgetMatch[0]; } 
-      else { isClosestMatch = true; if (royalAdvisorData.budget === 'low') bestMatch = categoryMatch.sort((a, b) => (+a.priceUSD || 0) - (+b.priceUSD || 0))[0]; else if (royalAdvisorData.budget === 'high') bestMatch = categoryMatch.sort((a, b) => (+b.priceUSD || 0) - (+a.priceUSD || 0))[0]; else bestMatch = categoryMatch.sort((a, b) => Math.abs((+a.priceUSD || 0) - 500) - Math.abs((+b.priceUSD || 0) - 500))[0]; }
-      if (bestMatch) { royalRecommendedProduct = bestMatch; document.getElementById('royalResultName').innerText = bestMatch.name || 'جهاز مخصص'; let shortDesc = bestMatch.description || 'خيار ممتاز يناسب احتياجاتك'; if (shortDesc.length > 60) shortDesc = shortDesc.substring(0, 60) + '...'; document.getElementById('royalResultDesc').innerText = shortDesc; document.getElementById('royalResultPrice').innerText = '$' + (bestMatch.priceUSD || '0'); const iconContainer = document.getElementById('royalResultIcon'); if (bestMatch.image) iconContainer.innerHTML = `<img src="${bestMatch.image}" class="w-full h-full object-contain p-1">`; else iconContainer.innerHTML = `<i class="fa-solid fa-mobile-screen"></i>`; if (isClosestMatch) document.getElementById('royalResultDesc').innerHTML += `<br><span class="text-cyan-500 text-[9px] block mt-1">هذا أقرب خيار لميزانيتك المتوفرة.</span>`; } 
-      else { document.getElementById('royalResultName').innerText = "نعتذر منك"; document.getElementById('royalResultDesc').innerText = "حدث خطأ في التحليل."; document.getElementById('royalResultPrice').innerText = ""; royalRecommendedProduct = null; }
-    }, 1200);
+  setTimeout(() => {
+    loading.classList.add('hidden');
+    resultDiv.classList.remove('hidden');
+    resultDiv.classList.add('flex');
+
+    // 🎵 تشغيل الصوت فور ظهور النتيجة
+    playAppStoreSuccessSound();
+
+    if (typeof products === 'undefined' || products.length === 0) {
+        document.getElementById('royalResultName').innerText = "جاري تحميل المنتجات";
+        document.getElementById('royalResultDesc').innerText = "يرجى الانتظار قليلاً ثم المحاولة مرة أخرى.";
+        royalRecommendedProduct = null;
+        return;
+    }
+
+    // 1. جلب كل منتجات القسم المختار
+    let categoryMatch = products.filter(p => (p.category || 'phones') === royalAdvisorData.usage);
+
+    if (categoryMatch.length === 0) {
+        document.getElementById('royalResultName').innerText = "نعتذر منك";
+        document.getElementById('royalResultDesc').innerText = "لا توجد منتجات متاحة في هذا القسم حالياً.";
+        document.getElementById('royalResultPrice').innerText = "";
+        document.getElementById('royalResultIcon').innerHTML = `<i class="fa-solid fa-box-open"></i>`;
+        royalRecommendedProduct = null;
+        return;
+    }
+
+    // 2. الفلترة حسب نظام التشغيل (iOS / Android / Any)
+    if (royalAdvisorData.os && royalAdvisorData.os !== 'any') {
+        let osFiltered = categoryMatch.filter(p => {
+            let text = ((p.name || '') + ' ' + (p.description || '')).toLowerCase();
+            if (royalAdvisorData.os === 'ios') {
+                return text.includes('iphone') || text.includes('ipad') || text.includes('apple') || text.includes('mac') || text.includes('ايفون') || text.includes('آيفون');
+            } else if (royalAdvisorData.os === 'android') {
+                return text.includes('samsung') || text.includes('xiaomi') || text.includes('redmi') || text.includes('poco') || text.includes('honor') || text.includes('huawei') || text.includes('oppo') || text.includes('realme') || text.includes('سامسونج') || text.includes('شاومي') || text.includes('اندرويد');
+            }
+            return true;
+        });
+        
+        if (osFiltered.length > 0) {
+            categoryMatch = osFiltered; // إذا وجدنا هواتف بنظام الزبون، نعتمدها
+        }
+    }
+
+    // 3. الفلترة الذكية حسب المواصفات (ألعاب، تصوير) بناءً على كلمات مفتاحية
+    let smartMatch = [];
+    if (royalAdvisorData.usage === 'laptops' || royalAdvisorData.usage === 'phones' || royalAdvisorData.usage === 'tablets') {
+        categoryMatch.forEach(p => {
+            let textToSearch = ((p.name || '') + ' ' + (p.description || '')).toLowerCase();
+            if (textToSearch.includes('gaming') || textToSearch.includes('ألعاب') || textToSearch.includes('rtx') || textToSearch.includes('كاميرا') || textToSearch.includes('camera') || textToSearch.includes('pro max')) {
+                smartMatch.push(p);
+            }
+        });
+    }
+
+    // 4. الفلترة الدقيقة حسب السعر (الميزانية)
+    let exactBudgetMatch = [];
+    let targetPrice = 0;
+    if (royalAdvisorData.budget === 'low') {
+        exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) < 300);
+        targetPrice = 150; 
+    } else if (royalAdvisorData.budget === 'mid') {
+        exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) >= 300 && (+p.priceUSD || 0) <= 700);
+        targetPrice = 500; 
+    } else if (royalAdvisorData.budget === 'high') {
+        exactBudgetMatch = categoryMatch.filter(p => (+p.priceUSD || 0) > 700);
+        targetPrice = 1000; 
+    }
+
+    // 5. اختيار المنتج النهائي (عشوائي لعدم التكرار)
+    let bestMatch = null;
+    let isClosestMatch = false;
+
+    if (exactBudgetMatch.length > 0) {
+        const randomIndex = Math.floor(Math.random() * exactBudgetMatch.length);
+        bestMatch = exactBudgetMatch[randomIndex];
+    } else {
+        isClosestMatch = true;
+        categoryMatch.sort((a, b) => Math.abs((+a.priceUSD || 0) - targetPrice) - Math.abs((+b.priceUSD || 0) - targetPrice));
+        bestMatch = categoryMatch[0];
+    }
+
+    // 6. عرض النتيجة في البطاقة الملكية
+    if (bestMatch) {
+        royalRecommendedProduct = bestMatch; 
+        
+        document.getElementById('royalResultName').innerText = bestMatch.name || 'جهاز مخصص';
+        
+        let shortDesc = bestMatch.description || 'خيار ممتاز يناسب احتياجاتك';
+        if (shortDesc.length > 65) shortDesc = shortDesc.substring(0, 65) + '...';
+        document.getElementById('royalResultDesc').innerText = shortDesc;
+        
+        document.getElementById('royalResultPrice').innerText = '$' + (bestMatch.priceUSD || '0');
+        
+        const iconContainer = document.getElementById('royalResultIcon');
+        if (bestMatch.image) {
+            iconContainer.innerHTML = `<img src="${bestMatch.image}" class="w-full h-full object-contain p-1">`;
+        } else {
+            iconContainer.innerHTML = `<i class="fa-solid fa-mobile-screen"></i>`;
+        }
+
+        if (isClosestMatch) {
+            document.getElementById('royalResultDesc').innerHTML += `<br><span class="text-cyan-500 text-[9px] block mt-1"><i class="fa-solid fa-circle-info"></i> هذا أقرب خيار لميزانيتك المتوفرة.</span>`;
+        }
+
+    } else {
+        document.getElementById('royalResultName').innerText = "نعتذر منك";
+        document.getElementById('royalResultDesc').innerText = "حدث خطأ في التحليل.";
+        document.getElementById('royalResultPrice').innerText = "";
+        royalRecommendedProduct = null;
+    }
+  }, 1200);
+          }
   }
 
   function resetRoyalAdvisor() { royalAdvisorData = { usage: '', budget: '', os: '', step: 1 }; royalRecommendedProduct = null; document.getElementById('royalProgressBar').style.width = '33%'; document.getElementById('r_step1').classList.remove('hidden'); document.getElementById('r_step2').classList.add('hidden'); document.getElementById('r_step3').classList.add('hidden'); document.getElementById('royalResult').classList.add('hidden'); document.getElementById('royalResult').classList.remove('flex'); document.querySelectorAll('.royal-option').forEach(btn => { btn.classList.remove('border-cyan-500/50', 'bg-cyan-500/10'); }); }
