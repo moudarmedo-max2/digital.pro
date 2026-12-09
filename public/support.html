@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- 🌟 السر لحل مشكلة لوحة المفاتيح في الهواتف -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
   <title>إدارة ودعم | Digital Pro</title>
-  <!-- استخدام خط Tajawal الاحترافي -->
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -12,7 +12,6 @@
       --gold: #D4AF37;
       --cyan: #06B6D4;
       --blue: #3B82F6;
-      --purple: #8B5CF6;
       --text-main: #F8FAFC;
       --text-muted: #94A3B8;
     }
@@ -23,28 +22,30 @@
       font-family: 'Tajawal', sans-serif; 
     }
     
-    /* الخلفية الأسطورية (Mesh Gradient) */
-    body {
+    /* هيكل الصفحة الصارم لمنع أي تداخل */
+    html, body {
+      height: 100%;
+      overflow: hidden;
       background-color: #060913;
       background-image: 
         radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
         radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
         radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
       color: var(--text-main);
-      height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
-      background-attachment: fixed;
       letter-spacing: -0.2px;
+      display: flex;
+      flex-direction: column;
     }
     
-    /* الرأس الزجاجي */
+    /* الرأس */
     .sp-header {
-      background: rgba(10, 15, 30, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      flex-shrink: 0;
+      background: rgba(10, 15, 30, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       padding: 12px 15px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; position: sticky; top: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100;
     }
     .sp-header-left { display: flex; align-items: center; gap: 10px; }
     
-    /* العنوان بتدرج لوني فخم */
     .sp-header h1 { 
       font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin: 0; 
       background: linear-gradient(90deg, #ffffff, var(--gold), #ffffff);
@@ -52,7 +53,6 @@
       background-size: 200% auto; animation: shine 4s linear infinite;
     }
     @keyframes shine { to { background-position: 200% center; } }
-    
     .sp-header h1 i { color: var(--gold); -webkit-text-fill-color: var(--gold); font-size: 14px; }
     
     .sp-btn-icon {
@@ -63,16 +63,16 @@
     .sp-btn-icon:hover { background: rgba(255,255,255,0.15); color: #fff; transform: scale(1.05); }
     .sp-btn-close:hover { background: rgba(239, 68, 68, 0.2); color: #ef4444; border-color: rgba(239, 68, 68, 0.3); }
 
-    /* المحتوى */
+    /* منطقة المحتوى الرئيسية */
     .sp-main { 
-      flex: 1; overflow-y: auto; display: flex; flex-direction: column; 
-      max-width: 600px; margin: 0 auto; width: 100%; padding: 15px; scroll-behavior: smooth; 
+      flex: 1; overflow-y: auto; position: relative;
+      padding: 15px; scroll-behavior: smooth; 
     }
     .sp-main::-webkit-scrollbar { width: 4px; }
     .sp-main::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
 
     /* واجهة الأقسام */
-    .sp-view { display: none; animation: fadeIn 0.4s ease; }
+    .sp-view { display: none; width: 100%; max-width: 600px; margin: 0 auto; animation: fadeIn 0.4s ease; }
     .sp-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -83,21 +83,12 @@
     .sp-group-title { color: var(--text-muted); font-size: 11px; font-weight: 700; margin: 15px 0 8px; letter-spacing: 0.5px; }
     .sp-topic-list { display: flex; flex-direction: column; gap: 8px; }
     
-    /* بطاقات زجاجية تفاعلية */
     .sp-topic-card {
       background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 12px;
       display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       backdrop-filter: blur(10px); position: relative; overflow: hidden;
     }
-    .sp-topic-card::before {
-      content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
-      transform: translateX(-100%); transition: 0.5s;
-    }
-    .sp-topic-card:hover::before { transform: translateX(100%); }
-    .sp-topic-card:hover { 
-      border-color: rgba(212, 175, 55, 0.5); transform: translateY(-2px); 
-      background: rgba(255,255,255,0.08); box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
-    }
+    .sp-topic-card:hover { border-color: rgba(212, 175, 55, 0.5); transform: translateY(-2px); background: rgba(255,255,255,0.08); }
     
     .sp-topic-icon {
       width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.05); color: var(--gold);
@@ -113,7 +104,9 @@
     .sp-topic-card:hover .sp-arrow { color: var(--cyan); transform: translateX(-3px); }
 
     /* واجهة المحادثة */
-    .sp-chat-container { display: flex; flex-direction: column; gap: 12px; padding-bottom: 10px; }
+    .sp-chat-container { display: none; width: 100%; max-width: 600px; margin: 0 auto; flex-direction: column; gap: 12px; padding-bottom: 10px; }
+    .sp-chat-container.active { display: flex; }
+    
     .sp-msg-row { display: flex; width: 100%; animation: messageSlide 0.3s ease; }
     @keyframes messageSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .sp-msg-user { justify-content: flex-end; }
@@ -138,11 +131,16 @@
     .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
     @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
 
-    /* منطقة الإدخال الزجاجية */
+    /* منطقة الإدخال - ثابتة في الأسفل */
     .sp-footer {
-      background: rgba(10, 15, 30, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid rgba(255,255,255,0.05); padding: 10px 15px; display: none; justify-content: center; z-index: 100;
+      flex-shrink: 0;
+      background: rgba(10, 15, 30, 0.95); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.05); padding: 10px 15px; 
+      display: none; justify-content: center; z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom, 10px); /* دعم أجهزة الآيفون */
     }
+    .sp-footer.active { display: flex; }
+    
     .sp-input-wrapper {
       display: flex; gap: 8px; width: 100%; max-width: 600px;
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 25px; padding: 4px 6px; transition: 0.3s;
@@ -262,21 +260,21 @@
 
     let chatId = localStorage.getItem('legendaryChatId') || null;
     let isSending = false;
-    let renderedCount = 0;
+    let renderedMessageIds = new Set(); // 🌟 مجموعة لتخزين معرفات الرسائل لمنع التكرار
     let isChatEnded = false;
 
     function showTopics() {
       document.getElementById('topicsView').classList.add('active');
       document.getElementById('chatView').classList.remove('active');
+      document.getElementById('spFooter').classList.remove('active');
       document.getElementById('spBackBtn').style.display = 'none';
-      document.getElementById('spFooter').style.display = 'none';
     }
 
     function showChat() {
       document.getElementById('topicsView').classList.remove('active');
       document.getElementById('chatView').classList.add('active');
+      document.getElementById('spFooter').classList.add('active');
       document.getElementById('spBackBtn').style.display = 'flex';
-      document.getElementById('spFooter').style.display = 'flex';
       
       if (isChatEnded) {
           document.getElementById('spInputWrapper').style.display = 'none';
@@ -291,12 +289,12 @@
       chatId = 'SUP-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
       localStorage.setItem('legendaryChatId', chatId);
       isChatEnded = false;
+      renderedMessageIds.clear(); // تفريغ الذاكرة
       
       document.getElementById('chatView').innerHTML = '';
-      renderedCount = 0;
       showChat();
 
-      appendMessage(topic, 'user');
+      // إرسال رسالة الزبون للسيرفر فقط، وسنتركها تظهر عند جلبها
       sendToServer(topic, true);
 
       // مؤشر الكتابة ثم الرد التلقائي
@@ -311,7 +309,8 @@
 
           setTimeout(() => {
               document.getElementById('typingIndicator')?.remove();
-              appendMessage('أهلاً بك في إدارة Digital Pro 👑<br>تم استلام طلبك بخصوص (<b>' + topic + '</b>).<br>سيتواصل معك المسؤول قريباً جداً. يرجى كتابة تفاصيلك الإضافية.', 'admin');
+              // إضافة الرد التلقائي محلياً (بدون حفظه في السيرفر لكي لا يظهر مرتين)
+              appendMessage('أهلاً بك في إدارة Digital Pro 👑<br>تم استلام طلبك بخصوص (<b>' + topic + '</b>).<br>سيتواصل معك المسؤول قريباً جداً. يرجى كتابة تفاصيلك الإضافية.', 'admin', null, 'auto-reply');
               playSound('receive');
           }, 1200); 
       }, 500);
@@ -328,10 +327,14 @@
       input.value = ''; 
       playSound('send');
       
-      appendMessage(text, 'user');
+      // إرسال للسيرفر
       await sendToServer(text, false);
       
-      setTimeout(() => { isSending = false; }, 1500);
+      // ننتظر قليلاً ليقوم السيرفر بحفظها
+      setTimeout(() => { 
+        isSending = false; 
+        fetchMessages(); 
+      }, 1000);
     }
 
     async function sendToServer(text, isFirst) {
@@ -341,11 +344,16 @@
           headers: { 'Content-Type': 'application/json' }, 
           body: JSON.stringify({ chatId: chatId, text, sender: 'user' }) 
         });
-        if (isFirst) setTimeout(fetchMessages, 2000);
+        if (isFirst) fetchMessages();
       } catch (e) {}
     }
 
-    function appendMessage(text, sender, timeString) {
+    // دالة إضافة الرسالة تمنع التكرار تماماً
+    function appendMessage(text, sender, timeString, msgId = null) {
+      // إذا كانت الرسالة موجودة مسبقاً، لا تضفها
+      if (msgId && renderedMessageIds.has(msgId)) return;
+      if (msgId) renderedMessageIds.add(msgId);
+
       const body = document.getElementById('chatView');
       const row = document.createElement('div');
       row.className = `sp-msg-row ${sender === 'user' ? 'sp-msg-user' : (sender === 'system' ? 'sp-msg-system' : 'sp-msg-admin')}`;
@@ -367,23 +375,17 @@
         const res = await fetch(`/api/chat/messages/${chatId}`);
         const messages = await res.json();
         
-        if (messages.length > renderedCount) {
-          for (let i = renderedCount; i < messages.length; i++) {
-            const msg = messages[i];
-            if (msg.sender === 'user' && isSending) continue;
-            
-            if (msg.sender === 'admin' && msg.text === '[END]') {
-                endChatUI();
-                continue;
-            }
+        messages.forEach(msg => {
+          if (msg.sender === 'admin' && msg.text === '[END]') {
+              endChatUI();
+              return;
+          }
+          // استخدام _id الخاص بالرسالة لمنع التكرار
+          appendMessage(msg.text, msg.sender, new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'}), msg._id);
+        });
 
-            appendMessage(msg.text, msg.sender, new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'}));
-          }
-          
-          if (renderedCount > 0 && messages[messages.length - 1].sender === 'admin') {
-              playSound('receive');
-          }
-          renderedCount = messages.length;
+        if (messages.length > 0 && messages[messages.length - 1].sender === 'admin') {
+            playSound('receive');
         }
       } catch (e) {}
     }
@@ -399,6 +401,7 @@
       localStorage.removeItem('legendaryChatId');
       chatId = null;
       isChatEnded = false;
+      renderedMessageIds.clear();
       showTopics();
     }
 
@@ -412,10 +415,10 @@
     };
 
     setInterval(() => { 
-      if (chatId && document.getElementById('spFooter').style.display === 'flex' && !isChatEnded) {
+      if (chatId && document.getElementById('spFooter').classList.contains('active') && !isChatEnded) {
         fetchMessages(); 
       }
     }, 3000);
   </script>
 </body>
-  </html>
+</html>
