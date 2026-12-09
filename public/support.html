@@ -71,12 +71,23 @@
       <button id="spBackBtn" class="sp-btn-icon" onclick="showTopics()" style="display: none;"><i class="fa-solid fa-arrow-right"></i></button>
       <h1><i class="fa-solid fa-crown"></i> إدارة ودعم شركة Digital Pro</h1>
     </div>
-    <a href="/" class="sp-btn-icon" title="العودة للمتجر"><i class="fa-solid fa-xmark"></i></a>
+    <div style="display: flex; gap: 5px;">
+      <button id="spNewChatBtn" class="sp-btn-icon" onclick="resetChat()" title="محادثة جديدة" style="display: none;"><i class="fa-solid fa-plus"></i></button>
+      <a href="/" class="sp-btn-icon" title="العودة للمتجر"><i class="fa-solid fa-xmark"></i></a>
+    </div>
   </div>
 
   <div class="sp-main" id="spMain">
     <div id="topicsView" class="sp-view active">
       <div class="sp-welcome"><h2>أهلاً بك في مركز الخدمة</h2><p>اختر القسم المناسب لبدء محادثة فورية مع الإدارة</p></div>
+      
+      <!-- زر استئناف المحادثة السابقة -->
+      <div id="resumeChatCard" class="sp-topic-card" onclick="showChat()" style="display: none; border-color: var(--gold); background: rgba(212, 175, 55, 0.1); margin-bottom: 15px;">
+        <div class="sp-topic-icon" style="background: var(--gold); color: #0f172a;"><i class="fa-solid fa-comments"></i></div>
+        <div class="sp-topic-text"><strong style="color: var(--gold);">استئناف المحادثة السابقة</strong><small>لديك محادثة قيد المعالجة</small></div>
+        <i class="fa-solid fa-chevron-left sp-arrow" style="color: var(--gold); font-size: 10px;"></i>
+      </div>
+
       <div class="sp-group-title">الألعاب والحسابات</div>
       <div class="sp-topic-list">
         <div class="sp-topic-card" onclick="startChat('شراء حساب لعبة')">
@@ -122,7 +133,8 @@
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
     }
-    document.body.addEventListener('click', initAudio); // تفعيل الصوت عند أول ضغطة
+    document.addEventListener('click', initAudio);
+    document.addEventListener('touchstart', initAudio);
 
     function playSound() {
       if (!audioCtx) return;
@@ -133,10 +145,8 @@
       osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.1);
       gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.3);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.3);
     }
 
     let chatId = localStorage.getItem('legendaryChatId') || null;
@@ -150,6 +160,14 @@
       document.getElementById('chatView').classList.remove('active');
       document.getElementById('spFooter').classList.remove('active');
       document.getElementById('spBackBtn').style.display = 'none';
+      document.getElementById('spNewChatBtn').style.display = 'none';
+      
+      // إظهار زر الاستئناف إذا كان هناك محادثة مفتوحة
+      if (chatId && !isChatEnded) {
+        document.getElementById('resumeChatCard').style.display = 'flex';
+      } else {
+        document.getElementById('resumeChatCard').style.display = 'none';
+      }
     }
 
     function showChat() {
@@ -157,6 +175,8 @@
       document.getElementById('chatView').classList.add('active');
       document.getElementById('spFooter').classList.add('active');
       document.getElementById('spBackBtn').style.display = 'flex';
+      document.getElementById('spNewChatBtn').style.display = 'flex';
+      
       if (isChatEnded) {
           document.getElementById('spInputWrapper').style.display = 'none';
           document.getElementById('spChatEnded').style.display = 'block';
@@ -167,18 +187,23 @@
     }
 
     function startChat(topic) {
+      // تحذير إذا كان هناك محادثة سابقة مفتوحة
+      if (chatId && !isChatEnded) {
+        if (!confirm('لديك محادثة قيد المعالجة. هل تريد بدء محادثة جديدة؟ سيتم إغلاق السابقة.')) {
+          return; 
+        }
+      }
+
       chatId = 'SUP-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
       localStorage.setItem('legendaryChatId', chatId);
       isChatEnded = false;
       isFirstLoad = true;
       renderedMessageIds.clear();
       document.getElementById('chatView').innerHTML = '';
-      showChat();
       
-      // إرسال رسالة الزبون للسيرفر
+      showChat();
       sendToServer(topic, true);
 
-      // الرد التلقائي
       setTimeout(() => {
           const chatView = document.getElementById('chatView');
           const typingDiv = document.createElement('div');
@@ -190,7 +215,7 @@
 
           setTimeout(() => {
               document.getElementById('typingIndicator')?.remove();
-              appendMessage('أهلاً بك في إدارة Digital Pro 👑<br>تم استلام طلبك بخصوص (<b>' + topic + '</b>).<br>سيتواصل معك المسؤول قريباً جداً.', 'admin', null, 'auto-reply-1');
+              appendMessage('أهلاً بك في إدارة Digital Pro 👑<br>تم استلام طلبك بخصوص (<b>' + topic + '</b>).<br>سيتواصل معك المسؤول قريباً جداً.', 'admin', null, 'auto-reply-' + Date.now());
           }, 1200); 
       }, 500);
     }
@@ -205,10 +230,9 @@
       isSending = true;
       input.value = ''; 
       
-      // إرسال للسيرفر فقط (بدون إضافة محلية لمنع التكرار)
+      // لا نضيفها محلياً، نرسلها للسيرفر وننتظر جلبها (لمنع التكرار)
       await sendToServer(text, false);
       
-      // ننتظر قليلاً ليقوم السيرفر بحفظ الرسالة ثم نجلبها
       setTimeout(() => { 
         isSending = false; 
         fetchMessages(); 
@@ -221,7 +245,7 @@
           method: 'POST', headers: { 'Content-Type': 'application/json' }, 
           body: JSON.stringify({ chatId: chatId, text, sender: 'user' }) 
         });
-        if (isFirst) fetchMessages();
+        if (isFirst) setTimeout(fetchMessages, 500);
       } catch (e) {}
     }
 
@@ -276,11 +300,17 @@
       chatId = null;
       isChatEnded = false;
       renderedMessageIds.clear();
+      document.getElementById('chatView').innerHTML = '';
       showTopics();
     }
 
     window.onload = () => {
-      if (chatId) { showChat(); fetchMessages(); } else { showTopics(); }
+      if (chatId) { 
+        showChat(); 
+        fetchMessages(); 
+      } else { 
+        showTopics(); 
+      }
     };
 
     setInterval(() => { 
