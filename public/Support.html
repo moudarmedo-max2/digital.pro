@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>إدارة ودعم | Digital Pro</title>
+  <!-- استخدام خط Tajawal الاحترافي -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --cyan: #06B6D4;
+      --blue: #3B82F6;
+      --purple: #8B5CF6;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+    }
+    
+    * { 
+      box-sizing: border-box; margin: 0; padding: 0; 
+      -webkit-tap-highlight-color: transparent; 
+      font-family: 'Tajawal', sans-serif; 
+    }
+    
+    /* الخلفية الأسطورية (Mesh Gradient) */
+    body {
+      background-color: #060913;
+      background-image: 
+        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+      color: var(--text-main);
+      height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+      background-attachment: fixed;
+      letter-spacing: -0.2px;
+    }
+    
+    /* الرأس الزجاجي */
+    .sp-header {
+      background: rgba(10, 15, 30, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      padding: 12px 15px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.05); z-index: 100; position: sticky; top: 0;
+    }
+    .sp-header-left { display: flex; align-items: center; gap: 10px; }
+    
+    /* العنوان بتدرج لوني فخم */
+    .sp-header h1 { 
+      font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin: 0; 
+      background: linear-gradient(90deg, #ffffff, var(--gold), #ffffff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-size: 200% auto; animation: shine 4s linear infinite;
+    }
+    @keyframes shine { to { background-position: 200% center; } }
+    
+    .sp-header h1 i { color: var(--gold); -webkit-text-fill-color: var(--gold); font-size: 14px; }
+    
+    .sp-btn-icon {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-muted);
+      width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.3s; font-size: 12px; text-decoration: none;
+    }
+    .sp-btn-icon:hover { background: rgba(255,255,255,0.15); color: #fff; transform: scale(1.05); }
+    .sp-btn-close:hover { background: rgba(239, 68, 68, 0.2); color: #ef4444; border-color: rgba(239, 68, 68, 0.3); }
+
+    /* المحتوى */
+    .sp-main { 
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; 
+      max-width: 600px; margin: 0 auto; width: 100%; padding: 15px; scroll-behavior: smooth; 
+    }
+    .sp-main::-webkit-scrollbar { width: 4px; }
+    .sp-main::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+    /* واجهة الأقسام */
+    .sp-view { display: none; animation: fadeIn 0.4s ease; }
+    .sp-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .sp-welcome { text-align: center; margin-bottom: 20px; }
+    .sp-welcome h2 { font-size: 20px; font-weight: 800; margin-bottom: 5px; color: #fff; letter-spacing: -0.5px; }
+    .sp-welcome p { color: var(--text-muted); font-size: 12px; font-weight: 500; }
+
+    .sp-group-title { color: var(--text-muted); font-size: 11px; font-weight: 700; margin: 15px 0 8px; letter-spacing: 0.5px; }
+    .sp-topic-list { display: flex; flex-direction: column; gap: 8px; }
+    
+    /* بطاقات زجاجية تفاعلية */
+    .sp-topic-card {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px); position: relative; overflow: hidden;
+    }
+    .sp-topic-card::before {
+      content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+      transform: translateX(-100%); transition: 0.5s;
+    }
+    .sp-topic-card:hover::before { transform: translateX(100%); }
+    .sp-topic-card:hover { 
+      border-color: rgba(212, 175, 55, 0.5); transform: translateY(-2px); 
+      background: rgba(255,255,255,0.08); box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
+    }
+    
+    .sp-topic-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.05); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; transition: 0.3s;
+    }
+    .sp-topic-card:hover .sp-topic-icon { background: var(--gold); color: #0f172a; transform: scale(1.05); }
+    
+    .sp-topic-text { flex: 1; display: flex; flex-direction: column; }
+    .sp-topic-text strong { font-size: 13px; font-weight: 700; margin-bottom: 2px; color: #F1F5F9; }
+    .sp-topic-text small { font-size: 11px; font-weight: 500; color: var(--text-muted); }
+    
+    .sp-arrow { color: rgba(255,255,255,0.2); font-size: 10px; transition: 0.3s; }
+    .sp-topic-card:hover .sp-arrow { color: var(--cyan); transform: translateX(-3px); }
+
+    /* واجهة المحادثة */
+    .sp-chat-container { display: flex; flex-direction: column; gap: 12px; padding-bottom: 10px; }
+    .sp-msg-row { display: flex; width: 100%; animation: messageSlide 0.3s ease; }
+    @keyframes messageSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .sp-msg-user { justify-content: flex-end; }
+    .sp-msg-admin { justify-content: flex-start; }
+    .sp-msg-system { justify-content: center; margin: 10px 0; }
+    
+    .sp-bubble {
+      max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 13px; line-height: 1.6;
+      font-weight: 500; word-wrap: break-word; letter-spacing: 0;
+    }
+    .sp-msg-user .sp-bubble { background: linear-gradient(135deg, var(--blue), #2563EB); color: #fff; border-bottom-right-radius: 4px; box-shadow: 0 4px 15px rgba(59,130,246,0.2); }
+    .sp-msg-admin .sp-bubble { background: rgba(30, 41, 59, 0.8); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-bottom-left-radius: 4px; backdrop-filter: blur(10px); }
+    .sp-msg-system .sp-bubble { background: rgba(255,255,255,0.05); color: var(--text-muted); font-size: 10px; font-weight: 600; text-align: center; border-radius: 20px; padding: 5px 12px; }
+    .sp-time { font-size: 9px; font-weight: 600; margin-top: 4px; display: block; opacity: 0.6; }
+    .sp-msg-user .sp-time { text-align: left; }
+    .sp-msg-admin .sp-time { text-align: right; }
+
+    /* مؤشر الكتابة */
+    .typing-indicator { display: flex; align-items: center; gap: 3px; padding: 8px 12px; background: rgba(30, 41, 59, 0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; width: fit-content; border-bottom-left-radius: 4px; }
+    .typing-indicator span { width: 5px; height: 5px; background: var(--text-muted); border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; }
+    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+    /* منطقة الإدخال الزجاجية */
+    .sp-footer {
+      background: rgba(10, 15, 30, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.05); padding: 10px 15px; display: none; justify-content: center; z-index: 100;
+    }
+    .sp-input-wrapper {
+      display: flex; gap: 8px; width: 100%; max-width: 600px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 25px; padding: 4px 6px; transition: 0.3s;
+    }
+    .sp-input-wrapper:focus-within { border-color: var(--cyan); background: rgba(255,255,255,0.1); box-shadow: 0 0 15px rgba(6, 182, 212, 0.1); }
+    .sp-input-wrapper input {
+      flex: 1; background: transparent; border: none; color: #fff;
+      padding: 8px 12px; font-size: 13px; font-weight: 500; outline: none;
+    }
+    .sp-input-wrapper input::placeholder { color: var(--text-muted); }
+    .sp-input-wrapper button {
+      background: var(--cyan); color: #0f172a; border: none; width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: 0.3s;
+    }
+    .sp-input-wrapper button:hover { transform: scale(1.05) rotate(10deg); background: #22d3ee; }
+    
+    /* حالة إنهاء المحادثة */
+    .sp-chat-ended { display: none; text-align: center; padding: 25px 15px; width: 100%; max-width: 500px; margin: 0 auto; background: rgba(30, 41, 59, 0.6); border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(15px); }
+    .sp-chat-ended-icon { width: 45px; height: 45px; background: rgba(239, 68, 68, 0.1); color: #EF4444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 10px; border: 1px solid rgba(239, 68, 68, 0.2); }
+    .sp-chat-ended h3 { color: #fff; font-size: 16px; font-weight: 800; margin-bottom: 5px; }
+    .sp-chat-ended p { color: var(--text-muted); font-weight: 500; margin-bottom: 15px; font-size: 12px; }
+    .sp-new-chat-btn {
+      background: linear-gradient(135deg, var(--gold), #b48a23); color: #0f172a; border: none; padding: 10px 25px; border-radius: 25px;
+      font-weight: 800; font-size: 13px; cursor: pointer; transition: 0.3s;
+      display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    }
+    .sp-new-chat-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4); }
+  </style>
+</head>
+<body>
+
+  <!-- الرأس -->
+  <div class="sp-header">
+    <div class="sp-header-left">
+      <button id="spBackBtn" class="sp-btn-icon" onclick="showTopics()" style="display: none;"><i class="fa-solid fa-arrow-right"></i></button>
+      <h1><i class="fa-solid fa-crown"></i> إدارة ودعم شركة Digital Pro</h1>
+    </div>
+    <a href="/" class="sp-btn-icon sp-btn-close" title="العودة للمتجر"><i class="fa-solid fa-xmark"></i></a>
+  </div>
+
+  <!-- المحتوى -->
+  <div class="sp-main" id="spMain">
+    
+    <!-- شاشة الأقسام -->
+    <div id="topicsView" class="sp-view active">
+      <div class="sp-welcome">
+        <h2>أهلاً بك في مركز الخدمة</h2>
+        <p>اختر القسم المناسب لبدء محادثة فورية مع الإدارة</p>
+      </div>
+
+      <div class="sp-group-title">الألعاب والحسابات</div>
+      <div class="sp-topic-list">
+        <div class="sp-topic-card" onclick="startChat('شراء حساب لعبة')">
+          <div class="sp-topic-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <div class="sp-topic-text"><strong>شراء حساب</strong><small>ببجي، فري فاير، وغيرها</small></div>
+          <i class="fa-solid fa-chevron-left sp-arrow"></i>
+        </div>
+        <div class="sp-topic-card" onclick="startChat('بيع حساب لعبة')">
+          <div class="sp-topic-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <div class="sp-topic-text"><strong>بيع حساب</strong><small>نشتري حسابك بأفضل سعر</small></div>
+          <i class="fa-solid fa-chevron-left sp-arrow"></i>
+        </div>
+        <div class="sp-topic-card" onclick="startChat('شحن ألعاب')">
+          <div class="sp-topic-icon"><i class="fa-solid fa-gamepad"></i></div>
+          <div class="sp-topic-text"><strong>شحن ألعاب</strong><small>شحن شدات وجواهر فوري</small></div>
+          <i class="fa-solid fa-chevron-left sp-arrow"></i>
+        </div>
+      </div>
+
+      <div class="sp-group-title">الخدمات الأخرى</div>
+      <div class="sp-topic-list">
+        <div class="sp-topic-card" onclick="startChat('برمجة موقع VIP')">
+          <div class="sp-topic-icon"><i class="fa-solid fa-code"></i></div>
+          <div class="sp-topic-text"><strong>برمجة موقع</strong><small>متاجر وتطبيقات احترافية</small></div>
+          <i class="fa-solid fa-chevron-left sp-arrow"></i>
+        </div>
+        <div class="sp-topic-card" onclick="startChat('طلب جهاز غير متوفر')">
+          <div class="sp-topic-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+          <div class="sp-topic-text"><strong>طلب جهاز</strong><small>نوفر لك أي جهاز تريده</small></div>
+          <i class="fa-solid fa-chevron-left sp-arrow"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- شاشة المحادثة -->
+    <div id="chatView" class="sp-view sp-chat-container"></div>
+  </div>
+
+  <!-- الإدخال -->
+  <div class="sp-footer" id="spFooter">
+    <div class="sp-input-wrapper" id="spInputWrapper">
+      <input type="text" id="spInput" placeholder="اكتب رسالتك للإدارة..." onkeypress="handleEnter(event)">
+      <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+    
+    <!-- بطاقة إنهاء المحادثة -->
+    <div id="spChatEnded" class="sp-chat-ended">
+      <div class="sp-chat-ended-icon"><i class="fa-solid fa-check"></i></div>
+      <h3>تم إنهاء المحادثة</h3>
+      <p>قام فريق الإدارة بإنهاء هذه المحادثة.</p>
+      <button class="sp-new-chat-btn" onclick="resetChat()"><i class="fa-solid fa-plus"></i> بدء محادثة جديدة</button>
+    </div>
+  </div>
+
+  <script>
+    function playSound(type) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
+        osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+        if (type === 'send') { osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1); } 
+        else { osc.type = 'triangle'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(500, audioCtx.currentTime + 0.15); }
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+      } catch(e) {}
+    }
+
+    let chatId = localStorage.getItem('legendaryChatId') || null;
+    let isSending = false;
+    let renderedCount = 0;
+    let isChatEnded = false;
+
+    function showTopics() {
+      document.getElementById('topicsView').classList.add('active');
+      document.getElementById('chatView').classList.remove('active');
+      document.getElementById('spBackBtn').style.display = 'none';
+      document.getElementById('spFooter').style.display = 'none';
+    }
+
+    function showChat() {
+      document.getElementById('topicsView').classList.remove('active');
+      document.getElementById('chatView').classList.add('active');
+      document.getElementById('spBackBtn').style.display = 'flex';
+      document.getElementById('spFooter').style.display = 'flex';
+      
+      if (isChatEnded) {
+          document.getElementById('spInputWrapper').style.display = 'none';
+          document.getElementById('spChatEnded').style.display = 'block';
+      } else {
+          document.getElementById('spInputWrapper').style.display = 'flex';
+          document.getElementById('spChatEnded').style.display = 'none';
+      }
+    }
+
+    function startChat(topic) {
+      chatId = 'SUP-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+      localStorage.setItem('legendaryChatId', chatId);
+      isChatEnded = false;
+      
+      document.getElementById('chatView').innerHTML = '';
+      renderedCount = 0;
+      showChat();
+
+      appendMessage(topic, 'user');
+      sendToServer(topic, true);
+
+      // مؤشر الكتابة ثم الرد التلقائي
+      setTimeout(() => {
+          const chatView = document.getElementById('chatView');
+          const typingDiv = document.createElement('div');
+          typingDiv.id = 'typingIndicator';
+          typingDiv.className = 'sp-msg-row sp-msg-admin';
+          typingDiv.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+          chatView.appendChild(typingDiv);
+          document.getElementById('spMain').scrollTop = document.getElementById('spMain').scrollHeight;
+
+          setTimeout(() => {
+              document.getElementById('typingIndicator')?.remove();
+              appendMessage('أهلاً بك في إدارة Digital Pro 👑<br>تم استلام طلبك بخصوص (<b>' + topic + '</b>).<br>سيتواصل معك المسؤول قريباً جداً. يرجى كتابة تفاصيلك الإضافية.', 'admin');
+              playSound('receive');
+          }, 1200); 
+      }, 500);
+    }
+
+    function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+    async function sendMessage() {
+      const input = document.getElementById('spInput'); 
+      const text = input.value.trim();
+      if (!text || !chatId || isSending || isChatEnded) return;
+      
+      isSending = true;
+      input.value = ''; 
+      playSound('send');
+      
+      appendMessage(text, 'user');
+      await sendToServer(text, false);
+      
+      setTimeout(() => { isSending = false; }, 1500);
+    }
+
+    async function sendToServer(text, isFirst) {
+      try {
+        await fetch('/api/chat/send', { 
+          method: 'POST', 
+          headers: { 'Content-Type': 'application/json' }, 
+          body: JSON.stringify({ chatId: chatId, text, sender: 'user' }) 
+        });
+        if (isFirst) setTimeout(fetchMessages, 2000);
+      } catch (e) {}
+    }
+
+    function appendMessage(text, sender, timeString) {
+      const body = document.getElementById('chatView');
+      const row = document.createElement('div');
+      row.className = `sp-msg-row ${sender === 'user' ? 'sp-msg-user' : (sender === 'system' ? 'sp-msg-system' : 'sp-msg-admin')}`;
+      
+      const bubble = document.createElement('div');
+      bubble.className = 'sp-bubble';
+      
+      const time = timeString || new Date().toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'});
+      bubble.innerHTML = `${text} ${sender !== 'system' ? `<span class="sp-time">${time}</span>` : ''}`;
+      
+      row.appendChild(bubble);
+      body.appendChild(row);
+      document.getElementById('spMain').scrollTop = document.getElementById('spMain').scrollHeight;
+    }
+
+    async function fetchMessages() {
+      if (!chatId || isSending || isChatEnded) return;
+      try {
+        const res = await fetch(`/api/chat/messages/${chatId}`);
+        const messages = await res.json();
+        
+        if (messages.length > renderedCount) {
+          for (let i = renderedCount; i < messages.length; i++) {
+            const msg = messages[i];
+            if (msg.sender === 'user' && isSending) continue;
+            
+            if (msg.sender === 'admin' && msg.text === '[END]') {
+                endChatUI();
+                continue;
+            }
+
+            appendMessage(msg.text, msg.sender, new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'}));
+          }
+          
+          if (renderedCount > 0 && messages[messages.length - 1].sender === 'admin') {
+              playSound('receive');
+          }
+          renderedCount = messages.length;
+        }
+      } catch (e) {}
+    }
+
+    function endChatUI() {
+      isChatEnded = true;
+      document.getElementById('spInputWrapper').style.display = 'none';
+      document.getElementById('spChatEnded').style.display = 'block';
+      document.getElementById('spMain').scrollTop = document.getElementById('spMain').scrollHeight;
+    }
+
+    function resetChat() {
+      localStorage.removeItem('legendaryChatId');
+      chatId = null;
+      isChatEnded = false;
+      showTopics();
+    }
+
+    window.onload = () => {
+      if (chatId) {
+        showChat();
+        fetchMessages();
+      } else {
+        showTopics();
+      }
+    };
+
+    setInterval(() => { 
+      if (chatId && document.getElementById('spFooter').style.display === 'flex' && !isChatEnded) {
+        fetchMessages(); 
+      }
+    }, 3000);
+  </script>
+</body>
+  </html>
