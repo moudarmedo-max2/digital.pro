@@ -1330,5 +1330,96 @@
     <button onclick="closeLiveProof()" class="absolute top-2 left-2 text-slate-500 hover:text-white z-20"><i class="fa-solid fa-xmark text-[10px]"></i></button>
   </div>
 </div>
+  <script>
+  // ==========================================
+  // 🔴 نظام النبض الحي للمتجر (تم الشراء - بدون تكرار)
+  // ==========================================
+  
+  const syrianFirstNames = ['أحمد', 'محمد', 'عمر', 'سارة', 'لينا', 'ريم', 'خالد', 'ياسر', 'نور', 'هبة', 'رامي', 'سامر', 'شادي', 'ديما', 'رهف', 'عبدالله', 'بشار', 'مجد', 'حسن', 'زين', 'قصي', 'غيث', 'تيم', 'جودي', 'لانا', 'ياسمين', 'روان', 'حلا', 'علي', 'مصطفى', 'فاطمة', 'مريم', 'زهراء', 'علا', 'أيمن', 'أنس', 'حمزة', 'بلال', 'نادر', 'وسيم', 'كريم', 'محمود', 'سليم', 'عبدالرحمن', 'جمال', 'فارس', 'نزار', 'عصام', 'أمجد', 'تامر'];
+  const syrianLastNames = ['الحلبي', 'الدمشقي', 'الشامي', 'العلي', 'الأحمد', 'المصري', 'الخطيب', 'الحمصي', 'الحموي', 'الطرطوسي', 'الرفاعي', 'الزعبي', 'العباس', 'النجار', 'الحداد', 'الخوري', 'العبدالله', 'القاسم', 'السيد', 'الحسيني', 'السباعي', 'الشماس', 'الغزي', 'البيطار', 'الجمالي', 'الحريري', 'الدرويش', 'السلطان', 'الشعار', 'العطار', 'القباني', 'الكيلاني', 'المارديني', 'النعيمي', 'الهاشمي', 'الوكيل', 'اليوسف', 'الأيوبي', 'البني', 'الجبوري', 'الحاج', 'الديري', 'الزين', 'السقا', 'الشهابي', 'الصباغ', 'العظمة', 'العيني', 'الملا', 'المنصور'];
+  const syrianCities = ['دمشق', 'حلب', 'حمص', 'حماة', 'اللاذقية', 'طرطوس', 'درعا', 'السويداء', 'القامشلي', 'الحسكة', 'إدلب', 'دير الزور', 'الرقة', 'ريف دمشق', 'جبلة', 'بانياس', 'صافيتا', 'معرة النعمان', 'تدمر', 'البوكمال'];
+  
+  const actions = [
+    'تم شراء {p} بالتقسيط',
+    'اشترى جهاز {p} بنجاح',
+    'تم شراء {p} عبر الموقع',
+    'أتم عملية شراء {p}',
+    'تم شراء {p} ودفع الدفعة الأولى',
+    'اشترى {p} اليوم من متجرنا',
+    'تم شراء {p} والموافقة على التقسيط',
+    'تم شراء {p} وتم توصيله'
+  ];
+  
+  const times = ['منذ لحظات', 'منذ دقيقة', 'منذ دقيقتين', 'منذ 3 دقائق', 'منذ 5 دقائق', 'منذ 8 دقائق', 'منذ 12 دقيقة'];
+  
+  let usedFullNames = new Set();
+  let liveProofTimer = null;
+  let isLiveProofPaused = false;
+
+  function getUniqueRealName() {
+    if (usedFullNames.size >= (syrianFirstNames.length * syrianLastNames.length)) {
+      usedFullNames.clear(); 
+    }
+    let fullName;
+    do {
+      const fName = syrianFirstNames[Math.floor(Math.random() * syrianFirstNames.length)];
+      const lName = syrianLastNames[Math.floor(Math.random() * syrianLastNames.length)];
+      fullName = `${fName} ${lName}`;
+    } while (usedFullNames.has(fullName)); 
+    usedFullNames.add(fullName); 
+    return fullName;
+  }
+
+  function generateLiveProof() {
+    if (isLiveProofPaused || typeof products === 'undefined' || products.length === 0) {
+      setTimeout(generateLiveProof, 3000);
+      return;
+    }
+
+    const container = document.getElementById('live-proof-container');
+    if (!container) return;
+
+    const uniqueName = getUniqueRealName();
+    const randomCity = syrianCities[Math.floor(Math.random() * syrianCities.length)];
+    const randomProduct = products[Math.floor(Math.random() * products.length)];
+    const randomActionTemplate = actions[Math.floor(Math.random() * actions.length)];
+    const randomTime = times[Math.floor(Math.random() * times.length)];
+
+    document.getElementById('lp-name').innerText = `${uniqueName} من ${randomCity}`;
+    let actionText = randomActionTemplate.replace('{p}', randomProduct.name);
+    document.getElementById('lp-action').innerText = actionText;
+    document.getElementById('lp-time').innerText = randomTime;
+
+    const imgEl = document.getElementById('lp-image');
+    const iconEl = document.getElementById('lp-icon');
+    if (randomProduct.image) {
+        imgEl.src = randomProduct.image;
+        imgEl.style.display = 'block';
+        iconEl.style.display = 'none';
+    } else {
+        imgEl.style.display = 'none';
+        iconEl.style.display = 'block';
+    }
+
+    container.classList.add('live-proof-show');
+
+    liveProofTimer = setTimeout(() => {
+      container.classList.remove('live-proof-show');
+      const nextDelay = Math.floor(Math.random() * 15000) + 15000;
+      liveProofTimer = setTimeout(generateLiveProof, nextDelay);
+    }, 7000);
+  }
+
+  function closeLiveProof() {
+    isLiveProofPaused = true;
+    const container = document.getElementById('live-proof-container');
+    if (container) container.classList.remove('live-proof-show');
+    clearTimeout(liveProofTimer);
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(generateLiveProof, 5000);
+  });
+  </script>
 </body>
   </html>
