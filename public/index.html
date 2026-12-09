@@ -892,14 +892,13 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
-  <script>
-  // 🛠️ كود إصلاح النقر على المربع بالكامل (مع تجاهل الأزرار)
+<script>
+  // 🛠️ كود إصلاح النقر على المربع بالكامل (نسخة آمنة 100%)
   document.addEventListener('click', function(e) {
-    // البحث عن أقرب بطاقة منتج تم الضغط عليها
     const card = e.target.closest('#productsGrid > div');
     if (!card) return;
 
-    // 1. إذا ضغط الزبون على أي زر (مثل زر اطلب أو المشاركة)، نتركه يعمل بوظيفته ولا نتدخل
+    // 1. إذا ضغط الزبون على أي زر أو رابط، نتركه يعمل ولا نتدخل
     if (e.target.closest('button') || e.target.closest('a')) {
       return;
     }
@@ -909,11 +908,16 @@
       return;
     }
 
-    // 3. إذا ضغط الزبون على أي مكان آخر في المربع (الاسم، السعر، إلخ)
-    // نقوم بمحاكاة الضغط على الصورة لفتح التفاصيل
+    // 3. إذا ضغط الزبون على أي مكان آخر، نفتح التفاصيل
     const img = card.querySelector('img');
     if (img) {
-      img.click(); 
+      e.preventDefault(); // منع أي حدث افتراضي
+      e.stopPropagation(); // منع تداخل الأحداث
+      
+      // تنفيذ الضغط بعد جزء من الثانية لتجنب أي تضارب
+      setTimeout(() => {
+        img.click(); 
+      }, 10);
     }
   });
 </script>
