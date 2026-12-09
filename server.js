@@ -31,7 +31,6 @@ const ChatSchema = new mongoose.Schema({
 });
 const Chat = mongoose.model('Chat', ChatSchema);
 
-
 async function read(name, def = []) {
   try {
     const state = await State.findOne();
@@ -56,7 +55,7 @@ async function initDB() {
   if (!state) {
     await State.create({
       data: {
-        products: [], banners: [], orders: [],
+        products: [], banners: [], orders: [], promos: [],
         settings: {
           siteName: 'Digital pro', phone: '+963 999 999 999', whatsapp: '963999999999',
           address: 'النبك - ريف دمشق', adminPassword: 'admin123', currency: 'ل.س'
@@ -95,7 +94,6 @@ app.use(session({
 
 // --- دالة إرسال رسائل التلجرام ---
 async function sendTelegramMessage(text) {
-  // هنا استخدمنا التوكن والآيدي الخاص بك كاحتياط، أو من إعدادات Render إذا كانت موجودة
   const botToken = process.env.TELEGRAM_BOT_TOKEN || '9180082468:AAGJLj_dLxNqx5X7eQxoEO4_YxJHA2wMgPI';
   const chatId = process.env.TELEGRAM_CHAT_ID || '5785915708';
   if (!botToken || !chatId) return;
@@ -173,6 +171,7 @@ app.get('/api/banners', async (req, res) => {
 
 app.get('/api/settings', async (req, res) => { const { adminPassword, ...s } = await read('settings', {}); res.json(s); });
 
+// 👑 تم إضافة خصم المخزون تلقائياً عند الطلب 👑
 app.post('/api/orders', async (req, res) => {
   const orders = await read('orders');
   const { txid, paymentMethod } = req.body;
@@ -195,6 +194,16 @@ app.post('/api/orders', async (req, res) => {
   
   orders.push(order);
   await write('orders', orders);
+
+  // تحديث المخزون تلقائياً (إنقاص 1)
+  try {
+    const products = await read('products');
+    const productIndex = products.findIndex(p => p.id === order.productId);
+    if (productIndex !== -1 && products[productIndex].stock !== undefined && products[productIndex].stock > 0) {
+      products[productIndex].stock -= 1;
+      await write('products', products);
+    }
+  } catch(e) { console.error('Error updating stock:', e); }
 
   try {
     const products = await read('products');
@@ -232,7 +241,7 @@ app.delete('/api/banners/:id', admin, async (req, res) => {
 
 app.post('/api/products', admin, async (req, res) => {
   const products = await read('products');
-  const p = { id: Date.now().toString(), ...req.body, createdAt: new Date().toISOString() };
+  const p = { id: Date.now().toString(), stock: 10, ...req.body, createdAt: new Date().toISOString() };
   products.push(p); await write('products', products); res.json(p);
 });
 app.put('/api/products/:id', admin, async (req, res) => {
@@ -250,22 +259,44 @@ app.put('/api/orders/:id', admin, async (req, res) => {
   if (i < 0) return res.status(404).json({ error: 'غير موجود' });
   orders[i] = { ...orders[i], ...req.body }; await write('orders', orders); res.json(orders[i]);
 });
+// 👑 مسار حذف الطلب (جديد) 👑
+app.delete('/api/orders/:id', admin, async (req, res) => {
+  let orders = await read('orders');
+  orders = orders.filter(o => o.id !== req.params.id);
+  await write('orders', orders);
+  res.json({ ok: true });
+});
+
 app.put('/api/settings', admin, async (req, res) => {
   const current = await read('settings', {}); await write('settings', { ...current, ...req.body }); res.json({ ok: true });
 });
 
 // ==========================================
-// 👑 روابط نظام المحادثة الحية الجديدة 👑
+// 👑 روابط الكوبونات (جديد) 👑
 // ==========================================
+app.get('/api/promos', admin, async (req, res) => res.json(await read('promos', [])));
+app.post('/api/promos', admin, async (req, res) => {
+  const promos = await read('promos', []);
+  promos.push(req.body);
+  await write('promos', promos);
+  res.json({ ok: true });
+});
+app.delete('/api/promos/:code', admin, async (req, res) => {
+  let promos = await read('promos', []);
+  promos = promos.filter(p => p.code !== req.params.code);
+  await write('promos', promos);
+  res.json({ ok: true });
+});
 
-// 1. مسار إرسال رسالة
+// ==========================================
+// 👑 روابط نظام المحادثة الحية 👑
+// ==========================================
 app.post('/api/chat/send', async (req, res) => {
   try {
     const { chatId, text, sender } = req.body;
     const newMsg = new Chat({ chatId, text, sender });
     await newMsg.save();
 
-    // إشعار التلجرام عند رسالة الزبون
     if (sender === 'user') {
       const msgText = `🔔 *رسالة جديدة من زبون* 🔔\n🆔 *رقم المحادثة:* \`${chatId}\`\n💬 *الرسالة:* ${text}\n\n👉 افتح لوحة الإدارة: admin.html`;
       sendTelegramMessage(msgText);
@@ -274,7 +305,6 @@ app.post('/api/chat/send', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// 2. مسار جلب رسائل محادثة معينة (للزبون)
 app.get('/api/chat/messages/:chatId', async (req, res) => {
   try {
     const messages = await Chat.find({ chatId: req.params.chatId }).sort({ createdAt: 1 });
@@ -282,8 +312,6 @@ app.get('/api/chat/messages/:chatId', async (req, res) => {
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// 3. مسار جلب كل المحادثات (للوحة الإدارة)
-// (لاحظ أنني لم أضع عليه حماية admin مؤقتاً ليعمل الملف الذي أعطيناك إياه بسهولة)
 app.get('/api/admin/chats', async (req, res) => {
   try {
     const chats = await Chat.aggregate([
@@ -293,6 +321,16 @@ app.get('/api/admin/chats', async (req, res) => {
     ]);
     res.json(chats);
   } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// 👑 مسار حذف رسالة (جديد) 👑
+app.delete('/api/chat/message/:msgId', admin, async (req, res) => {
+  try {
+    await Chat.findByIdAndDelete(req.params.msgId);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // تشغيل السيرفر
