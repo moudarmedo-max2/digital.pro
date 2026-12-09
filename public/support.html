@@ -521,14 +521,44 @@
       showTopics();
     }
 
-    window.onload = () => {
-      if (chatId) { 
-        showChat(); 
-        fetchMessages(); 
-      } else { 
-        showTopics(); 
+    window.onload = async () => {
+  const savedId = localStorage.getItem('legendaryChatId');
+  if (savedId) {
+    try {
+      // التحقق أولاً هل هذه المحادثة تحتوي على رسائل حقيقية أم لا
+      const res = await fetch(`/api/chat/messages/${savedId}`);
+      const messages = await res.json();
+      
+      if (messages && messages.length > 0) {
+         const lastMsg = messages[messages.length - 1];
+         // إذا كانت المحادثة منتهية، نحذفها ونعرض الخيارات
+         if (lastMsg.text === '[END]') {
+             localStorage.removeItem('legendaryChatId');
+             chatId = null;
+             showTopics();
+         } else {
+             // إذا كانت المحادثة نشطة وبها رسائل، نستأنفها
+             chatId = savedId;
+             showChat();
+             fetchMessages();
+         }
+      } else {
+         // إذا كان الرقم موجوداً ولكن لا توجد رسائل (شاشة فارغة)، نحذفه ونعرض الخيارات
+         localStorage.removeItem('legendaryChatId');
+         chatId = null;
+         showTopics();
       }
-    };
+    } catch (e) {
+      // في حال حدث خطأ في الاتصال، نعرض الخيارات
+      localStorage.removeItem('legendaryChatId');
+      chatId = null;
+      showTopics();
+    }
+  } else {
+    // إذا لم يكن هناك رقم محادثة محفوظ، نعرض الخيارات
+    showTopics();
+  }
+};
 
     setInterval(() => { 
       if (chatId && document.getElementById('spFooter').classList.contains('active') && !isChatEnded) fetchMessages(); 
