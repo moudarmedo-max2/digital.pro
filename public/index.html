@@ -843,5 +843,134 @@
     window.addEventListener('load', async () => { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} });
   }
 </script>
+  <!-- 👑 نظام المحادثة الحية الملكي 👑 -->
+<style>
+  .live-chat-btn { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: linear-gradient(135deg, #0A192F, #1D4ED8); border: 2px solid #D4AF37; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #D4AF37; font-size: 26px; cursor: pointer; z-index: 99999; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4); transition: all 0.3s ease; animation: pulse-gold 2s infinite; }
+  .live-chat-btn:hover { transform: scale(1.1) rotate(5deg); }
+  @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+  .live-chat-window { position: fixed; bottom: 90px; right: 20px; width: 350px; height: 500px; background: #0F172A; border: 1px solid #D4AF37; border-radius: 16px; display: none; flex-direction: column; z-index: 99999; box-shadow: 0 10px 40px rgba(0,0,0,0.6); overflow: hidden; font-family: 'Almarai', sans-serif; }
+  @media (max-width: 400px) { .live-chat-window { width: calc(100% - 40px); right: 20px; bottom: 90px; } }
+  .chat-header { background: linear-gradient(135deg, #1D4ED8, #0A192F); padding: 15px; border-bottom: 2px solid #D4AF37; display: flex; justify-content: space-between; align-items: center; }
+  .chat-header h3 { color: #D4AF37; margin: 0; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px;}
+  .chat-header span { color: #10B981; font-size: 10px; display: flex; align-items: center; gap: 4px; }
+  .chat-header span::before { content: ''; width: 8px; height: 8px; background: #10B981; border-radius: 50%; display: inline-block; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.5; } }
+  .chat-body { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #0F172A; }
+  .chat-body::-webkit-scrollbar { width: 5px; }
+  .chat-body::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+  .msg-bubble { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; position: relative; word-wrap: break-word; }
+  .msg-user { align-self: flex-end; background: linear-gradient(135deg, #1D4ED8, #2563EB); color: #fff; border-bottom-right-radius: 2px; border: 1px solid #3B82F6;}
+  .msg-admin { align-self: flex-start; background: #1E293B; color: #E2E8F0; border-bottom-left-radius: 2px; border: 1px solid #334155; }
+  .msg-time { font-size: 9px; color: #94A3B8; margin-top: 4px; display: block; text-align: left; }
+  .chat-footer { padding: 10px; background: #1E293B; border-top: 1px solid #334155; display: flex; gap: 8px; align-items: center; }
+  .chat-footer input { flex: 1; background: #0F172A; border: 1px solid #334155; color: #fff; padding: 10px 15px; border-radius: 20px; outline: none; font-size: 13px; transition: border 0.3s; }
+  .chat-footer input:focus { border-color: #D4AF37; }
+  .chat-footer button { background: #D4AF37; color: #0A192F; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+  .chat-footer button:hover { transform: scale(1.1); }
+  .chat-start-screen { padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+  .chat-start-screen p { color: #94A3B8; font-size: 12px; margin-bottom: 10px; }
+  .chat-start-screen button { background: #1E293B; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 8px; cursor: pointer; transition: 0.3s; font-size: 12px; font-weight: bold; }
+  .chat-start-screen button:hover { border-color: #D4AF37; color: #D4AF37; }
+</style>
+
+<div class="live-chat-btn" onclick="toggleLiveChat()"><i class="fa-solid fa-headset"></i></div>
+
+<div id="liveChatWindow" class="live-chat-window">
+  <div class="chat-header">
+    <div><h3><i class="fa-solid fa-crown" style="font-size: 14px;"></i> الدعم الملكي</h3><span>متصل الآن</span></div>
+    <i class="fa-solid fa-xmark" style="color: #94A3B8; cursor: pointer; font-size: 20px;" onclick="toggleLiveChat()"></i>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div id="chatStartScreen" class="chat-start-screen">
+      <p>مرحباً بك في Digital Pro 👑<br>كيف يمكننا مساعدتك اليوم؟</p>
+      <button onclick="startChat('أريد شراء حساب لعبة')">🎮 شراء حساب لعبة</button>
+      <button onclick="startChat('أريد بيع حساب لعبة')">💰 بيع حساب لعبة</button>
+      <button onclick="startChat('أريد شحن ألعاب')">💎 شحن ألعاب (ببجي، فري فاير)</button>
+      <button onclick="startChat('أبحث عن جهاز غير موجود')">📱 جهاز غير موجود بالموقع</button>
+      <button onclick="startChat('استفسار عام')">💬 استفسار عام</button>
+    </div>
+  </div>
+  <div class="chat-footer" id="chatFooter" style="display: none;">
+    <input type="text" id="chatInput" placeholder="اكتب رسالتك هنا..." onkeypress="handleEnter(event)">
+    <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script>
+  function playChatSound(type) {
+    try {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator(); const gainNode = audioCtx.createGain();
+      osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+      if (type === 'send') { osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1); } 
+      else { osc.type = 'triangle'; osc.frequency.setValueAtTime(800, audioCtx.currentTime); osc.frequency.exponentialRampToValueAtTime(500, audioCtx.currentTime + 0.15); }
+      gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+    } catch(e) {}
+  }
+
+  let chatId = localStorage.getItem('royalChatId') || null;
+  let lastMessageCount = 0;
+
+  function toggleLiveChat() {
+    const win = document.getElementById('liveChatWindow');
+    win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+    if (win.style.display === 'flex') {
+      scrollToBottom();
+      if (!chatId) document.getElementById('chatStartScreen').style.display = 'flex';
+      else { document.getElementById('chatStartScreen').style.display = 'none'; document.getElementById('chatFooter').style.display = 'flex'; fetchMessages(); }
+    }
+  }
+
+  function startChat(topic) {
+    chatId = 'CHAT-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+    localStorage.setItem('royalChatId', chatId);
+    document.getElementById('chatStartScreen').style.display = 'none';
+    document.getElementById('chatFooter').style.display = 'flex';
+    sendMessageToServer(topic, true);
+  }
+
+  function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+  async function sendMessage() {
+    const input = document.getElementById('chatInput'); const text = input.value.trim();
+    if (!text || !chatId) return;
+    input.value = ''; playChatSound('send');
+    appendMessage(text, 'user', new Date().toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'}));
+    sendMessageToServer(text, false);
+  }
+
+  async function sendMessageToServer(text, isFirst) {
+    try {
+      await fetch('/api/chat/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chatId, text, sender: 'user' }) });
+      if (isFirst) fetchMessages(); 
+    } catch (e) {}
+  }
+
+  function appendMessage(text, type, time) {
+    const body = document.getElementById('chatBody'); const div = document.createElement('div');
+    div.className = `msg-bubble ${type === 'user' ? 'msg-user' : 'msg-admin'}`;
+    div.innerHTML = `${text} <span class="msg-time">${time}</span>`;
+    body.appendChild(div); scrollToBottom();
+  }
+
+  function scrollToBottom() { const body = document.getElementById('chatBody'); body.scrollTop = body.scrollHeight; }
+
+  async function fetchMessages() {
+    if (!chatId) return;
+    try {
+      const res = await fetch(`/api/chat/messages/${chatId}`);
+      const messages = await res.json();
+      if (messages.length !== lastMessageCount) {
+        const body = document.getElementById('chatBody'); body.innerHTML = ''; 
+        document.getElementById('chatStartScreen').style.display = 'none';
+        messages.forEach(msg => { appendMessage(msg.text, msg.sender, new Date(msg.createdAt).toLocaleTimeString('ar-SY', {hour: '2-digit', minute:'2-digit'})); });
+        if (lastMessageCount > 0 && messages[messages.length - 1].sender === 'admin') playChatSound('receive');
+        lastMessageCount = messages.length;
+      }
+    } catch (e) {}
+  }
+  setInterval(() => { if (chatId && document.getElementById('liveChatWindow').style.display === 'flex') fetchMessages(); }, 3000);
+</script>
 </body>
   </html>
