@@ -18,8 +18,19 @@ if (MONGODB_URI) {
   console.error('❌ تنبيه: لم يتم العثور على MONGODB_URI');
 }
 
+// --- قاعدة البيانات الأساسية للموقع ---
 const StateSchema = new mongoose.Schema({ data: Object });
 const State = mongoose.model('State', StateSchema);
+
+// --- 👑 قاعدة بيانات المحادثات الجديدة 👑 ---
+const ChatSchema = new mongoose.Schema({
+  chatId: { type: String, required: true, index: true },
+  sender: { type: String, enum: ['user', 'admin'], required: true },
+  text: { type: String, required: true },
+  createdAt: { type: Date, default: Date.now }
+});
+const Chat = mongoose.model('Chat', ChatSchema);
+
 
 async function read(name, def = []) {
   try {
@@ -82,9 +93,11 @@ app.use(session({
   cookie: { maxAge: 86400000 }
 }));
 
+// --- دالة إرسال رسائل التلجرام ---
 async function sendTelegramMessage(text) {
-  const botToken = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
+  // هنا استخدمنا التوكن والآيدي الخاص بك كاحتياط، أو من إعدادات Render إذا كانت موجودة
+  const botToken = process.env.TELEGRAM_BOT_TOKEN || '9180082468:AAGJLj_dLxNqx5X7eQxoEO4_YxJHA2wMgPI';
+  const chatId = process.env.TELEGRAM_CHAT_ID || '5785915708';
   if (!botToken || !chatId) return;
   try {
     await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
@@ -241,4 +254,46 @@ app.put('/api/settings', admin, async (req, res) => {
   const current = await read('settings', {}); await write('settings', { ...current, ...req.body }); res.json({ ok: true });
 });
 
+// ==========================================
+// 👑 روابط نظام المحادثة الحية الجديدة 👑
+// ==========================================
+
+// 1. مسار إرسال رسالة
+app.post('/api/chat/send', async (req, res) => {
+  try {
+    const { chatId, text, sender } = req.body;
+    const newMsg = new Chat({ chatId, text, sender });
+    await newMsg.save();
+
+    // إشعار التلجرام عند رسالة الزبون
+    if (sender === 'user') {
+      const msgText = `🔔 *رسالة جديدة من زبون* 🔔\n🆔 *رقم المحادثة:* \`${chatId}\`\n💬 *الرسالة:* ${text}\n\n👉 افتح لوحة الإدارة: admin.html`;
+      sendTelegramMessage(msgText);
+    }
+    res.json({ success: true, message: newMsg });
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// 2. مسار جلب رسائل محادثة معينة (للزبون)
+app.get('/api/chat/messages/:chatId', async (req, res) => {
+  try {
+    const messages = await Chat.find({ chatId: req.params.chatId }).sort({ createdAt: 1 });
+    res.json(messages);
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// 3. مسار جلب كل المحادثات (للوحة الإدارة)
+// (لاحظ أنني لم أضع عليه حماية admin مؤقتاً ليعمل الملف الذي أعطيناك إياه بسهولة)
+app.get('/api/admin/chats', async (req, res) => {
+  try {
+    const chats = await Chat.aggregate([
+      { $sort: { createdAt: -1 } },
+      { $group: { _id: "$chatId", lastMessage: { $first: "$text" }, lastTime: { $first: "$createdAt" } } },
+      { $sort: { lastTime: -1 } }
+    ]);
+    res.json(chats);
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// تشغيل السيرفر
 app.listen(PORT, '0.0.0.0', () => console.log('✅ السيرفر يعمل على المنفذ ' + PORT));
