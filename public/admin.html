@@ -92,7 +92,8 @@
       
       <!-- 1. لوحة القيادة -->
       <div id="tab-dashboard" class="tab-content block space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- تم التعديل إلى 4 أعمدة -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="glass-panel p-5 rounded-2xl border-r-4 border-gold relative overflow-hidden group">
             <div class="absolute -right-4 -top-4 text-6xl text-gold/10 group-hover:scale-110 transition-transform"><i class="fa-solid fa-sack-dollar"></i></div>
             <p class="text-slate-400 text-xs font-bold mb-1">إجمالي الطلبات</p>
@@ -107,6 +108,12 @@
             <div class="absolute -right-4 -top-4 text-6xl text-red-500/10 group-hover:scale-110 transition-transform"><i class="fa-solid fa-triangle-exclamation"></i></div>
             <p class="text-slate-400 text-xs font-bold mb-1">أجهزة أوشكت على النفاد</p>
             <h3 class="text-3xl font-extrabold text-white" id="statLowStock">0</h3>
+          </div>
+          <!-- البطاقة الجديدة: المنتجات المنشورة -->
+          <div class="glass-panel p-5 rounded-2xl border-r-4 border-blue-500 relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 text-6xl text-blue-500/10 group-hover:scale-110 transition-transform"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <p class="text-slate-400 text-xs font-bold mb-1">المنتجات المنشورة</p>
+            <h3 class="text-3xl font-extrabold text-white glow-text-cyan" id="statProducts">0</h3>
           </div>
         </div>
         
@@ -126,10 +133,16 @@
       <div id="tab-chats" class="tab-content hidden h-[calc(100vh-130px)] flex-col md:flex-row gap-4">
         <!-- قائمة المحادثات مع الأولوية -->
         <div class="w-full md:w-1/3 glass-panel rounded-2xl overflow-hidden flex flex-col">
-          <div class="p-3 border-b border-slate-800 flex gap-2 bg-slate-900/50">
-            <button onclick="filterChats('all')" class="flex-1 text-[10px] font-bold py-1.5 rounded-lg bg-slate-700 text-white">الكل</button>
-            <button onclick="filterChats('complaint')" class="flex-1 text-[10px] font-bold py-1.5 rounded-lg bg-red-900/30 text-red-400 border border-red-900/50">شكاوى</button>
-            <button onclick="filterChats('order')" class="flex-1 text-[10px] font-bold py-1.5 rounded-lg bg-gold/20 text-gold border border-gold/30">طلبات</button>
+          <div class="p-3 border-b border-slate-800 flex flex-col gap-2 bg-slate-900/50">
+            <div class="flex gap-2">
+              <button onclick="filterChats('all')" class="flex-1 text-[10px] font-bold py-1.5 rounded-lg bg-slate-700 text-white">الكل</button>
+              <button onclick="filterChats('complaint')" class="flex-1 text-[10px] font-bold py-1.5 rounded-lg bg-red-900/30 text-red-400 border border-red-900/50">شكاوى</button>
+              <button onclick="filterChats('order')" class="flex-1 text-[10px] font-bold py-1.5 rounded-lg bg-gold/20 text-gold border border-gold/30">طلبات</button>
+            </div>
+            <!-- زر مسح كل المحادثات -->
+            <button onclick="endAllChats()" class="w-full bg-red-600/20 hover:bg-red-600 border border-red-600/50 text-red-500 hover:text-white font-bold text-[10px] py-1.5 rounded-lg transition-all shadow-[0_0_10px_rgba(220,38,38,0.2)]">
+              <i class="fa-solid fa-ban ml-1"></i> إنهاء جميع المحادثات
+            </button>
           </div>
           <div id="chatsList" class="p-2 space-y-2 flex-1 overflow-y-auto"></div>
         </div>
@@ -163,6 +176,13 @@
 
       <!-- 3. الطلبات -->
       <div id="tab-orders" class="tab-content hidden space-y-4">
+        <!-- شريط علوي للطلبات يضم زر المسح -->
+        <div class="flex justify-between items-center glass-panel p-4 rounded-xl">
+          <h3 class="text-sm font-extrabold text-white"><i class="fa-solid fa-clipboard-list text-cyan ml-1"></i> سجل الطلبات</h3>
+          <button onclick="clearAllOrders()" class="bg-red-600/20 text-red-500 border border-red-600/50 hover:bg-red-600 hover:text-white font-bold text-[10px] px-4 py-2 rounded-xl transition-all">
+            <i class="fa-solid fa-trash-can ml-1"></i> مسح كل الطلبات
+          </button>
+        </div>
         <div id="ordersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
@@ -307,6 +327,7 @@ async function loadAll() {
 // ==========================================
 function updateDashboardStats() {
   document.getElementById('statOrders').innerText = orders.length;
+  document.getElementById('statProducts').innerText = products.length; // تحديث عدد المنتجات
   
   const lowStock = products.filter(p => (p.stock || 0) <= 3);
   document.getElementById('statLowStock').innerText = lowStock.length;
@@ -361,6 +382,7 @@ async function loadChats() {
 
     document.getElementById('statChats').innerText = chats.length;
     if(chats.length > 0) document.getElementById('chatBadge').classList.remove('hidden');
+    else document.getElementById('chatBadge').classList.add('hidden');
 
     renderChatsList();
   } catch(e) {}
@@ -474,6 +496,22 @@ async function endCurrentChat() {
   } catch(e) {}
 }
 
+// دالة إنهاء جميع المحادثات
+async function endAllChats() {
+  if(!confirm('تحذير: هل أنت متأكد من إنهاء وحذف جميع المحادثات نهائياً؟ لا يمكن التراجع!')) return;
+  try {
+    await fetch('/api/admin/chats/all', { method: 'DELETE' });
+    chats = [];
+    currentChatId = null;
+    document.getElementById('adminChatBody').innerHTML = '<div class="text-center text-slate-500 mt-20 text-sm"><i class="fa-solid fa-ghost text-5xl text-slate-700 mb-3 block"></i>اختر محادثة للسيطرة عليها</div>';
+    document.getElementById('chatHeader').classList.add('hidden');
+    document.getElementById('adminChatFooter').classList.add('hidden');
+    document.getElementById('chatBadge').classList.add('hidden');
+    loadChats();
+    alert('تم إنهاء جميع المحادثات بنجاح.');
+  } catch(e) { alert('حدث خطأ'); }
+}
+
 // ==========================================
 // 5. الطلبات
 // ==========================================
@@ -525,6 +563,16 @@ async function deleteOrder(id) {
   if(!confirm('هل أنت متأكد من حذف هذا الطلب نهائياً؟')) return;
   await fetch('/api/orders/'+id, {method:'DELETE'});
   loadAll();
+}
+
+// دالة مسح كل الطلبات
+async function clearAllOrders() {
+  if(!confirm('هل أنت متأكد من حذف جميع الطلبات نهائياً؟')) return;
+  try {
+    await fetch('/api/orders/all', { method: 'DELETE' });
+    loadAll();
+    alert('تم مسح جميع الطلبات.');
+  } catch(e) { alert('حدث خطأ'); }
 }
 
 async function updateStatus(id, status) {
@@ -732,4 +780,4 @@ setInterval(() => {
 }, 3000);
 </script>
 </body>
-</html>
+  </html>
